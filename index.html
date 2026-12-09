@@ -392,7 +392,6 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
         <li><i></i><div>Leading the Bits&amp;Bytes Kolkata fork<span>hackathons and builder nights for Eastern India</span></div></li>
         <li><i></i><div>Youth Partner at 4MQ.org<span>running the Antigravity Workflow, co-writing on money and behaviour</span></div></li>
         <li><i></i><div>Taking UI and landing page work<span>maintenance-based pricing, no surprises</span></div></li>
-        <li><i></i><div>Rebuilding this site<span>minimal, plain HTML, you're on it</span></div></li>
         <li><i></i><div>Writing it up<span id="lastpost">last post: the pixel budget</span></div></li>
       </ul></div>
       <div class="card c-stack rv"><h3>Stack</h3>
@@ -420,7 +419,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
     <div class="vg rv" id="vg"><svg class="vgsvg" id="vgsvg" aria-hidden="true"></svg><div class="vrows" id="vrows"></div></div></section>
   <section class="sec" id="work"><div class="sec-h rv"><h2>Work</h2><a href="/projects/" class="more-lk" data-cur="open">All projects<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div><ul class="rows" id="rows"></ul></section>
   <section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog/" class="more-lk" data-cur="read">All posts<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div><div class="list" id="posts"></div></section>
-  <footer><span>Shoryavardhaan · Kolkata, <span id="clk"></span> · built on a laptop with no graphics card</span><span>curl shoryavardhaan.vercel.app</span></footer>
+  <footer><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span></footer>
   </div>
 </div>
 <div class="machine" id="machine"></div>
@@ -713,7 +712,7 @@ function machineText(){const PAD=matchMedia('(max-width:600px)').matches?12:18;c
   `<span class="k">status</span>    <span class="g">● open to work</span>`,`<span class="k">contact</span>   <a href="#" data-copy data-cur="click to copy">${EMAIL}</a>  <span class="c">(click to copy)</span>`,``,
   `<span class="h">## projects</span>`,
   ...P.flatMap(p=>[`<span class="k">${p.name.toLowerCase().padEnd(PAD,' ')}</span>${p.q}`,`${' '.repeat(PAD)}<span class="c">${p.side}</span>  ${p.links.map(([t,u])=>`<a href="${u}" target="_blank" data-cur="${t}">${t}</a>`).join('  ')}`]),``,
-  `<span class="h">## experience</span>`,`<span class="g">*</span> 4mq.org         youth partner, consultant   <span class="c">2026 —</span>`,`<span class="g">*</span> bits&amp;bytes      kolkata fork lead           <span class="c">2026 —</span>`,`<span class="g">*</span> freelance       UI &amp; landing pages        <span class="c">2026 —</span>`,`<span class="c">|</span> beyond-rote     research &amp; outreach lead   <span class="c">Jan–Apr 2026</span>`,`<span class="c">|</span> utsavy          experience designer         <span class="c">Jun–Jul 2025</span>`,``,`<span class="h">## now</span>`,`- leading the bits&amp;bytes Kolkata fork`,`- youth partner at 4MQ.org`,`- rebuilding this site, in public`,``,
+  `<span class="h">## experience</span>`,`<span class="g">*</span> 4mq.org         youth partner, consultant   <span class="c">2026 —</span>`,`<span class="g">*</span> bits&amp;bytes      kolkata fork lead           <span class="c">2026 —</span>`,`<span class="g">*</span> freelance       UI &amp; landing pages        <span class="c">2026 —</span>`,`<span class="c">|</span> beyond-rote     research &amp; outreach lead   <span class="c">Jan–Apr 2026</span>`,`<span class="c">|</span> utsavy          experience designer         <span class="c">Jun–Jul 2025</span>`,``,`<span class="h">## now</span>`,`- leading the bits&amp;bytes Kolkata fork`,`- youth partner at 4MQ.org`,``,
   `<span class="h">## writing</span>`,...POSTS.map(p=>`${p[0].padEnd(PAD>12?10:9,' ')}<a href="/blog/${p[3]}" data-cur="read">${p[1]}</a>`),``,
   `<span class="c"># same site, for machines. flip back to human up top.</span>`];}
 const thumb=$('.hm .thumb'),hmBtns=[...document.querySelectorAll('.hm button')];
