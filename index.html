@@ -403,7 +403,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
           </div>
           <div class="big" id="stkBig" aria-live="polite"><div class="bvis" id="bvis"></div><div class="binfo"><b id="bname"></b><small id="bline"></small><div class="btags" id="btags"></div><div class="bproj" id="bproj"></div></div></div>
         </div>
-        <div class="chips" id="chips"><span data-t="javascript">javascript</span><span data-t="react">react</span><span data-t="python">python</span><span data-t="node">node</span><span data-t="three.js">three.js</span><span data-t="vercel">vercel</span><span data-t="razorpay">razorpay / upi</span><span data-t="arduino">arduino</span><span data-t="embedded">embedded c</span><span data-t="llm">llm agents</span><span data-t="figma">figma</span><span data-t="git">git</span></div>
+        <div class="chips" id="chips"><span data-t="javascript">javascript</span><span data-t="react">react</span><span data-t="python">python</span><span data-t="node">node</span><span data-t="three.js">three.js</span><span data-t="vercel">vercel</span><span data-t="razorpay">razorpay / upi</span><span data-t="arduino">arduino</span><span data-t="embedded">embedded c</span><span data-t="llm">llm agents</span><span data-t="git">git</span></div>
       </div>
     </div>
   </div>
@@ -431,7 +431,7 @@ const P=[
  {name:'Buy4Chai',q:'How do Indian devs get paid when Stripe says no?',side:'15★ · 2026',imgs:['buy4chai_live.png','buy4chai_community.png','buy4chai_readme.png'],links:[['live','https://land-chai.vercel.app/'],['source','https://github.com/vassu-v/Buy4Chai']]},
  {name:'SarkarSathi',q:'Can a citizen complaint survive a municipal office?',side:'top 1,000 / 26k',imgs:['sarkarsathi_cm.jpg'],links:[['source','https://github.com/vassu-v/india-innovates-CivicNTech']]},
  {name:'LiFi Mesh',q:'What if street lamps carried messages when towers fail?',side:'multi-hop · 2025',imgs:['lifi_exhibit.jpeg','lifi_slide.jpeg','lifi_report.png'],links:[['source','https://github.com/vassu-v/D-LiFi-Proto']]},
- {name:'Planning Research',q:'Does a high success rate mean the agent understood?',side:'zenodo · 2026',imgs:['preprint.jpg'],links:[['paper','https://zenodo.org/records/19513284']]},
+ {name:'Planning Research',q:'Does a high success rate mean the agent understood?',side:'zenodo · 2026',imgs:['preprint.jpg'],links:[['paper','https://zenodo.org/records/18196407']]},
 ];
 const POSTS=[['Oct 2026','A 3D room on a laptop with no graphics card','6 min','pixel-budget'],['Jun 2026','Nobody told me to start. That was the point.','5 min','why-i-build'],['May 2026','Why Indian developers can\'t get paid online','4 min','building-buy4chai'],['May 2026','Markets don\'t get disrupted. They get aged out.','3 min','markets-dont-get-disrupted']];
 /* real damped-spring physics, sampled into a CSS linear() easing */
@@ -551,11 +551,11 @@ $('#graph').addEventListener('pointerleave',()=>tip.classList.remove('on'));
 /* ================= stack: big square + flying chips ================= */
 const TOOLS={
  react:{name:'React',line:'UI for most things I ship.',tags:['react','javascript','vercel'],proj:[['Buy4Chai','https://land-chai.vercel.app/']]},
- python:{name:'Python',line:'Research code, agents and the backends behind them.',tags:['python','llm'],proj:[['Planning Research','https://zenodo.org/records/19513284'],['SarkarSathi','https://github.com/vassu-v/india-innovates-CivicNTech']]},
+ python:{name:'Python',line:'Research code, agents and the backends behind them.',tags:['python','llm'],proj:[['Planning Research','https://zenodo.org/records/18196407'],['SarkarSathi','https://github.com/vassu-v/india-innovates-CivicNTech']]},
  three:{name:'Three.js',line:'The 3D room this portfolio used to be.',tags:['three.js','javascript'],proj:[['The pixel budget','/blog/pixel-budget']]},
  hw:{name:'Hardware',line:'Microcontrollers, IR and things that blink.',tags:['arduino','embedded'],proj:[['LiFi Mesh','https://github.com/vassu-v/D-LiFi-Proto']]},
- ui:{name:'UI design',line:'Landing pages and design systems for clients.',tags:['figma','react'],proj:[['Buy4Chai','https://land-chai.vercel.app/']]},
- llm:{name:'LLM agents',line:'Agents that do real work, and research on where they break.',tags:['llm','python','node'],proj:[['SarkarSathi','https://github.com/vassu-v/india-innovates-CivicNTech'],['Planning Research','https://zenodo.org/records/19513284']]},
+ ui:{name:'UI design',line:'Landing pages and design systems for clients.',tags:['react','javascript'],proj:[['Buy4Chai','https://land-chai.vercel.app/']]},
+ llm:{name:'LLM agents',line:'Agents that do real work, and research on where they break.',tags:['llm','python','node'],proj:[['SarkarSathi','https://github.com/vassu-v/india-innovates-CivicNTech'],['Planning Research','https://zenodo.org/records/18196407']]},
 };
 const stk=$('#stk'),tools=[...document.querySelectorAll('#tools .tool')],chipsEl=$('#chips'),btags=$('#btags');
 const chipEls=[...chipsEl.children];chipEls.forEach((c,i)=>c.dataset.i=i);
