@@ -307,8 +307,8 @@ header,main,footer{position:relative;z-index:1}
 header{z-index:50}
 
 /* ---------- cylinder scroll ---------- */
-html.cyl main{perspective:1100px}
-html.cyl .cy{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden;transition-property:opacity,filter,background,border-color,color,box-shadow!important}
+html.cyl,html.cyl body{overflow-x:clip}
+html.cyl .cy{will-change:transform;backface-visibility:hidden;transition-property:opacity,filter,background,border-color,color,box-shadow!important}
 [data-mode="machine"] .cy{transform:none!important}
 
 /* ---------- fan ---------- */
@@ -727,20 +727,20 @@ const clk=()=>$('#clk').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'A
 
 /* ================= CRT phosphor field (green pixels, slow blobs, cursor glow) ================= */
 (function(){const cv=$('#crt'),cx=cv.getContext('2d');let W=0,H=0,cols=0,rows=0,CELL=10,dpr=1,cmx=-1e4,cmy=-1e4,last=0,vis=!document.hidden;
-  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);CELL=innerWidth<600?8:10;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);};
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);CELL=innerWidth<600?14:20;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);};
   size();addEventListener('resize',size);document.addEventListener('visibilitychange',()=>vis=!document.hidden);
   addEventListener('pointermove',e=>{cmx=e.clientX;cmy=e.clientY;},{passive:true});
   const seed=new Float32Array(4096).map(()=>Math.random());
   function frame(now){requestAnimationFrame(frame);if(!vis||reduce&&last)return;if(now-last<50)return;last=now;const t=now/1000;
     const light=document.documentElement.dataset.theme==='light';cx.clearRect(0,0,W,H);
-    const g=light?'26,127,55':'57,211,83',maxA=light?.16:.22,sc=scrollY*.004;
+    const g=light?'26,127,55':'57,211,83',maxA=light?.16:.22,sc=scrollY*.008;
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-      const u=x*.085,v=y*.085+sc;
+      const u=x*.17,v=y*.17+sc;
       let f=Math.sin(u*1.3+t*.35)+Math.sin(v*1.1-t*.28)+Math.sin((u+v)*.7+t*.22)+Math.sin(Math.hypot(u-6,v-4)*.9-t*.5);
       f=(f+4)/8;f=Math.pow(f,3.2);
       const px=x*CELL+CELL/2,py=y*CELL+CELL/2,d=Math.hypot(px-cmx,py-cmy);if(d<160)f+=(1-d/160)*.35;
       const fl=seed[(x*31+y*17)&4095];f*=.82+.18*Math.sin(t*3+fl*20);
-      if(f<.05)continue;cx.fillStyle=`rgba(${g},${Math.min(maxA,f*maxA*1.4)})`;cx.fillRect(x*CELL,y*CELL,CELL-2,CELL-2);}}
+      if(f<.05)continue;cx.fillStyle=`rgba(${g},${Math.min(maxA,f*maxA*1.4)})`;cx.fillRect(x*CELL+1,y*CELL+1,CELL-3,CELL-3);}}
   requestAnimationFrame(frame);})();
 
 /* ================= cylinder scroll: content lives on the inside of a cylinder ================= */
@@ -748,12 +748,15 @@ const clk=()=>$('#clk').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'A
   const SEL='.hero .copy,.portrait,.bento>.card,#experience .sec-h,.hg,.vg,#work .sec-h,.rows .row,#writing .sec-h,.list a,footer';
   let els=[];const collect=()=>{els=[...document.querySelectorAll(SEL)];els.forEach(e=>e.classList.add('cy'));};
   const mainEl=$('main');let ticking=false;
-  function update(){ticking=false;const vh=innerHeight,mid=vh/2,phone=innerWidth<600,MAX=phone?24:34,DEPTH=phone?60:110;
-    mainEl.style.perspectiveOrigin=`50% ${scrollY+mid-mainEl.offsetTop}px`;
-    for(const e of els){const r=e.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80){if(e._cy){e.style.transform='';e._cy=0;}continue;}
-      const c=(r.top+r.bottom)/2;let p=(c-mid)/mid;p=Math.max(-1.25,Math.min(1.25,p));
-      const a=Math.sign(p)*Math.pow(Math.abs(p),1.6)*MAX,z=Math.pow(Math.abs(p),2)*DEPTH;
-      e.style.transform=`translateZ(${z.toFixed(1)}px) rotateX(${(-a).toFixed(2)}deg)`;e._cy=1;}}
+  const pos=e=>{let x=0,y=0,n=e;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return[x,y];};
+  function update(){ticking=false;const vw=innerWidth,vh=innerHeight,mid=vh/2,phone=vw<600,RAD=vh*(phone?.62:.58),TMAX=1.15,P=phone?700:900;
+    for(const e of els){const [lx,ly]=pos(e),w=e.offsetWidth,h=e.offsetHeight,top=ly-scrollY;
+      if(top+h<-120||top>vh+120){if(e._cy){e.style.transform='';e._cy=0;}continue;}
+      const d=top+h/2-mid,th=Math.max(-TMAX,Math.min(TMAX,d/RAD));   /* arc length -> angle on the inner wall */
+      const ty=RAD*Math.sin(th)-d,tz=RAD*(1-Math.cos(th));            /* edges curve toward the viewer */
+      const ox=vw/2-lx,oy=mid-top,cx=w/2-ox,cy=h/2-oy;               /* vanishing point = viewport centre */
+      e.style.transformOrigin=`${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+      e.style.transform=`perspective(${P}px) translate3d(${cx.toFixed(1)}px,${(cy+ty).toFixed(1)}px,${tz.toFixed(1)}px) rotateX(${th.toFixed(4)}rad) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`;e._cy=1;}}
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
   collect();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);new ResizeObserver(req).observe(document.body);
   new MutationObserver(()=>{collect();req();}).observe($('#rows'),{childList:true});setTimeout(()=>{collect();req();},300);req();})();
