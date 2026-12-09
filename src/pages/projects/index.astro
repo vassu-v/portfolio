@@ -1,0 +1,41 @@
+---
+// Projects index: stack filter, featured case rows, side-project cards, hire box.
+import Page from '../../layouts/Page.astro'
+import CaseRow from '../../components/projects/CaseRow.astro'
+import SideCard from '../../components/projects/SideCard.astro'
+import HireBox from '../../components/projects/HireBox.astro'
+import { getProjects } from '../../lib/content'
+import { slugify } from '../../lib/text'
+import { AUTHOR } from '../../data/site'
+
+const projects = await getProjects()
+const feat = projects.filter(p => p.featured), side = projects.filter(p => !p.featured)
+// stacks used by two or more projects get a seg button; the rest go through the "extra" button
+const freq = new Map<string, number>()
+projects.forEach(p => p.stack.forEach(s => freq.set(s, (freq.get(s) || 0) + 1)))
+const top = [...freq].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([s]) => s)
+---
+<Page title={`Projects · ${AUTHOR}`} description="Projects by Shoryavardhaan: Buy4Chai, SarkarSathi, a LiFi street-lamp mesh, AI planning research, and smaller side projects."
+  path="/projects/" active="projects" page="projects" image={projects.find(p => p.images[0])?.images[0]?.src}>
+  <div class="wrap">
+    <section class="ph">
+      <h1 class="rv">Projects</h1>
+      <p class="sub rv">Things people were told to cope without, and the side projects in between.</p>
+    </section>
+    <div class="ctl rv">
+      <div class="seg" id="stackSeg" role="group" aria-label="Filter by stack"><span class="thumb" aria-hidden="true"></span><button type="button" class="on" data-stack="" aria-pressed="true" data-cur="filter">All</button>{top.map(s => <button type="button" data-stack={slugify(s)} aria-pressed="false" data-cur="filter">{s}</button>)}<button type="button" class="extra" data-stack="" hidden data-cur="filter"></button></div>
+    </div>
+    <section class="grp" id="featured"><ol class="cases">
+      {feat.map(p => <CaseRow project={p} />)}
+    </ol></section>
+    {side.length > 0 && <section class="grp" id="side"><h2 class="gh rv">Side projects</h2><ul class="sides">
+      {side.map(p => <SideCard project={p} />)}
+    </ul></section>}
+    <p class="empty" id="empty" hidden>Nothing built with <b id="emptyQ"></b> yet. <button type="button" id="reset" data-cur="reset">Show everything</button></p>
+    <HireBox />
+  </div>
+  <script>
+    import { initStackFilter } from '../../lib/projects/stack-filter'
+    initStackFilter()
+  </script>
+</Page>

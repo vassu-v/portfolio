@@ -4,19 +4,42 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node scripts/build-github.mjs && node scripts/build-content.mjs && vite build",
-    "preview": "vite preview",
-    "build:content": "node scripts/build-content.mjs",
-    "build:github": "node scripts/build-github.mjs"
+    "dev": "astro dev --port 4321",
+    "build": "astro check && astro build",
+    "preview": "astro preview --port 4321",
+    "check": "astro check",
+    "astro": "astro",
+    "compare": "node scripts/compare.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "image-size": "^2.3.0",
+    "oxc-transform-react": "^0.156.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "markdown-it": "^15.0.3",
-    "markdown-it-container": "^4.0.0",
-    "markdown-it-deflist": "^4.0.0",
-    "markdown-it-footnote": "^4.0.0",
-    "shiki": "^4.6.1",
-    "vite": "^8.0.12",
-    "yaml": "^2.9.1"
+    "@astrojs/check": "^0.9.12",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/unist": "^3.0.3",
+    "hast-util-to-string": "^3.0.1",
+    "hastscript": "^9.0.3",
+    "mdast-util-to-string": "^4.0.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "reading-time": "^1.5.0",
+    "remark-definition-list": "^2.0.1",
+    "typescript": "^6.0.3",
+    "unist-util-visit": "^5.2.0"
   }
 }

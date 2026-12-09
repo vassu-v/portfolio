@@ -1,0 +1,28 @@
+---
+// /blog/: every post in year groups, with search, the category pill, topic chips and the hover peek.
+import Page from '../../layouts/Page.astro'
+import PostList from '../../components/blog/PostList.astro'
+import BlogFilters from '../../components/blog/BlogFilters.astro'
+import Peek from '../../components/blog/Peek.astro'
+import { getPosts, tagCounts, slugify, tagUrl } from '../../lib/content'
+import { AUTHOR, BLOG_DESCRIPTION } from '../../data/site'
+
+const posts = await getPosts()
+const categories = [...new Set(posts.map(p => p.category))]
+---
+<Page title={`Writing · ${AUTHOR}`} description={BLOG_DESCRIPTION} path="/blog/" active="blog" page="blog-index">
+  <div class="wrap">
+    <section class="ph">
+      <h1 class="rv">Writing</h1>
+      <p class="sub rv">Notes from building things, and the questions behind them.</p>
+    </section>
+    <BlogFilters categories={categories} />
+    <div class="active-tag" id="activeTag" hidden></div>
+    <div class="posts rv" id="posts">
+      <PostList posts={posts} />
+    </div>
+    <p class="empty" id="empty" hidden>Nothing here matches <b id="emptyQ"></b>. <button type="button" id="reset" data-cur="reset">Show everything</button></p>
+    <section class="topics rv"><h2>Topics</h2><div class="chips">{tagCounts(posts).map(([t, n]) => <a class="chip" href={tagUrl(t)} data-tag={slugify(t)} data-cur="filter">{t}<span>{n}</span></a>)}</div></section>
+  </div>
+  <Peek />
+</Page>

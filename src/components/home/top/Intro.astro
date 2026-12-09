@@ -1,0 +1,13 @@
+---
+// OWNER: home-top. The intro overlay (hellos -> "Hi, I'm Shorya." -> FLIP into the hero) and the
+// boot for everything home-top owns: mode pill, mail pill, résumé, age, portrait.
+// Logic: src/lib/home/top/*.ts
+---
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="stage" id="stage"><div class="av" id="avI"><img src="/img/me.png" alt=""></div><div class="word" id="word"><i class="dot"></i><span class="w">Hello</span></div></div>
+</div>
+
+<script>
+  import { bootHomeTop } from '../../../lib/home/top/boot'
+  bootHomeTop()
+</script>

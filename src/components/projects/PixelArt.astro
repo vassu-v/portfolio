@@ -1,0 +1,7 @@
+---
+// Frozen phosphor tile (see src/lib/projects/pixel-art.ts), shown where a project has no screenshot.
+import { pixelArt } from '../../lib/projects/pixel-art'
+interface Props { seed: string }
+const rects = pixelArt(Astro.props.seed)
+---
+<svg class="px" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">{rects.map(r => <rect x={r.x} y={r.y} width="7" height="7" opacity={r.opacity} />)}</g></svg>

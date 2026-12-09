@@ -1,0 +1,24 @@
+---
+// Featured project row on the projects index: text on the left, cover (or phosphor tile) on the right.
+import type { Project } from '../../lib/content'
+import { slugify } from '../../lib/text'
+import StackChips from './StackChips.astro'
+import LinkRow from './LinkRow.astro'
+import PixelArt from './PixelArt.astro'
+interface Props { project: Project }
+const { project: p } = Astro.props
+const cover = p.images[0]
+---
+<li class="case rv" data-stack={p.stack.map(slugify).join(' ')}>
+  <div class="ct">
+    {(p.year || p.period) && <p class="yr">{p.period || p.year}</p>}
+    <h3><a href={p.url} data-cur="open">{p.title}</a></h3>
+    {p.question && <p class="q">{p.question}</p>}
+    <p class="tg">{p.tagline}</p>
+    <div class="chips"><StackChips stack={p.stack} asButtons /></div>
+    <div class="ln"><LinkRow project={p} /></div>
+  </div>
+  <div class="shot">{cover
+    ? <img src={cover.src} alt={cover.alt} width={cover.width ?? undefined} height={cover.width ? cover.height ?? undefined : undefined} loading="lazy" decoding="async" />
+    : <PixelArt seed={p.slug} />}</div>
+</li>

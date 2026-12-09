@@ -1,0 +1,12 @@
+---
+// Posts grouped by year, newest first: section.yr > h2.yh + ol.plist.
+import PostRow from './PostRow.astro'
+import type { Post } from '../../lib/content'
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+const years = [...new Set(posts.map(p => p.date.slice(0, 4)))]
+---
+{years.map(y => (
+  <section class="yr" data-year={y}><h2 class="yh">{y}</h2><ol class="plist">{posts.filter(p => p.date.startsWith(y)).map(p => <PostRow post={p} />)}</ol></section>
+))}

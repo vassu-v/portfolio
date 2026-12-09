@@ -1,0 +1,17 @@
+---
+// Blog index controls: search (with the "/" shortcut), the category pill with its sliding thumb.
+// The posts, active-tag line, empty state and topics are rendered by the page; this only adds the
+// controls and the script that wires all of them (src/lib/blog/filters.ts).
+import Icon from '../icons/Icon.astro'
+import { slugify } from '../../lib/content'
+interface Props { categories: string[] }
+const { categories } = Astro.props
+---
+<div class="ctl rv">
+    <label class="search" data-cur="type"><Icon name="search" /><input id="q" type="search" placeholder="Search" aria-label="Search posts" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+    <div class="seg" role="group" aria-label="Filter by category"><span class="thumb" aria-hidden="true"></span><button type="button" class="on" data-c="" aria-pressed="true" data-cur="filter">All</button>{categories.map(c => <button type="button" data-c={slugify(c)} aria-pressed="false" data-cur="filter">{c}</button>)}</div>
+  </div>
+<script>
+  import { initBlogFilters } from '../../lib/blog/filters'
+  initBlogFilters()
+</script>

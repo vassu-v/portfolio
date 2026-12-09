@@ -1,0 +1,66 @@
+---
+// Case study: crumbs, question + tagline, links, facts, stats strip, cover, body, screenshots,
+// writing about the project, hire box, related projects, previous/next.
+import type { GetStaticPaths } from 'astro'
+import Page from '../../layouts/Page.astro'
+import Icon from '../../components/icons/Icon.astro'
+import StackChips from '../../components/projects/StackChips.astro'
+import SideCard from '../../components/projects/SideCard.astro'
+import HireBox from '../../components/projects/HireBox.astro'
+import Figure from '../../components/projects/Figure.astro'
+import ProjectLink from '../../components/projects/ProjectLink.astro'
+import { getPosts, getProjects, relatedProjects, statusLabel, LINKS, type Project, type Post } from '../../lib/content'
+import { AUTHOR } from '../../data/site'
+
+export const getStaticPaths = (async () => {
+  const [projects, posts] = await Promise.all([getProjects(), getPosts()])
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: {
+      project, prev: projects[i - 1], next: projects[i + 1],
+      related: relatedProjects(project, projects),
+      writing: posts.filter(w => w.project === project.slug),
+    },
+  }))
+}) satisfies GetStaticPaths
+
+interface Props { project: Project; prev?: Project; next?: Project; related: Project[]; writing: Post[] }
+const { project: p, prev, next, related, writing } = Astro.props
+const [cover, ...rest] = p.images
+const facts = ([
+  [p.period || p.year ? 'When' : '', p.period || p.year],
+  [p.role ? 'Role' : '', p.role],
+  [p.status ? 'Status' : '', p.status && statusLabel(p.status)],
+  [p.license ? 'License' : '', p.license],
+] as [string, string | null][]).filter(([k]) => k)
+const ctaLabel = { live: 'Open live', paper: 'Read the paper', source: 'Source' } as const
+const ctas = LINKS.filter(([k]) => p.links[k]).map(([k]) => k)
+---
+<Page title={`${p.title} · Projects · ${AUTHOR}`} description={p.description} path={p.url} image={cover?.src} imageAlt={cover?.alt}
+  active="projects" page="project" softCrt>
+  <article class="post case-study">
+    <div class="ahead">
+      <div class="crumbs rv"><a class="back" href="/projects/" data-cur="back"><Icon name="back" />Projects</a>{!p.featured && <span>Side project</span>}</div>
+      <h1 class="rv">{p.title}</h1>
+      <p class="sub rv">{p.question || p.tagline}</p>
+      {p.question && <p class="tagline rv">{p.tagline}</p>}
+      {ctas.length > 0 && <div class="ctas rv">{ctas.map((k, j) => <a class:list={['btn', { solid: j === 0 }]} href={p.links[k]} target="_blank" rel="noopener" data-cur={k}>{ctaLabel[k]}<Icon name="arw" /></a>)}</div>}
+      <dl class="facts rv">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div class="fstack"><dt>Stack</dt><dd><span class="chips"><StackChips stack={p.stack} /></span></dd></div></dl>
+    </div>
+    {p.stats.length > 0 && <div class="stats rv" style={`--n:${p.stats.length}`}>{p.stats.map(s => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>}
+    {cover && <div class="hero rv cover"><Figure image={cover} eager /></div>}
+    <div class="body">
+      <div class="prose rv" set:html={p.html} />
+      {rest.length > 0 && <section class="shots"><h2>Screenshots</h2><div class:list={['shotgrid', { one: rest.length === 1 }]}>{rest.map(im => <Figure image={im} />)}</div></section>}
+      {writing.length > 0 && <div class="writing">{writing.map(w => <ProjectLink href={w.url} label="Writing" title={w.title} text={w.subtitle} />)}</div>}
+      <HireBox />
+    </div>
+    <section class="more">
+      {related.length > 0 && <Fragment><h2>Related</h2><ul class="sides">{related.map(r => <SideCard project={r} filterable={false} />)}</ul></Fragment>}
+      <nav class="pn" aria-label="Previous and next projects">
+        {prev ? <a href={prev.url} rel="prev" data-cur="previous"><small><Icon name="back" />Previous</small>{prev.title}</a> : <span></span>}
+        {next ? <a class="r" href={next.url} rel="next" data-cur="next"><small>Next<Icon name="next" /></small>{next.title}</a> : <span></span>}
+      </nav>
+    </section>
+  </article>
+</Page>

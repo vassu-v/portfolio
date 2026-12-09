@@ -1,0 +1,18 @@
+---
+// Small project card: side projects on the index (filterable) and "Related" on case studies.
+import type { Project } from '../../lib/content'
+import { statusLabel } from '../../lib/content'
+import { slugify } from '../../lib/text'
+import Icon from '../icons/Icon.astro'
+import StackChips from './StackChips.astro'
+interface Props { project: Project; filterable?: boolean }
+const { project: p, filterable = true } = Astro.props
+---
+<li class:list={['sc', { rv: filterable }]} data-stack={filterable ? p.stack.map(slugify).join(' ') : undefined}>
+  <div class="sh"><h3><a href={p.url} data-cur="open">{p.title}</a></h3>{p.status
+    ? <span class={`status ${p.status}`}>{statusLabel(p.status)}</span>
+    : p.year && <span class="status plain">{p.year}</span>}</div>
+  <p>{p.tagline}</p>
+  <div class="chips"><StackChips stack={p.stack} asButtons={filterable} /></div>
+  <Icon name="arw" />
+</li>

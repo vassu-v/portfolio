@@ -1,0 +1,49 @@
+---
+// Home page. Composes one component group per owner; each group brings its own markup + script.
+//   home-top    src/components/home/top     intro, hero (+ portrait), header pill behaviour, machine mode
+//   home-bento  src/components/home/bento   commit map, Now, Stack, socials, days counter, graph tooltip
+//   home-lower  src/components/home/lower   experience graph, work rows + fan, writing list, footer
+// The header markup (Header.astro), base shell (Base.astro) and src/lib/home/shell.ts are shared.
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import '../styles/home.css'
+import Intro from '../components/home/top/Intro.astro'
+import Hero from '../components/home/top/Hero.astro'
+import Machine from '../components/home/top/Machine.astro'
+import DaysCounter from '../components/home/bento/DaysCounter.astro'
+import Bento from '../components/home/bento/Bento.astro'
+import GraphTip from '../components/home/bento/GraphTip.astro'
+import Experience from '../components/home/lower/Experience.astro'
+import Work from '../components/home/lower/Work.astro'
+import Writing from '../components/home/lower/Writing.astro'
+import HomeFooter from '../components/home/lower/HomeFooter.astro'
+import Fan from '../components/home/lower/Fan.astro'
+
+const title = 'Shoryavardhaan · student developer, Kolkata'
+const description = 'Student developer in Kolkata building civic tech, hardware and AI: Buy4Chai, SarkarSathi, a LiFi lamp mesh and published planning research.'
+---
+<Base title={title} description={description} crt="grid" mode>
+<Intro />
+<Header variant="home" />
+
+<main class="wrap">
+<div class="human">
+  <Hero><DaysCounter slot="days" /></Hero>
+  <div class="below">
+  <Bento />
+  <Experience />
+  <Work />
+  <Writing />
+  <HomeFooter />
+  </div>
+</div>
+<Machine />
+</main>
+<Fan />
+<GraphTip />
+<div class="toast" id="toast"></div>
+<script>
+  import { initHomeShell } from '../lib/home/shell'
+  initHomeShell()
+</script>
+</Base>

@@ -1,0 +1,8 @@
+---
+// Zoomable project image (cover and screenshots); the page shell's lightbox picks up [data-zoom].
+import type { ProjectImage } from '../../lib/content'
+interface Props { image: ProjectImage; eager?: boolean }
+const { image: im, eager = false } = Astro.props
+const size = im.width ? { width: im.width, height: im.height ?? undefined } : {}
+---
+<figure class="fig" data-zoom><img src={im.src} alt={im.alt} {...size} fetchpriority={eager ? 'high' : undefined} loading={eager ? undefined : 'lazy'} decoding="async" />{im.caption && <figcaption>{im.caption}</figcaption>}</figure>

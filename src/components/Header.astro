@@ -1,0 +1,40 @@
+---
+// The sticky pill header.
+//  variant="home":  logo + section links | mail copy pill | theme | human/machine toggle
+//                   (behaviour of mail + human/machine is the home-top owner's: src/components/home/top)
+//  variant="page":  logo + blog/projects (+ the reading segment on posts) | theme
+// The ◐ button is wired by initThemeToggle (src/lib/theme.ts) on every page.
+import Icon from './icons/Icon.astro'
+import { EMAIL } from '../data/site'
+
+interface Props {
+  variant: 'home' | 'page'
+  /** page variant: which nav item is current */
+  active?: 'blog' | 'projects'
+  /** page variant, posts only: the title shown in the reading segment once you scroll past the h1 */
+  reading?: string
+}
+const { variant, active, reading } = Astro.props
+const NAV = [['blog', '/blog/', 'read'], ['projects', '/projects/', 'open']] as const
+---
+{variant === 'home' ? (
+<header><div class="wrap pills">
+  <nav class="pill nav">
+    <a href="#" class="logo" data-cur="top">shorya</a>
+    <a href="#experience" data-cur="go">experience</a><a href="#work" class="hide-s" data-cur="go">work</a><a href="#writing" class="hide-s" data-cur="go">writing</a><a href="#now" class="hide-s" data-cur="go">now</a>
+  </nav>
+  <div class="right">
+    <button class="pill mail" id="mail" data-cur="click to copy" aria-label="Copy email address"><span class="em">{EMAIL}</span><span class="cp"><Icon name="env" /><span class="cpt">Copy</span></span></button>
+    <div class="pill"><button id="theme" aria-label="Toggle theme" data-cur="theme">◐</button></div>
+    <div class="pill hm" role="group" aria-label="View mode"><span class="thumb" aria-hidden="true"></span>
+      <button data-mode="human" aria-label="Human view" data-cur="human"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20.2c.9-4 3.7-6.2 7.2-6.2s6.3 2.2 7.2 6.2"/></svg><span class="lbl">human</span></button>
+      <button data-mode="machine" aria-label="Machine view" data-cur="machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11.5" rx="3"/><path d="M12 8V4.8"/><circle cx="12" cy="3.6" r="1.1"/><path d="M9.4 13.2v1.4M14.6 13.2v1.4M2.4 12.5v3.2M21.6 12.5v3.2"/></svg><span class="lbl">machine</span></button>
+    </div>
+  </div>
+</div></header>
+) : (
+<header><div class="wrap pills">
+  <nav class="pill nav" aria-label="Site"><a href="/" class="logo" data-cur="home">shorya</a>{NAV.map(([n, h, c]) => <a href={h} data-cur={c} aria-current={active === n ? 'page' : undefined}>{n}</a>)}{reading && <button type="button" class="rd" id="rd" aria-label="Back to top" data-cur="top" tabindex="-1"><span class="rt">{reading}</span><i></i></button>}</nav>
+  <div class="pill"><button id="theme" type="button" aria-label="Toggle theme" data-cur="theme">◐</button></div>
+</div></header>
+)}

@@ -1,0 +1,43 @@
+---
+// Layout for every blog and projects page: Base + skip link + page header + <main id="main"> +
+// footer, with the shared page behaviour (src/lib/pages/shell.ts). Imports pages.css.
+//
+//   <Page title=… description=… path="/blog/" active="blog" page="blog-index">…main content…</Page>
+//
+// Slots: default -> inside <main id="main"> (the old pages put overlays such as .peek in there too)
+//        head    -> extra <head> tags;  after -> after the footer
+import Base, { type OpenGraph } from './Base.astro'
+import Header from '../components/Header.astro'
+import '../styles/pages.css'
+
+interface Props extends Omit<OpenGraph, 'path'> {
+  title: string
+  description: string
+  /** root-relative canonical path */
+  path: string
+  active?: 'blog' | 'projects'
+  /** body[data-page]: 'blog-index' | 'blog-list' | 'post' | 'projects' | 'project' */
+  page: string
+  /** reading pages (posts, case studies): the CRT field fades out as you scroll */
+  softCrt?: boolean
+  /** posts: the title for the header's reading segment (also adds the phone read bar) */
+  reading?: string
+}
+const { title, description, path, active, page, softCrt = false, reading, ...og } = Astro.props
+const bodyAttrs: Record<string, string> = { 'data-page': page, ...(softCrt ? { 'data-crt': 'soft' } : {}) }
+---
+<Base title={title} description={description} og={{ path, ...og }} crt="field" feed bodyAttrs={bodyAttrs}>
+  <slot name="head" slot="head" />
+  <a class="skip" href="#main">Skip to content</a>
+  <Header variant="page" active={active} reading={reading} />
+  {reading && <div class="readbar" id="readbar" aria-hidden="true"></div>}
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="wrap"><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span class="fl"><a href="/blog/feed.xml" data-cur="rss">RSS</a></span></footer>
+  <slot name="after" />
+  <script>
+    import { initPageShell } from '../lib/pages/shell'
+    initPageShell()
+  </script>
+</Base>

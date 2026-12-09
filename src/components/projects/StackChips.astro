@@ -1,0 +1,9 @@
+---
+// A project's stack as chips: filter buttons on the projects index, links to the filtered index elsewhere.
+import { slugify } from '../../lib/text'
+interface Props { stack: string[]; asButtons?: boolean }
+const { stack, asButtons = false } = Astro.props
+---
+{stack.map(s => asButtons
+  ? <button type="button" class="chip" data-stack={slugify(s)} data-cur="filter">{s}</button>
+  : <a class="chip" href={`/projects/?stack=${slugify(s)}`} data-cur="filter">{s}</a>)}

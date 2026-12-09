@@ -1,0 +1,91 @@
+// CRT phosphor field behind every page: a slow plasma of green squares that brightens near the
+// pointer. Two renderers, kept exactly as the old site had them:
+//  - initGridCrt (home): one canvas pixel per square, upscaled with image-rendering:pixelated and a
+//    CSS grid (.crt-grid) drawing the gaps; ~8 fps.
+//  - initFieldCrt (blog/projects): full-resolution canvas with fillRect squares; ~20 fps; with
+//    `soft` (reading pages) it fades out as you scroll past the title.
+// Both pause while the tab is hidden and redraw when the theme changes.
+import { clamp } from './motion'
+
+const seedField = () => new Float32Array(4096).map(() => Math.random())
+
+export function initGridCrt(reduce: boolean): void {
+  const cv = document.getElementById('crt') as HTMLCanvasElement | null
+  const grid = document.querySelector<HTMLElement>('.crt-grid')
+  const cx = cv?.getContext('2d')
+  if (!cv || !grid || !cx) return
+  let C = 36, cols = 0, rows = 0, img: ImageData | null = null, cmx = -1e4, cmy = -1e4, last = 0, vis = !document.hidden, raf = 0
+  const seed = seedField()
+  const size = () => {
+    C = innerWidth < 600 ? 26 : 36; cols = Math.ceil(innerWidth / C); rows = Math.ceil(innerHeight / C)
+    cv.width = cols; cv.height = rows
+    cv.style.width = cols * C + 'px'; cv.style.height = rows * C + 'px'
+    grid.style.setProperty('--c', C + 'px'); img = cx.createImageData(cols, rows); draw(performance.now())
+  }
+  function draw(now: number) {
+    if (!img) return
+    const t = now / 1000, light = document.documentElement.dataset.theme === 'light'
+    const [r, g, b] = light ? [26, 127, 55] : [57, 211, 83], maxA = light ? .16 : .22, sc = scrollY * .014, px = img.data, mx = cmx / C, my = cmy / C
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const u = x * .3, v = y * .3 + sc
+      let f = Math.sin(u * 1.3 + t * .35) + Math.sin(v * 1.1 - t * .28) + Math.sin((u + v) * .7 + t * .22) + Math.sin(Math.hypot(u - 6, v - 4) * .9 - t * .5)
+      f = Math.pow((f + 4) / 8, 3.2)
+      const d = Math.hypot(x + .5 - mx, y + .5 - my) * C
+      if (d < 160) f += (1 - d / 160) * .35
+      f *= .82 + .18 * Math.sin(t * 3 + seed[(x * 31 + y * 17) & 4095]! * 20)
+      const k = (y * cols + x) * 4
+      px[k] = r; px[k + 1] = g; px[k + 2] = b; px[k + 3] = f < .05 ? 0 : Math.min(maxA, f * maxA * 1.4) * 255
+    }
+    cx!.putImageData(img, 0, 0)
+  }
+  function frame(now: number) {
+    raf = 0
+    if (!vis) return
+    if (now - last >= 125) { last = now; draw(now) }
+    if (!reduce) raf = requestAnimationFrame(frame)
+  }
+  const start = () => { if (!raf && vis) raf = requestAnimationFrame(frame) }
+  addEventListener('resize', size); size()
+  document.addEventListener('visibilitychange', () => { vis = !document.hidden; start() })
+  addEventListener('pointermove', e => { cmx = e.clientX; cmy = e.clientY; if (reduce) draw(performance.now()) }, { passive: true })
+  new MutationObserver(() => draw(performance.now())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  start()
+}
+
+export function initFieldCrt(reduce: boolean): void {
+  const cv = document.getElementById('crt') as HTMLCanvasElement | null
+  const cx = cv?.getContext('2d')
+  if (!cv || !cx) return
+  const d = document.documentElement, soft = document.body.dataset.crt === 'soft'
+  let W = 0, H = 0, cols = 0, rows = 0, CELL = 36, cmx = -1e4, cmy = -1e4, last = 0, vis = !document.hidden, drawn = false
+  const size = () => {
+    const dpr = Math.min(2, devicePixelRatio || 1); CELL = innerWidth < 600 ? 26 : 36; W = innerWidth; H = innerHeight
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); drawn = false
+  }
+  size(); addEventListener('resize', size); document.addEventListener('visibilitychange', () => { vis = !document.hidden })
+  addEventListener('pointermove', e => { cmx = e.clientX; cmy = e.clientY }, { passive: true })
+  const seed = seedField()
+  // reading pages: the field sits behind the title and dims away once you're reading
+  const fade = () => (soft ? clamp(1 - scrollY / (innerHeight * .75), .0, 1) : 1)
+  function frame(now: number) {
+    requestAnimationFrame(frame)
+    if (!vis || (reduce && drawn) || now - last < 50) return
+    const k = fade(); cv!.style.opacity = soft ? String(k * (d.dataset.theme === 'light' ? .55 : .9)) : ''
+    if (soft && k <= .01) { if (drawn) { cx!.clearRect(0, 0, W, H); drawn = false } last = now; return }
+    last = now; drawn = true
+    const t = now / 1000, light = d.dataset.theme === 'light'
+    cx!.clearRect(0, 0, W, H)
+    const g = light ? '26,127,55' : '57,211,83', maxA = light ? .16 : .22, sc = scrollY * .008
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const u = x * .3, v = y * .3 + sc * 1.8
+      let f = Math.sin(u * 1.3 + t * .35) + Math.sin(v * 1.1 - t * .28) + Math.sin((u + v) * .7 + t * .22) + Math.sin(Math.hypot(u - 6, v - 4) * .9 - t * .5)
+      f = Math.pow((f + 4) / 8, 3.2)
+      const px = x * CELL + CELL / 2, py = y * CELL + CELL / 2, dd = Math.hypot(px - cmx, py - cmy)
+      if (dd < 160) f += (1 - dd / 160) * .35
+      f *= .82 + .18 * Math.sin(t * 3 + seed[(x * 31 + y * 17) & 4095]! * 20)
+      if (f < .05) continue
+      cx!.fillStyle = `rgba(${g},${Math.min(maxA, f * maxA * 1.4)})`; cx!.fillRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4)
+    }
+  }
+  requestAnimationFrame(frame)
+}

@@ -1,0 +1,155 @@
+// The content layer the pages use: posts and projects with every derived field the old
+// scripts/build-content.mjs computed (urls, date labels, reading time, toc, excerpts, sorting,
+// related items). Pure data, no markup. Shared by blog, projects and the home page.
+import { getCollection, type CollectionEntry } from 'astro:content'
+import { slugify, fmtDate, clip } from './text'
+import { imgSize, type Size } from './img-size'
+import type { SiteFrontmatter, TocItem } from './markdown/rehype-site'
+
+const SHOW_DRAFTS = !!(import.meta.env.SHOW_DRAFTS || process.env.SHOW_DRAFTS)
+
+export type PostEntry = CollectionEntry<'posts'>
+export type ProjectEntry = CollectionEntry<'projects'>
+export type { TocItem }
+
+const siteMeta = (e: PostEntry | ProjectEntry): SiteFrontmatter =>
+  ((e.rendered?.metadata?.frontmatter as { site?: SiteFrontmatter } | undefined)?.site) ?? { toc: [], words: 0, readMinutes: 1, text: '' }
+
+export interface Post {
+  entry: PostEntry
+  slug: string
+  url: string
+  title: string
+  subtitle: string
+  description: string
+  date: string
+  precision: 'day' | 'month'
+  dateLabel: string
+  updated: string | null
+  category: string
+  tags: string[]
+  hero: string | null
+  heroAlt: string
+  heroCaption: string
+  /** intrinsic size of the hero image, if local */
+  heroSize: Size | null
+  draft: boolean
+  featured: boolean
+  external: string | null
+  platform: string | null
+  project: string | null
+  keywords: string[]
+  readMinutes: number
+  words: number
+  /** rendered body HTML (same markup the old build produced) */
+  html: string
+  toc: TocItem[]
+  /** body as plain text (search index, excerpts) */
+  text: string
+  showToc: boolean
+}
+
+export interface ProjectImage { src: string; alt: string; caption: string; width: number | null; height: number | null }
+export type ProjectStatus = 'shipped' | 'wip' | 'parked'
+export const STATUS: Record<ProjectStatus, string> = { shipped: 'Shipped', wip: 'In progress', parked: 'Parked' }
+export const statusLabel = (s: string) => STATUS[s as ProjectStatus] ?? s
+export const LINKS = [['live', 'Live'], ['source', 'Source'], ['paper', 'Paper']] as const
+export type LinkKind = (typeof LINKS)[number][0]
+
+export interface Project {
+  entry: ProjectEntry
+  slug: string
+  url: string
+  title: string
+  tagline: string
+  question: string
+  year: string | null
+  period: string | null
+  role: string | null
+  status: string | null
+  license: string | null
+  stack: string[]
+  topics: string[]
+  links: Partial<Record<LinkKind, string>>
+  stats: { value: string; label: string }[]
+  images: ProjectImage[]
+  featured: boolean
+  order: number
+  draft: boolean
+  description: string
+  html: string
+  toc: TocItem[]
+  text: string
+}
+
+function toPost(e: PostEntry): Post {
+  const d = e.data, m = siteMeta(e)
+  const external = d.external
+  return {
+    entry: e, slug: e.id, url: `/blog/${e.id}/`,
+    title: d.title, subtitle: d.subtitle,
+    description: d.description || d.subtitle || clip(m.text),
+    date: d.date, precision: d.datePrecision, dateLabel: fmtDate(d.date, d.datePrecision),
+    updated: d.updated ?? null,
+    category: d.category, tags: d.tags,
+    hero: d.hero, heroAlt: d.heroAlt, heroCaption: d.heroCaption, heroSize: imgSize(d.hero),
+    draft: d.draft, featured: d.featured,
+    external, platform: d.platform || (external ? new URL(external).hostname.replace(/^www\./, '') : null),
+    project: d.project, keywords: d.keywords,
+    readMinutes: d.readMinutes ?? m.readMinutes,
+    words: m.words, html: e.rendered?.html ?? '', toc: m.toc, text: m.text,
+    showToc: d.toc != null ? d.toc : m.toc.filter(h => h.level === 2).length >= 3 && m.words > 700,
+  }
+}
+
+function toProject(e: ProjectEntry): Project {
+  const d = e.data, m = siteMeta(e)
+  const links: Project['links'] = {}
+  for (const [k] of LINKS) if (d.links[k]) links[k] = d.links[k]
+  return {
+    entry: e, slug: e.id, url: `/projects/${e.id}/`,
+    title: d.title, tagline: d.tagline, question: d.question,
+    year: d.year, period: d.period, role: d.role, status: d.status, license: d.license,
+    stack: d.stack, topics: d.topics, links, stats: d.stats,
+    images: d.images.map(im => { const s = imgSize(im.src); return { ...im, width: s?.w ?? null, height: s?.h ?? null } }),
+    featured: d.featured, order: d.order, draft: d.draft,
+    description: d.description || d.tagline || clip(m.text),
+    html: e.rendered?.html ?? '', toc: m.toc, text: m.text,
+  }
+}
+
+/** All posts, newest first (drafts only with SHOW_DRAFTS=1). */
+export async function getPosts(): Promise<Post[]> {
+  return (await getCollection('posts')).map(toPost).filter(p => SHOW_DRAFTS || !p.draft)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
+}
+
+/** All projects: featured first, then `order`, then title. */
+export async function getProjects(): Promise<Project[]> {
+  return (await getCollection('projects')).map(toProject).filter(p => SHOW_DRAFTS || !p.draft)
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order || a.title.localeCompare(b.title))
+}
+
+/** Up to 3 posts sharing tags (x3), category (x2) and keywords (x1). */
+export function relatedPosts(p: Post, all: Post[]): Post[] {
+  const tags = new Set(p.tags), kw = new Set(p.keywords)
+  return all.filter(o => o !== p).map((o, i) => ({ o, i, s: o.tags.filter(t => tags.has(t)).length * 3 + (o.category === p.category ? 2 : 0) + o.keywords.filter(k => kw.has(k)).length }))
+    .sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 3).map(x => x.o)
+}
+
+/** Up to 3 projects sharing topics (x3), stack (x2) and featured-ness (x1), score > 2. */
+export function relatedProjects(p: Project, all: Project[]): Project[] {
+  const st = new Set(p.stack), tp = new Set(p.topics)
+  return all.filter(o => o !== p).map((o, i) => ({ o, i, s: o.topics.filter(t => tp.has(t)).length * 3 + o.stack.filter(s => st.has(s)).length * 2 + (o.featured === p.featured ? 1 : 0) }))
+    .filter(x => x.s > 2).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 3).map(x => x.o)
+}
+
+/** [tag, count] pairs, most used first. */
+export function tagCounts(posts: Post[]): [string, number][] {
+  const m = new Map<string, number>()
+  posts.forEach(p => p.tags.forEach(t => m.set(t, (m.get(t) || 0) + 1)))
+  return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+}
+
+export const tagUrl = (t: string) => `/blog/tags/${slugify(t)}/`
+export { slugify }

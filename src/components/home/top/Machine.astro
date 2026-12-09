@@ -1,0 +1,9 @@
+---
+// OWNER: home-top. Machine mode: filled on the client when data-mode="machine"
+// (src/lib/home/top/machine.ts). The newest four posts are serialised here at build time.
+import { getPosts } from '../../../lib/content'
+import type { MachinePost } from '../../../lib/home/top/machine'
+
+const posts: MachinePost[] = (await getPosts()).slice(0, 4).map(p => [p.dateLabel.replace(/^\d+ /, ''), p.title, p.slug])
+---
+<div class="machine" id="machine" data-posts={JSON.stringify(posts)}></div>

@@ -1,0 +1,7 @@
+---
+// "Writing" card on a case study pointing at a post about the project.
+import Icon from '../icons/Icon.astro'
+interface Props { href: string; label: string; title: string; text: string; cur?: string }
+const { href, label, title, text, cur = 'read' } = Astro.props
+---
+<a class="projlink" href={href} data-cur={cur}><span><small>{label}</small><b>{title}</b><span>{text}</span></span><Icon name="next" /></a>

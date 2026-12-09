@@ -1,0 +1,18 @@
+---
+// The site's inline SVG icons, byte-for-byte the ones the old pages used.
+//   arw: ↗ (links out)  back: ←  next: →  search  chev: ⌄  env: envelope (phone mail pill)
+export type IconName = 'arw' | 'back' | 'next' | 'search' | 'chev' | 'env'
+interface Props { name: IconName; class?: string }
+const { name, class: extra } = Astro.props
+const PATHS: Record<IconName, string> = {
+  arw: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+  back: '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+  next: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>',
+  env: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+}
+// arw/back/next carry class="arw" (sized + animated by CSS); search/chev are sized by their parent.
+const cls = extra ?? (name === 'arw' || name === 'back' || name === 'next' ? 'arw' : name === 'env' ? 'env' : undefined)
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={PATHS[name]} />

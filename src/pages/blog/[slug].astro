@@ -1,0 +1,58 @@
+---
+// /blog/<slug>/: one post. Crumbs, title, byline, hero, contents (desktop rail + phone fold-out),
+// the rendered body, external-piece note, project link, tags, keep reading, newer/older.
+import type { GetStaticPaths } from 'astro'
+import Page from '../../layouts/Page.astro'
+import Icon from '../../components/icons/Icon.astro'
+import TocList from '../../components/blog/TocList.astro'
+import Chip from '../../components/blog/Chip.astro'
+import { getPosts, getProjects, relatedPosts, slugify, tagUrl, type Post, type Project } from '../../lib/content'
+import { dims } from '../../lib/img-size'
+import { AUTHOR } from '../../data/site'
+
+export const getStaticPaths = (async () => {
+  const [posts, projects] = await Promise.all([getPosts(), getProjects()])
+  const bySlug = new Map(projects.map(p => [p.slug, p]))
+  return posts.map((post, i) => ({
+    params: { slug: post.slug },
+    props: { post, newer: posts[i - 1], older: posts[i + 1], related: relatedPosts(post, posts), project: post.project ? bySlug.get(post.project) : undefined },
+  }))
+}) satisfies GetStaticPaths
+
+interface Props { post: Post; newer?: Post; older?: Post; related: Post[]; project?: Project }
+const { post: p, newer, older, related, project } = Astro.props
+const hs = p.heroSize
+const tall = !!hs && hs.h / hs.w > 0.9
+const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
+---
+<Page title={`${p.title} · ${AUTHOR}`} description={p.description} path={p.url} type="article" image={p.hero} imageAlt={p.heroAlt}
+  published={p.date} modified={p.updated} tags={p.tags} active="blog" page="post" softCrt reading={p.title}>
+  <article class:list={['post', { 'has-toc': toc.length }]}>
+    <div class="ahead">
+      <div class="crumbs rv"><a class="back" href="/blog/" data-cur="back"><Icon name="back" />Writing</a><a href={`/blog/?c=${slugify(p.category)}`} data-cur="filter">{p.category}</a></div>
+      <h1 class="rv">{p.title}</h1>
+      {p.subtitle && <p class="sub rv">{p.subtitle}</p>}
+      <div class="byline rv"><img src="/img/me.png" alt="" width="34" height="34"><span><b>Shoryavardhaan</b><span class="bm"><time datetime={p.date}>{p.dateLabel}</time><i class="sep"></i>{p.external ? `excerpt · ${p.readMinutes} min on ${p.platform}` : `${p.readMinutes} min read`}</span></span></div>
+      {p.draft && <p class="draft">Draft, not published.</p>}
+    </div>
+    {p.hero && <figure class:list={['hero rv', { tall }]} data-zoom><img src={p.hero} alt={p.heroAlt} {...dims(p.hero)} fetchpriority="high" decoding="async">{p.heroCaption && <figcaption>{p.heroCaption}</figcaption>}</figure>}
+    <div class="body">
+      {toc.length > 0 && <>
+        <aside class="toc" aria-label="Contents"><nav><p>Contents</p><TocList toc={toc} /></nav></aside>
+        <details class="mtoc"><summary data-cur="open">Contents<Icon name="chev" /></summary><TocList toc={toc} /></details>
+      </>}
+      <div class="prose rv" set:html={p.html} />
+      {p.external && <div class="extnote"><p>This is the short version. The full piece is on {p.platform}.</p><a class="btn solid" href={p.external} target="_blank" rel="noopener" data-cur="open">Read on {p.platform}<Icon name="arw" /></a></div>}
+      {project && <a class="projlink" href={project.url} data-cur="open"><span><small>The project</small><b>{project.title}</b><span>{project.tagline}</span></span><Icon name="next" /></a>}
+      {p.tags.length > 0 && <div class="endtags">{p.tags.map(t => <Chip href={tagUrl(t)} cur="topic">{t}</Chip>)}</div>}
+    </div>
+    <section class="more">
+      <h2>Keep reading</h2>
+      <ul class="list">{related.map(r => <li><a href={r.url} data-cur="read"><span class="t">{r.title}<small>{r.subtitle}</small></span><span class="dt">{r.dateLabel}<Icon name="arw" /></span></a></li>)}</ul>
+      <nav class="pn" aria-label="Newer and older posts">
+        {newer ? <a href={newer.url} rel="prev" data-cur="newer"><small><Icon name="back" />Newer</small>{newer.title}</a> : <span></span>}
+        {older ? <a class="r" href={older.url} rel="next" data-cur="older"><small>Older<Icon name="next" /></small>{older.title}</a> : <span></span>}
+      </nav>
+    </section>
+  </article>
+</Page>

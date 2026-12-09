@@ -1,0 +1,9 @@
+---
+// OWNER: home-lower. The newest four posts from the posts collection, rendered at build time
+// ("<Mon YYYY>", title, /blog/<slug>/). Keep this in step with the blog by rebuilding, not by hand.
+import { getPosts } from '../../../lib/content'
+import Icon from '../../icons/Icon.astro'
+
+const posts = (await getPosts()).slice(0, 4).map(p => ({ url: `/blog/${p.slug}/`, title: p.title, label: p.dateLabel.replace(/^\d+ /, '') }))
+---
+<section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog/" class="more-lk" data-cur="read">All posts<Icon name="arw" /></a></div><div class="list" id="posts">{posts.map(p => <a class="rv" href={p.url} data-cur="read"><span class="t">{p.title}</span><span class="dt">{p.label}<Icon name="arw" /></span></a>)}</div></section>

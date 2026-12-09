@@ -1,0 +1,6 @@
+---
+// A pill link (tags at the end of a post).
+interface Props { href: string; cur?: string }
+const { href, cur = 'filter' } = Astro.props
+---
+<a class="chip" href={href} data-cur={cur}><slot /></a>

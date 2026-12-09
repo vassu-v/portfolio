@@ -1,0 +1,78 @@
+---
+// The document shell every page shares: <head> (meta, fonts, favicon, no-flash theme), the CRT
+// background, the agent cursor, then the page's own body. Page CSS is imported by the page/layout
+// that uses this (home.css on /, pages.css via Page.astro), after base.css.
+//
+// Slots:  default -> everything after the cursor (header, main, footer, overlays)
+//         head    -> extra <head> tags
+import '../styles/base.css'
+import Cursor from '../components/shell/Cursor.astro'
+import Crt from '../components/shell/Crt.astro'
+import { AUTHOR, DEFAULT_OG, FAVICON, SITE } from '../data/site'
+import { themeBootstrap } from '../lib/theme'
+import { absUrl } from '../lib/text'
+
+export interface OpenGraph {
+  /** root-relative canonical path, e.g. "/blog/pixel-budget/" */
+  path: string
+  type?: 'website' | 'article'
+  image?: string | null
+  imageAlt?: string | null
+  published?: string | null
+  modified?: string | null
+  tags?: string[]
+}
+
+interface Props {
+  title: string
+  description: string
+  /** canonical + Open Graph tags (blog/projects). The home page has none, like the old site. */
+  og?: OpenGraph
+  /** 'grid' on the home page, 'field' on blog/projects */
+  crt: 'grid' | 'field'
+  /** <html data-mode="human">: the home page's human/machine switch (restored before paint) */
+  mode?: boolean
+  /** body attributes, e.g. { 'data-page': 'post', 'data-crt': 'soft' } */
+  bodyAttrs?: Record<string, string>
+  /** <link rel="alternate"> to the RSS feed + theme-color (blog/projects) */
+  feed?: boolean
+}
+const { title, description, og, crt, mode = false, bodyAttrs = {}, feed = false } = Astro.props
+const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mode={mode ? 'human' : undefined}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{og && <>
+<link rel="canonical" href={SITE + og.path}>
+<meta property="og:site_name" content={AUTHOR}>
+<meta property="og:type" content={og.type ?? 'website'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={SITE + og.path}>
+<meta property="og:image" content={ogImage}>
+{og.imageAlt && <meta property="og:image:alt" content={og.imageAlt}>}
+<meta name="twitter:card" content="summary_large_image">
+{og.published && <meta property="article:published_time" content={og.published}>}
+{og.modified && <meta property="article:modified_time" content={og.modified}>}
+{(og.tags ?? []).map(t => <meta property="article:tag" content={t}>)}
+</>}
+{feed && <meta name="theme-color" content="#0b0b0c">}
+<link rel="icon" type="image/svg+xml" href={FAVICON}>
+{feed && <link rel="alternate" type="application/rss+xml" title={`${AUTHOR} · Writing`} href="/blog/feed.xml">}
+<script is:inline set:html={themeBootstrap(mode)} />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<slot name="head" />
+</head>
+<body {...bodyAttrs}>
+<Crt variant={crt} />
+<Cursor />
+<slot />
+</body>
+</html>

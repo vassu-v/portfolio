@@ -1,0 +1,7 @@
+---
+// The contents list, shared by the desktop rail and the phone fold-out.
+import type { TocItem } from '../../lib/content'
+interface Props { toc: TocItem[] }
+const { toc } = Astro.props
+---
+<ol>{toc.map(h => <li class={`l${h.level}`}><a href={`#${h.id}`} data-cur="jump">{h.text}</a></li>)}</ol>

@@ -1,0 +1,26 @@
+---
+// OWNER: home-lower. Experience as git: a horizontal branch graph on desktop (#hgsvg + #hgcard, drawn
+// in the browser because it depends on the column width and on "now"), and a vertical git log on
+// phones (#vrows rendered here, its #vgsvg lines drawn against live row offsets).
+import { EXPERIENCE } from '../../../data/experience'
+import { assignLanes, logEvents, span, vGutter } from '../../../lib/home/lower/graph'
+
+const { lanes } = assignLanes()
+const byKey = new Map(EXPERIENCE.map(b => [b.k, b]))
+const events = logEvents().map(e => ({ ...e, b: byKey.get(e.k)! }))
+---
+<section class="sec" id="experience"><div class="sec-h rv"><h2>Experience</h2></div>
+  <div class="hg rv" id="hg">
+    <div class="hg-scroll"><svg id="hgsvg" role="img" aria-label="Experience as a git branch graph"></svg></div>
+    <div class="hg-card" id="hgcard" aria-live="polite"></div>
+  </div>
+  <div class="vg rv" id="vg"><svg class="vgsvg" id="vgsvg" aria-hidden="true"></svg><div class="vrows" id="vrows" style={`margin-left:${vGutter(lanes)}px`}><div class="vr head" data-row="head"><div class="vt">HEAD → main · now</div></div>{events.map(({ b, kind }) => kind === 'end'
+    ? <div class="vr merge" data-k={b.k} data-kind="end" aria-hidden="true"></div>
+    : <div class="vr start" data-k={b.k} data-kind="start"><div class="vt"><b style={`color:${b.col}`}>{b.name}</b><span class="va">{span(b)}</span><span class="vs">{b.roles.at(-1)![0]} · {b.type}</span></div><div class="vm"><div><div class="roles">{b.roles.map(([r, p]) => <span><b>{r}</b> · {p}</span>)}</div><p>{b.desc}</p></div></div></div>)}</div></div></section>
+
+<script>
+  import { initHGraph } from '../../../lib/home/lower/hgraph'
+  import { initVGraph } from '../../../lib/home/lower/vgraph'
+  initHGraph()
+  initVGraph()
+</script>

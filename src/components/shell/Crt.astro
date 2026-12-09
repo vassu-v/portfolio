@@ -1,0 +1,9 @@
+---
+// CRT background markup. 'grid' = home (pixelated canvas + CSS gap grid), 'field' = blog/projects.
+// Behaviour: src/lib/crt.ts (initGridCrt / initFieldCrt).
+interface Props { variant: 'grid' | 'field' }
+const { variant } = Astro.props
+---
+{variant === 'grid'
+  ? <div class="crt-wrap" aria-hidden="true"><canvas id="crt"></canvas><div class="crt-grid"></div></div>
+  : <canvas id="crt" aria-hidden="true"></canvas>}<div class="crt-fx" aria-hidden="true"></div>

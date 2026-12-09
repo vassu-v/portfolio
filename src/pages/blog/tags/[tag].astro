@@ -1,0 +1,32 @@
+---
+// /blog/tags/<tag>/: the posts with one tag, in year groups, with the hover peek.
+import type { GetStaticPaths } from 'astro'
+import Page from '../../../layouts/Page.astro'
+import Icon from '../../../components/icons/Icon.astro'
+import PostList from '../../../components/blog/PostList.astro'
+import Peek from '../../../components/blog/Peek.astro'
+import { getPosts, tagCounts, slugify, type Post } from '../../../lib/content'
+import { AUTHOR } from '../../../data/site'
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts()
+  return tagCounts(posts).map(([tag]) => ({ params: { tag: slugify(tag) }, props: { tag, posts: posts.filter(p => p.tags.includes(tag)) } }))
+}) satisfies GetStaticPaths
+
+interface Props { tag: string; posts: Post[] }
+const { tag, posts } = Astro.props
+---
+<Page title={`${tag} · Writing · ${AUTHOR}`} description={`Posts about ${tag} by ${AUTHOR}.`} path={`/blog/tags/${slugify(tag)}/`} active="blog" page="blog-list">
+  <div class="wrap">
+    <section class="ph">
+      <a class="back rv" href="/blog/" data-cur="back"><Icon name="back" />Writing</a>
+      <h1 class="rv">{tag}</h1>
+      <p class="sub rv">{posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged {tag}.</p>
+    </section>
+    <div class="posts rv">
+      <PostList posts={posts} />
+    </div>
+    <p class="alltags rv"><a href="/blog/tags/" data-cur="open">All topics<Icon name="next" /></a></p>
+  </div>
+  <Peek />
+</Page>

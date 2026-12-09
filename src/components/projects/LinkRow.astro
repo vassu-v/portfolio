@@ -1,0 +1,8 @@
+---
+// Live / Source / Paper links of a case row.
+import Icon from '../icons/Icon.astro'
+import { LINKS, type Project } from '../../lib/content'
+interface Props { project: Project }
+const { links } = Astro.props.project
+---
+{LINKS.filter(([k]) => links[k]).map(([k, l]) => <a href={links[k]} target="_blank" rel="noopener" data-cur={k}>{l}<Icon name="arw" /></a>)}

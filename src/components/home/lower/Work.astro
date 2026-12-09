@@ -1,0 +1,14 @@
+---
+// OWNER: home-lower. Work rows from src/data/work.ts, rendered at build time. A row click opens its
+// case study; hovering a row shows the screenshot fan (Fan.astro, outside main).
+import { WORK } from '../../../data/work'
+import Icon from '../../icons/Icon.astro'
+
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
+---
+<section class="sec" id="work"><div class="sec-h rv"><h2>Work</h2><a href="/projects/" class="more-lk" data-cur="open">All projects<Icon name="arw" /></a></div><ul class="rows" id="rows">{WORK.map((p, i) => <li class="row rv" data-p={i} data-cur={p.slug ? 'read' : 'open'}><div class="nm">{p.name} <span class="meta">{p.side}</span></div><div class="q">{p.q}</div><div class="ln">{p.slug && <a href={`/projects/${p.slug}/`} data-cur="read">Case study<Icon name="arw" /></a>}{p.links.map(([t, u]) => <a href={u} target="_blank" rel="noopener" data-cur={`open ${t}`}>{cap(t)}<Icon name="arw" /></a>)}</div></li>)}</ul></section>
+
+<script>
+  import { initWork } from '../../../lib/home/lower/work'
+  initWork()
+</script>
