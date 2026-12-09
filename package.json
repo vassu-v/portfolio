@@ -5,12 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-github.mjs && node scripts/build-content.mjs && vite build",
     "preview": "vite preview",
-    "build:blog": "node scripts/build-blog.mjs"
+    "build:content": "node scripts/build-content.mjs",
+    "build:github": "node scripts/build-github.mjs"
   },
-  "dependencies": {},
   "devDependencies": {
-    "vite": "^8.0.12"
+    "markdown-it": "^15.0.3",
+    "markdown-it-container": "^4.0.0",
+    "markdown-it-deflist": "^4.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "shiki": "^4.6.1",
+    "vite": "^8.0.12",
+    "yaml": "^2.9.1"
   }
 }

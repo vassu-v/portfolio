@@ -1,0 +1,18 @@
+---
+title: FitHub
+tagline: Reps from a phone or a band.
+status: shipped
+stack: [ESP8266, MPU-6050, WebSocket]
+topics: [Hardware, Fitness]
+links:
+  source: https://github.com/vassu-v/FitHub
+stats:
+  - { value: "1", label: GitHub star }
+  - { value: 3 hours, label: To build }
+featured: false
+order: 5
+---
+
+A gamified fitness tracker for students: no app install, no account. Count reps with a DIY ESP8266 + MPU-6050 band, or just your phone's motion sensor.
+
+Live rep counter over WebSocket, milestone badges against yourself, and a shareable workout card. Built in 3 hours.

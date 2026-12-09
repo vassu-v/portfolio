@@ -1,0 +1,587 @@
+[
+  {
+    "slug": "buy4chai",
+    "title": "Buy4Chai",
+    "tagline": "Self-hosted supporter page for devs Stripe locked out of.",
+    "question": "How do Indian devs get paid when Stripe says no?",
+    "year": "2026",
+    "period": "Early 2026",
+    "role": null,
+    "status": null,
+    "stack": [
+      "JavaScript",
+      "Razorpay",
+      "UPI",
+      "Vercel"
+    ],
+    "topics": [
+      "Open source",
+      "Payments"
+    ],
+    "links": {
+      "live": "https://land-chai.vercel.app/",
+      "source": "https://github.com/vassu-v/Buy4Chai"
+    },
+    "stats": [
+      {
+        "value": "15",
+        "label": "GitHub stars"
+      },
+      {
+        "value": "10",
+        "label": "Forks"
+      },
+      {
+        "value": "0%",
+        "label": "Platform fee"
+      },
+      {
+        "value": "10 min",
+        "label": "From fork to deployed"
+      }
+    ],
+    "cover": {
+      "src": "/img/projects/buy4chai_live.png",
+      "alt": "Buy4Chai live supporter page showing the \"Buy me a chai\" checkout button and profile header",
+      "caption": "The live supporter page. Supporters pick an amount and check out without leaving it.",
+      "width": 1249,
+      "height": 610
+    },
+    "images": [
+      {
+        "src": "/img/projects/buy4chai_live.png",
+        "alt": "Buy4Chai live supporter page showing the \"Buy me a chai\" checkout button and profile header",
+        "caption": "The live supporter page. Supporters pick an amount and check out without leaving it.",
+        "width": 1249,
+        "height": 610
+      },
+      {
+        "src": "/img/projects/buy4chai_readme.png",
+        "alt": "Buy4Chai GitHub README with the project tagline, tech stack badges, and quick-start links",
+        "caption": "The README. Fork, add your keys, push to Vercel.",
+        "width": 905,
+        "height": 548
+      },
+      {
+        "src": "/img/projects/buy4chai_community.png",
+        "alt": "Reddit and X posts from developers reacting positively to Buy4Chai after its launch",
+        "caption": "Developers reacting after the launch, on Reddit and X.",
+        "width": 642,
+        "height": 497
+      }
+    ],
+    "featured": true,
+    "order": 1,
+    "url": "/projects/buy4chai/"
+  },
+  {
+    "slug": "sarkarsathi",
+    "title": "SarkarSathi",
+    "tagline": "AI co-pilot for municipal accountability in India.",
+    "question": "Can a citizen complaint survive a municipal office?",
+    "year": "2026",
+    "period": "Jan – Mar 2026",
+    "role": "Sole technical member, 5-person remote team",
+    "status": null,
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Gemini",
+      "Vector DB"
+    ],
+    "topics": [
+      "AI",
+      "Civic tech"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/india-innovates-CivicNTech"
+    },
+    "stats": [
+      {
+        "value": "Top 1k",
+        "label": "Of 26,000+ India Innovates entries"
+      },
+      {
+        "value": "5",
+        "label": "Person team"
+      },
+      {
+        "value": "6",
+        "label": "GitHub stars"
+      },
+      {
+        "value": "3",
+        "label": "Forks"
+      }
+    ],
+    "cover": {
+      "src": "/img/projects/sarkarsathi_cm.jpg",
+      "alt": "Team demoing SarkarSathi on laptops to West Bengal officials at the India Innovates 2026 exhibition",
+      "caption": "Demoing SarkarSathi to West Bengal officials at the India Innovates 2026 exhibition.",
+      "width": 384,
+      "height": 575
+    },
+    "images": [
+      {
+        "src": "/img/projects/sarkarsathi_cm.jpg",
+        "alt": "Team demoing SarkarSathi on laptops to West Bengal officials at the India Innovates 2026 exhibition",
+        "caption": "Demoing SarkarSathi to West Bengal officials at the India Innovates 2026 exhibition.",
+        "width": 384,
+        "height": 575
+      }
+    ],
+    "featured": true,
+    "order": 2,
+    "url": "/projects/sarkarsathi/"
+  },
+  {
+    "slug": "lifi-network",
+    "title": "LiFi Mesh",
+    "tagline": "Off-grid IR mesh that turns street lamps into emergency nodes.",
+    "question": "What if street lamps carried messages when towers fail?",
+    "year": "2025",
+    "period": "Dec 2025 – Jan 2026",
+    "role": null,
+    "status": null,
+    "stack": [
+      "C",
+      "Arduino",
+      "ESP8266",
+      "IR"
+    ],
+    "topics": [
+      "Hardware",
+      "Mesh networks"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/D-LiFi-Proto"
+    },
+    "stats": [
+      {
+        "value": "Multi-hop",
+        "label": "Stable in live testing"
+      },
+      {
+        "value": "2025",
+        "label": "CBSE Regional Science Exhibition"
+      },
+      {
+        "value": "6",
+        "label": "GitHub stars"
+      },
+      {
+        "value": "5",
+        "label": "Forks"
+      }
+    ],
+    "cover": {
+      "src": "/img/projects/lifi_exhibit.jpeg",
+      "alt": "D-LiFi-Proto exhibition table with the mesh-node prototype, laptop demo, and printed project poster",
+      "caption": "The exhibition table, with the mesh-node prototype, the laptop demo and the poster.",
+      "width": 800,
+      "height": 598
+    },
+    "images": [
+      {
+        "src": "/img/projects/lifi_exhibit.jpeg",
+        "alt": "D-LiFi-Proto exhibition table with the mesh-node prototype, laptop demo, and printed project poster",
+        "caption": "The exhibition table, with the mesh-node prototype, the laptop demo and the poster.",
+        "width": 800,
+        "height": 598
+      },
+      {
+        "src": "/img/projects/lifi_slide.jpeg",
+        "alt": "Title slide for the Disaster-Resilient Communication System presentation",
+        "caption": "Title slide of the presentation.",
+        "width": 1287,
+        "height": 725
+      },
+      {
+        "src": "/img/projects/lifi_report.png",
+        "alt": "Excerpt from the project report listing the rationale, scientific principles, and hardware materials used",
+        "caption": "From the project report, the rationale, principles and materials.",
+        "width": 909,
+        "height": 1286
+      }
+    ],
+    "featured": true,
+    "order": 3,
+    "url": "/projects/lifi-network/"
+  },
+  {
+    "slug": "planning-research",
+    "title": "Planning Research",
+    "tagline": "Exposing brittle AI reasoning that high success rates hide.",
+    "question": "Does a high success rate mean the agent understood?",
+    "year": "2026",
+    "period": "Late 2025 – Jan 2026",
+    "role": "Author, written and published at 16",
+    "status": null,
+    "stack": [
+      "Python"
+    ],
+    "topics": [
+      "AI research",
+      "Planning systems"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/action-vs-object-planning",
+      "paper": "https://zenodo.org/records/18196407"
+    },
+    "stats": [
+      {
+        "value": "Jan 9",
+        "label": "Published on Zenodo, 2026"
+      },
+      {
+        "value": "Age 16",
+        "label": "Written and published"
+      },
+      {
+        "value": "3",
+        "label": "GitHub stars"
+      },
+      {
+        "value": "MIT",
+        "label": "Open licensed"
+      }
+    ],
+    "cover": {
+      "src": "/img/projects/preprint.jpg",
+      "alt": "The published research preprint on Zenodo",
+      "caption": "The preprint: Object Commitment as a Diagnostic Pressure Point in Grounded Planning.",
+      "width": 800,
+      "height": 487
+    },
+    "images": [
+      {
+        "src": "/img/projects/preprint.jpg",
+        "alt": "The published research preprint on Zenodo",
+        "caption": "The preprint: Object Commitment as a Diagnostic Pressure Point in Grounded Planning.",
+        "width": 800,
+        "height": 487
+      }
+    ],
+    "featured": true,
+    "order": 4,
+    "url": "/projects/planning-research/"
+  },
+  {
+    "slug": "chemx",
+    "title": "ChemX",
+    "tagline": "Physical chemistry simulator controlled from a browser.",
+    "question": "What if you could slow a reaction down and touch it?",
+    "year": "2025",
+    "period": "Dec 2024 – Feb 2025",
+    "role": null,
+    "status": null,
+    "stack": [
+      "Arduino",
+      "C++",
+      "Electronics",
+      "Web"
+    ],
+    "topics": [
+      "Hardware",
+      "Education"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/ChemX_001"
+    },
+    "stats": [
+      {
+        "value": "1st",
+        "label": "Hardware project I built"
+      },
+      {
+        "value": "2 mo",
+        "label": "Built alongside school"
+      },
+      {
+        "value": "2 KB",
+        "label": "Of RAM to work with"
+      }
+    ],
+    "cover": null,
+    "images": [],
+    "featured": true,
+    "order": 5,
+    "url": "/projects/chemx/"
+  },
+  {
+    "slug": "tackety",
+    "title": "Tackety",
+    "tagline": "Support tickets, ranked by impact.",
+    "question": "",
+    "year": null,
+    "period": null,
+    "role": null,
+    "status": "wip",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite"
+    ],
+    "topics": [
+      "Open source",
+      "AI"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/Tackety"
+    },
+    "stats": [
+      {
+        "value": "4",
+        "label": "GitHub stars"
+      },
+      {
+        "value": "1",
+        "label": "Fork"
+      }
+    ],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 1,
+    "url": "/projects/tackety/"
+  },
+  {
+    "slug": "shoav",
+    "title": "S.H.O.A.V.",
+    "tagline": "A bodyguard for web agents.",
+    "question": "",
+    "year": "2026",
+    "period": "Oct 2026",
+    "role": null,
+    "status": "wip",
+    "stack": [
+      "MCP"
+    ],
+    "topics": [
+      "AI",
+      "Security"
+    ],
+    "links": {
+      "live": "https://shoav.vercel.app/",
+      "source": "https://github.com/vassu-v/SHOAV"
+    },
+    "stats": [],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 2,
+    "url": "/projects/shoav/"
+  },
+  {
+    "slug": "switchyard",
+    "title": "Switchyard",
+    "tagline": "One CLI for all my agents.",
+    "question": "",
+    "year": "2026",
+    "period": "Oct 2026",
+    "role": null,
+    "status": "wip",
+    "stack": [
+      "MCP",
+      "CLI"
+    ],
+    "topics": [
+      "AI",
+      "Developer tools"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/agent-supervisor-multiprovider_mcp"
+    },
+    "stats": [
+      {
+        "value": "2",
+        "label": "GitHub stars"
+      }
+    ],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 3,
+    "url": "/projects/switchyard/"
+  },
+  {
+    "slug": "delhi-cm-dashboard",
+    "title": "Delhi CM Dashboard",
+    "tagline": "Complaints, grouped by AI.",
+    "question": "",
+    "year": null,
+    "period": null,
+    "role": null,
+    "status": "shipped",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Gemini"
+    ],
+    "topics": [
+      "AI",
+      "Civic tech"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/delhi-cm-dashboard-hn"
+    },
+    "stats": [],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 4,
+    "url": "/projects/delhi-cm-dashboard/"
+  },
+  {
+    "slug": "fithub",
+    "title": "FitHub",
+    "tagline": "Reps from a phone or a band.",
+    "question": "",
+    "year": null,
+    "period": null,
+    "role": null,
+    "status": "shipped",
+    "stack": [
+      "ESP8266",
+      "MPU-6050",
+      "WebSocket"
+    ],
+    "topics": [
+      "Hardware",
+      "Fitness"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/FitHub"
+    },
+    "stats": [
+      {
+        "value": "1",
+        "label": "GitHub star"
+      },
+      {
+        "value": "3 hours",
+        "label": "To build"
+      }
+    ],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 5,
+    "url": "/projects/fithub/"
+  },
+  {
+    "slug": "frameonate",
+    "title": "Frameonate",
+    "tagline": "Feedback on the frame, not in the inbox.",
+    "question": "",
+    "year": "2026",
+    "period": "Nov 2026",
+    "role": null,
+    "status": "wip",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Hono",
+      "Cloudflare Workers"
+    ],
+    "topics": [
+      "Video",
+      "Developer tools"
+    ],
+    "links": {
+      "live": "https://frameonate.truckcoding.workers.dev"
+    },
+    "stats": [],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 6,
+    "url": "/projects/frameonate/"
+  },
+  {
+    "slug": "gitling",
+    "title": "Gitling",
+    "tagline": "The GitHub client you design yourself.",
+    "question": "",
+    "year": "2026",
+    "period": "Nov 2026",
+    "role": null,
+    "status": "wip",
+    "stack": [
+      "TypeScript",
+      "PWA",
+      "Browser extension"
+    ],
+    "topics": [
+      "Developer tools",
+      "Design"
+    ],
+    "links": {
+      "live": "https://gitling.truckcoding.workers.dev",
+      "source": "https://github.com/vassu-v/gh-restyle"
+    },
+    "stats": [],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 7,
+    "url": "/projects/gitling/"
+  },
+  {
+    "slug": "shieldvpn",
+    "title": "ShieldVPN",
+    "tagline": "System-wide ad and tracker blocking for Android.",
+    "question": "",
+    "year": "2026",
+    "period": "Nov 2026",
+    "role": null,
+    "status": "wip",
+    "stack": [
+      "Kotlin",
+      "Rust",
+      "Android"
+    ],
+    "topics": [
+      "Privacy",
+      "Mobile"
+    ],
+    "links": {
+      "source": "https://github.com/vassu-v/adb-cortisols"
+    },
+    "stats": [],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 8,
+    "url": "/projects/shieldvpn/"
+  },
+  {
+    "slug": "promptdock",
+    "title": "PromptDock",
+    "tagline": "Your best AI prompts, one shortcut away.",
+    "question": "",
+    "year": "2026",
+    "period": "Oct 2026",
+    "role": null,
+    "status": "shipped",
+    "stack": [
+      "JavaScript",
+      "Node"
+    ],
+    "topics": [
+      "AI",
+      "Developer tools"
+    ],
+    "links": {
+      "live": "https://vassu-v.github.io/promptdock-intool/",
+      "source": "https://github.com/vassu-v/promptdock-intool"
+    },
+    "stats": [],
+    "cover": null,
+    "images": [],
+    "featured": false,
+    "order": 9,
+    "url": "/projects/promptdock/"
+  }
+]

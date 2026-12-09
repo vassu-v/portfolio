@@ -414,8 +414,8 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
       <div class="hg-card" id="hgcard" aria-live="polite"></div>
     </div>
     <div class="vg rv" id="vg"><svg class="vgsvg" id="vgsvg" aria-hidden="true"></svg><div class="vrows" id="vrows"></div></div></section>
-  <section class="sec" id="work"><div class="sec-h rv"><h2>Work</h2></div><ul class="rows" id="rows"></ul></section>
-  <section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog" class="more-lk" data-cur="read">All posts<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div><div class="list" id="posts"></div></section>
+  <section class="sec" id="work"><div class="sec-h rv"><h2>Work</h2><a href="/projects/" class="more-lk" data-cur="open">All projects<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div><ul class="rows" id="rows"></ul></section>
+  <section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog/" class="more-lk" data-cur="read">All posts<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div><div class="list" id="posts"></div></section>
   <footer><span>Shoryavardhaan · Kolkata, <span id="clk"></span> · built on a laptop with no graphics card</span><span>curl shoryavardhaan.vercel.app</span></footer>
   </div>
 </div>
@@ -428,10 +428,10 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 <script type="module">
 const IMG='/img/projects/',EMAIL='shoryavardhaans2@gmail.com',BIRTH=new Date('2009-09-02T00:00:00+05:30');
 const P=[
- {name:'Buy4Chai',q:'How do Indian devs get paid when Stripe says no?',side:'15★ · 2026',imgs:['buy4chai_live.png','buy4chai_community.png','buy4chai_readme.png'],links:[['live','https://land-chai.vercel.app/'],['source','https://github.com/vassu-v/Buy4Chai']]},
- {name:'SarkarSathi',q:'Can a citizen complaint survive a municipal office?',side:'top 1,000 / 26k',imgs:['sarkarsathi_cm.jpg'],links:[['source','https://github.com/vassu-v/india-innovates-CivicNTech']]},
- {name:'LiFi Mesh',q:'What if street lamps carried messages when towers fail?',side:'multi-hop · 2025',imgs:['lifi_exhibit.jpeg','lifi_slide.jpeg','lifi_report.png'],links:[['source','https://github.com/vassu-v/D-LiFi-Proto']]},
- {name:'Planning Research',q:'Does a high success rate mean the agent understood?',side:'zenodo · 2026',imgs:['preprint.jpg'],links:[['paper','https://zenodo.org/records/18196407']]},
+ {name:'Buy4Chai',slug:'buy4chai',q:'How do Indian devs get paid when Stripe says no?',side:'15★ · 2026',imgs:['buy4chai_live.png','buy4chai_community.png','buy4chai_readme.png'],links:[['live','https://land-chai.vercel.app/'],['source','https://github.com/vassu-v/Buy4Chai']]},
+ {name:'SarkarSathi',slug:'sarkarsathi',q:'Can a citizen complaint survive a municipal office?',side:'top 1,000 / 26k',imgs:['sarkarsathi_cm.jpg'],links:[['source','https://github.com/vassu-v/india-innovates-CivicNTech']]},
+ {name:'LiFi Mesh',slug:'lifi-network',q:'What if street lamps carried messages when towers fail?',side:'multi-hop · 2025',imgs:['lifi_exhibit.jpeg','lifi_slide.jpeg','lifi_report.png'],links:[['source','https://github.com/vassu-v/D-LiFi-Proto']]},
+ {name:'Planning Research',slug:'planning-research',q:'Does a high success rate mean the agent understood?',side:'zenodo · 2026',imgs:['preprint.jpg'],links:[['paper','https://zenodo.org/records/18196407']]},
 ];
 const POSTS=[['Oct 2026','A 3D room on a laptop with no graphics card','6 min','pixel-budget'],['Jun 2026','Nobody told me to start. That was the point.','5 min','why-i-build'],['May 2026','Why Indian developers can\'t get paid online','4 min','building-buy4chai'],['May 2026','Markets don\'t get disrupted. They get aged out.','3 min','markets-dont-get-disrupted']];
 /* real damped-spring physics, sampled into a CSS linear() easing */
@@ -595,8 +595,11 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&active&&
 stk.closest('.card').addEventListener('pointerenter',()=>clearTimeout(tOut));
 
 /* ================= work + writing ================= */
-$('#rows').innerHTML=P.map((p,i)=>`<li class="row rv" data-p="${i}" data-cur="open"><div class="nm">${p.name} <span class="meta">${p.side}</span></div><div class="q">${p.q}</div><div class="ln">${p.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" data-cur="open ${t}">${t[0].toUpperCase()+t.slice(1)}${ARW}</a>`).join('')}</div></li>`).join('');
-$('#posts').innerHTML=POSTS.map(p=>`<a class="rv" href="/blog/${p[3]}" data-cur="read"><span class="t">${p[1]}</span><span class="dt">${p[0]}${ARW}</span></a>`).join('');
+$('#rows').innerHTML=P.map((p,i)=>`<li class="row rv" data-p="${i}" data-cur="open"><div class="nm">${p.name} <span class="meta">${p.side}</span></div><div class="q">${p.q}</div><div class="ln">${p.slug?`<a href="/projects/${p.slug}/" data-cur="read">Case study${ARW}</a>`:''}${p.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" data-cur="open ${t}">${t[0].toUpperCase()+t.slice(1)}${ARW}</a>`).join('')}</div></li>`).join('');
+const drawPosts=list=>{$('#posts').innerHTML=list.map(p=>`<a class="rv in" href="/blog/${p[3]}/" data-cur="read"><span class="t">${p[1]}</span><span class="dt">${p[0]}${ARW}</span></a>`).join('');};
+$('#posts').innerHTML=POSTS.map(p=>`<a class="rv" href="/blog/${p[3]}/" data-cur="read"><span class="t">${p[1]}</span><span class="dt">${p[0]}${ARW}</span></a>`).join('');
+/* the list comes from the blog's own index; the array above is only the offline fallback */
+fetch('/data/posts.json').then(r=>r.json()).then(j=>{if(j.length)drawPosts(j.slice(0,4).map(p=>[p.dateLabel.replace(/^\d+ /,''),p.title,p.readMinutes+' min',p.slug]));}).catch(()=>{});
 document.querySelectorAll('#rows .row').forEach(r=>r.addEventListener('click',e=>{if(e.target.closest('a')||matchMedia('(hover:none)').matches)return;window.open(P[+r.dataset.p].links[0][1],'_blank');}));
 const fan=$('#fan');let fx=0,fy=0,ftx=0,fty=0;
 addEventListener('mousemove',e=>{ftx=e.clientX+30;fty=e.clientY-96;},{passive:true});

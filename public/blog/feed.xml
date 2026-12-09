@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Shoryavardhaan · Writing</title>
+  <link>https://shoryavardhaan.vercel.app/blog/</link>
+  <atom:link href="https://shoryavardhaan.vercel.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Essays on building, money, AI and starting early, from a student developer in Kolkata.</description>
+  <language>en</language>
+  <lastBuildDate>Sat, 17 Oct 2026 03:30:00 GMT</lastBuildDate>
+  <item>
+    <title>A 3D room on a laptop with no graphics card</title>
+    <link>https://shoryavardhaan.vercel.app/blog/pixel-budget/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/pixel-budget/</guid>
+    <pubDate>Sat, 17 Oct 2026 03:30:00 GMT</pubDate>
+    <category>Building</category>
+    <category>three.js</category>
+    <category>performance</category>
+    <category>webgl</category>
+    <category>portfolio</category>
+    <description>My portfolio&#39;s first 3D room took 95 ms to draw one frame on my own laptop. Here&#39;s how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/pixel-budget.jpg" alt="The 3D room from the old portfolio, a desk with a laptop, keyboard, lamp and phone under a corkboard of roles and photos"></p><p>The homepage of this site is a 3D room: a desk, a corkboard, a drawer of projects, a diary. I built it on the only computer I have, a Ryzen 5 7430U laptop with AMD Radeon integrated graphics and 16 GB of RAM. No graphics card.</p>
+<p>The first version ran at about 11 frames a second on that laptop. At 1440×900 one frame took 95 ms to draw; at 1080p, 109 ms. On a phone with its CPU throttled 4× it was the same 95 ms. Under the hood it was making 2,156 draw calls for one view of the room, across 589 meshes.</p>
+<blockquote class="pull">
+<p>Frame time grew almost exactly with pixel count. So I stopped picking a resolution and started handing out a budget.</p>
+</blockquote>
+<h2 id="what-was-actually-slow">What was actually slow</h2>
+<p>Draw calls first. The 3D models I used are built from dozens of tiny parts. The keyboard alone was 190 separate meshes, and every part got drawn once for the picture and again for every shadow. The fix was to merge everything that never moves into one mesh per material when the room loads, and to drop the keyboard's 60 per-key legend materials. Draw calls went from 2,156 to about 300–450, meshes from 589 to 221.</p>
+<p>The single biggest phone win was one material. The phone on the desk had a glass camera lens using transmission, which quietly forces a full second render of the whole scene every frame, and with tone mapping on it rebuilt shader programs every frame too. That was 30% of the CPU on phones. Swapping it for plain transparency took a phone frame from 43 ms to 20 ms.</p>
+<p>Then the room stopped drawing when nothing changes. It renders at full rate only while something moves (a scroll, the pointer, the camera easing, a drawer sliding) and otherwise idles at 24–30 fps, just enough to keep the steam and dust alive. Shadows became static: they re-render only when something that casts one moves. The desk lamp used to sway gently when idle; I removed that, because it forced the shadows to re-render constantly.</p>
+<p>Small things added up too. The phone's screen was a 900×1860 texture uploaded to the GPU every frame. Now it redraws once a minute, which is how often a clock needs to change.</p>
+<h2 id="a-pixel-budget-not-a-resolution">A pixel budget, not a resolution</h2>
+<p>Once draw calls were down, cost was all about fill rate: frame time scaled almost linearly with the number of pixels drawn. So instead of a fixed resolution, each quality tier gets a budget in megapixels, and the render resolution is worked out from the visitor's screen: the square root of budget ÷ (width × height), kept between 0.6 and the device's own pixel ratio. A retina phone stays sharp enough. A 4K monitor on integrated graphics doesn't melt.</p>
+<p>There are four tiers. High is for proper graphics cards and Apple silicon: ambient occlusion, bloom, anti-aliasing, 2k shadows, up to 3.6 megapixels. Mid is for laptops like mine: bloom and anti-aliasing, no ambient occlusion, 1k shadows, 1.6 megapixels. Low is for phones and machines with 4 GB of RAM or 4 cores or fewer: no post-processing, no dust, 0.9 megapixels. Poster is for devices with no WebGL2, data saver on, 2 GB of RAM or less, or a software GPU: they get a still image of the room with every section one tap away, and never download the 3D at all.</p>
+<p>The first guess comes from the GPU name, RAM, cores, touch and screen. After the intro, a short frame-rate probe steps down one tier if the device can't hold it, and the result is remembered for next time. You can force any tier yourself: here is the room on the low tier.</p>
+<h2 id="where-it-landed">Where it landed</h2>
+<p>On my laptop at 1440×900: 95 ms per frame before, 6.7 ms now on mid. At 1080p: 109 ms before, 7.8 ms on mid and 10.9 ms on high. A phone with its CPU throttled 4×: 95 ms before, 17 ms now on low, about 58 frames a second. A budget phone at 6× throttling: 29 ms, about 35 frames a second. One honest caveat: a phone's GPU can't be emulated on a laptop, so the phone numbers are realistic for the CPU and optimistic for the GPU.</p>
+<hr>
+<h2 id="what-broke-after-it-was-fast">What broke after it was fast</h2>
+<p>Fast in a benchmark isn't the same as fast for a visitor. Three things went wrong after the numbers looked good.</p>
+<p>Laptops were mistaken for phones. Device detection leaned on screen size, and plenty of 1366×768 laptops looked like phones to it. Now phones are recognised by their primary input being touch, not by how small the screen is.</p>
+<p>Phones froze mid-scroll. Shaders were compiling the first time each object came into view, which on a phone meant stutter halfway through the tour, and at worst a 12-second freeze. Now the room is built in stages and every shader is compiled in the background before the loading screen lifts.</p>
+<p>And sometimes the screen just went black. Browsers can take the GPU away from a page mid-visit. When that happens now, the room shows a still image of itself and quietly rebuilds the 3D behind it.</p>
+<blockquote class="pull">
+<p>The slowest machines don't get a worse room. They get a different door: a still picture, or the terminal.</p>
+</blockquote>
+<p>For machines that can't run it at all, the room isn't the only way in. They're offered the text terminal version of the site first, which has every project, role and essay, and loads instantly.</p>
+<p>If you want to see the cost for yourself, open the room in roam mode. You can fly around the whole setup, and an inspector shows the frame rate, draw calls, triangles and render resolution live, with a switch for every tier.</p>
+]]></content:encoded>
+  </item>
+  <item>
+    <title>Nobody told me to start. That was the point.</title>
+    <link>https://shoryavardhaan.vercel.app/blog/why-i-build/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/why-i-build/</guid>
+    <pubDate>Sun, 21 Jun 2026 03:30:00 GMT</pubDate>
+    <category>Reflection</category>
+    <category>building</category>
+    <category>starting early</category>
+    <category>kolkata</category>
+    <description>Three years of shipping real things from Kolkata, and what nobody tells you about starting before you&#39;re supposed to.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/why-i-build.webp" alt="School Youth Ideathon certificate card reading Top 500 India, with a photo of Shoryavardhaan Gupta"></p><p>There's a version of this story where I say I always knew I'd build things. That I was coding at eight. That growing up in Kolkata shaped me in some clean, narratable way. That version is tidy. It's also not what happened.</p>
+<p>What happened is I was 14, bored in a way school couldn't fix, and I started solving problems I was actually irritated by. Not with permission. Not with a plan. Just because the alternative (waiting until I had a degree, a job, a title) felt like a waste of time I didn't have back.</p>
+<blockquote class="pull">
+<p>The permission to build doesn't come from outside. You just start, and then you're a builder.</p>
+</blockquote>
+<hr>
+<p>Kolkata is not Bangalore. There's no startup ecosystem I accidentally wandered into. No senior engineer who took me under their wing. No incubator that handed me resources. The infrastructure for a young person with an idea is mostly people telling you to focus on your boards.</p>
+<p>That turned out to be useful. When you don't have the ecosystem, you build differently. You build for real problems because you're surrounded by them. SarkarSathi came out of watching how civic complaints vanish into government systems that were never designed to respond. Buy4Chai came out of being an Indian developer who couldn't get paid by international supporters without a wall where Stripe should be. LiFi came out of thinking seriously about what happens to connectivity when the infrastructure fails.</p>
+<blockquote class="pull">
+<p>When you don't have the ecosystem, the only thing you have is the problem. Turns out that's enough.</p>
+</blockquote>
+<hr>
+<p>The clearest thing three years of building has taught me isn't technical. It's that shipping something (actually deploying it, having real users, getting 33 comments from people who have the exact same problem) teaches you things no tutorial reaches. Tutorials teach you how to code. Real projects teach you what to build and why it matters. Those are different educations.</p>
+<p>I built SarkarSathi during board exams as the sole technical person on a 5-person remote team. It placed in the top 1,000 from 26,000+ India Innovates entries. I published AI planning research on Zenodo at 15. I open-sourced Buy4Chai and posted it back to the same Reddit thread where I'd confirmed the problem was real. None of this happened because I had extra time. It happened because I chose to use the time I had differently than I was supposed to.</p>
+<blockquote class="pull">
+<p>Time spent building is never wasted even when the project fails. Time spent waiting for permission to start is just gone.</p>
+</blockquote>
+<hr>
+<p>I'm 17. I have no idea what the next five years look like except that I'm going to keep shipping things and seeing what sticks. Some of it will fail, quietly or loudly. Some of it already has.</p>
+<p>But the thing about building in public is that the record is real. The GitHub commits exist. The Reddit thread has 9.4K views. The India Innovates result is what it is. You can't fake your way to those things. You just have to do the work, earlier than anyone told you to.</p>
+]]></content:encoded>
+  </item>
+  <item>
+    <title>Markets don&#39;t get disrupted. They get aged out.</title>
+    <link>https://shoryavardhaan.vercel.app/blog/markets-dont-get-disrupted/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/markets-dont-get-disrupted/</guid>
+    <pubDate>Fri, 15 May 2026 03:30:00 GMT</pubDate>
+    <category>Perspective</category>
+    <category>ai</category>
+    <category>future of work</category>
+    <category>freelancing</category>
+    <description>Everyone&#39;s watching AI take jobs. That&#39;s not where the quiet danger is.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/markets-dont-get-disrupted.jpeg" alt="Illustrated timeline, aged out: 2010, &quot;I need a developer.&quot; 2025, &quot;I need AI.&quot; 2040, &quot;I&#39;ll just make it.&quot;"></p><p>Everyone's watching AI take jobs. That's the only headline anyone's writing. That's not where the quiet danger is.</p>
+<p>The current builder economy runs on a gap. People need things done that they can't do themselves. Website? Hire someone. App for the business? Hire someone. That gap is the entire business model of thousands of agencies and freelancers right now.</p>
+<p>But look at who's starting businesses in fifteen years. The person who grew up on Canva, Framer, Lovable, Wix. Who's been building things since they were fourteen. Who doesn't experience &quot;I need a website&quot; as a problem requiring outside help. They'll just do it. Not always well. But well enough. Same thing is happening with content. The business owner who couldn't write copy used to hire someone. The incoming generation grew up writing online.</p>
+<blockquote class="pull">
+<p>The gap doesn't get filled by a better tool. It disappears because the next generation of buyers never had it.</p>
+</blockquote>
+<hr>
+<p>This doesn't mean freelance dies. The next generation will have more spending power and they'll spend differently. On convenience, speed, access. Not because they can't do something, but because they'd rather not. That's a different door opening.</p>
+<p>What gets aged out is the middle. The serviceable, the affordable, the good enough. What survives is either the top (work so good that good enough isn't good enough) or the people who read where spending is actually migrating.</p>
+<blockquote class="pull">
+<p>Markets don't get disrupted. They get aged out. Nobody's writing that headline either.</p>
+</blockquote>
+]]></content:encoded>
+  </item>
+  <item>
+    <title>Why Indian developers can&#39;t get paid online, and how I fixed it</title>
+    <link>https://shoryavardhaan.vercel.app/blog/building-buy4chai/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/building-buy4chai/</guid>
+    <pubDate>Fri, 01 May 2026 03:30:00 GMT</pubDate>
+    <category>Building</category>
+    <category>buy4chai</category>
+    <category>payments</category>
+    <category>open source</category>
+    <category>india</category>
+    <description>How a Reddit thread confirmed the problem was real. Everyone was just coping.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/building-buy4chai.jpeg" alt="An r/indiandevs post titled &quot;Stripe is invite-only in India and it&#39;s genuinely killing the open source support culture here&quot;, with 29 upvotes, 33 comments and 9.4K views"></p><p>A few weeks before shipping, I posted on r/indiandevs asking if anyone else couldn't accept support for their open source work without Stripe. 29 upvotes. 33 comments. 9.4K views. Turns out everyone had the same problem and nobody was solving it. Just coping. Workarounds. A quiet acceptance that this is how it is.</p>
+<blockquote class="pull">
+<p>Buy Me a Coffee? Stripe. Ko-fi? Stripe. GitHub Sponsors? Stripe. PayPal works, but the fees and UX are embarrassing.</p>
+</blockquote>
+<p>In a lot of countries you simply don't get Stripe access. No clear criteria, no appeal process, just a wall. Dropping your UPI ID in a README feels janky. Unprofessional. International supporters have no clean way to send anything. That gap is real and nobody was building for it.</p>
+<hr>
+<p>So I built <a href="https://shoryavardhaan.vercel.app/projects/buy4chai/" data-cur="open">Buy4Chai</a>. A self-hosted supporter page with Razorpay and UPI out of the box. If you have any payment link, manual or otherwise, you can integrate it. The setup video and AI prompts walk you through adding your own gateway without touching much code. Fork it, edit one config file, deploy to Vercel in ten minutes. Zero platform fees. Money goes directly to you.</p>
+<p>I posted it back to the same community. The numbers look small on the internet: GitHub stars, forks, LinkedIn likes, reposts. But there's something else to those numbers.</p>
+<blockquote class="pull">
+<p>Picture those people physically in a room saying &quot;this actually solves my problem.&quot; That's not small. That's real.</p>
+</blockquote>
+<p>It's not perfect. But the wheel is turning. Open source, MIT license. Contributions welcome, issues open, discussions open. Would love to build on this with you.</p>
+]]></content:encoded>
+  </item>
+  <item>
+    <title>Both groups are losing. Just differently.</title>
+    <link>https://shoryavardhaan.vercel.app/blog/both-groups-are-losing/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/both-groups-are-losing/</guid>
+    <pubDate>Wed, 15 Apr 2026 03:30:00 GMT</pubDate>
+    <category>Reflection</category>
+    <category>ai</category>
+    <category>learning</category>
+    <category>students</category>
+    <description>One ships without understanding. The other learns syntax while the world moves on. Neither has figured out the actual question.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/both-groups-are-losing.jpeg" alt="Split illustration of two students, one surrounded by AI chat windows and question marks, the other writing notes from a textbook, with a balance scale between them"></p><p>Coding changed more in the last year than the decade before it. And I'm watching two types of students emerge around me.</p>
+<p>One group is shipping constantly: three projects a week, impressive GitHub streaks, always something new to show. Ask them how their project works under the hood and they go quiet. They didn't build it; they directed it. The other group is doing the opposite: ignoring every tool that could free up their thinking, learning syntax line by line, staying strictly within the syllabus. Technically clean. Practically behind.</p>
+<blockquote class="pull">
+<p>Both are losing. Just in different ways.</p>
+</blockquote>
+<p>The problem isn't AI. It's using it without knowing what you're actually trying to get good at. Figure out what you're building toward, then offload everything outside that to AI, and go deep on everything inside it.</p>
+<p>Shipping is good. Mindless shipping isn't. If you can't explain what your project does, why you made the decisions you made, and where it would break, you didn't build anything. You just watched AI build it for you.</p>
+<p><a href="https://medium.com/p/703a2e7f624d">Read the full piece on Medium</a></p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Apple&#39;s been playing a different game since 2017</title>
+    <link>https://shoryavardhaan.vercel.app/blog/apple-ai-decade/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/apple-ai-decade/</guid>
+    <pubDate>Wed, 01 Apr 2026 03:30:00 GMT</pubDate>
+    <category>Perspective</category>
+    <category>ai</category>
+    <category>apple</category>
+    <category>hardware</category>
+    <description>While everyone rented Nvidia GPUs and called it infrastructure, Apple quietly built AI silicon before AI was the thing to build for.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/apple-ai-decade.jpeg" alt="An apple sitting on a pile of graphics cards, RAM and an NPU chip, with Google and Nvidia logos on the wall behind"></p><p>Apple put the entire iPhone Air motherboard inside the camera bump: CPU, everything. The rest is screen and battery. Nobody noticed. Everyone was busy complaining about the charging cable.</p>
+<p>The AI race didn't start when everyone thinks it did. While the whole industry was renting Nvidia GPUs and calling it infrastructure, Apple was quietly building purpose-built AI silicon into every device they shipped. Since 2017. ChatGPT didn't exist. The AI boom was years away.</p>
+<blockquote class="pull">
+<p>Everyone else built hardware, then figured out how to make AI run on it. Apple built hardware specific to AI before AI was the thing to build for.</p>
+</blockquote>
+<p>The companies that win the next decade of AI aren't going to have the best model. They're going to own the full stack: chip, OS, software, all optimized together. Apple's been doing that quietly for almost a decade. Full breakdown on Medium.</p>
+<p><a href="https://medium.com/@shoryavardhaans2/the-ai-market-is-quietly-shifting-it-started-a-decade-ago-67201dd22fa5">Read the full piece on Medium</a></p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Why &quot;needs vs. wants&quot; is the wrong framework</title>
+    <link>https://shoryavardhaan.vercel.app/blog/hardware-failure/</link>
+    <guid isPermaLink="true">https://shoryavardhaan.vercel.app/blog/hardware-failure/</guid>
+    <pubDate>Sun, 01 Feb 2026 03:30:00 GMT</pubDate>
+    <category>Research</category>
+    <category>money</category>
+    <category>behaviour</category>
+    <category>teens</category>
+    <description>Teaching traditional financial literacy to a generation running on algorithmic desire engines, and what we&#39;re actually missing.</description>
+    <content:encoded><![CDATA[<p><img src="https://shoryavardhaan.vercel.app/img/blog/hardware-failure.png" alt="Cover art for The Hardware Failure: a glowing brain beside hands holding a dollar-sign orb, in front of pillars labelled survival, growth and care"></p><p>Traditional financial literacy teaches &quot;needs vs. wants&quot; to a generation facing algorithmic desire engines, then acts surprised when restrictive saving snaps into first-paycheck binges. The framework was built for a different era.</p>
+<p>The Hardware Failure framework explains what most miss: midnight spending isn't a character failure. The prefrontal cortex is offline. What's running is emotional relief-seeking. Real financial sovereignty requires understanding biology first, mechanism second, strategy third. Not guilt, not budget apps.</p>
+<blockquote class="pull">
+<p>Actual agency requires understanding the hardware. Not fighting it.</p>
+</blockquote>
+<p>Contributed this with Dr. Richard Y. Kim. The full piece digs into the elastic tension mechanism, the Fuel Tank vs. Engine deployment model, and what financial education actually needs to look like for this generation.</p>
+<p><a href="https://www.linkedin.com/pulse/hardware-failure-why-needs-vs-wants-killing-teen-financial-kim-0gjhe/">Read the full piece on LinkedIn</a></p>]]></content:encoded>
+  </item>
+</channel>
+</rss>

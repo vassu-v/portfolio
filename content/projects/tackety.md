@@ -1,0 +1,18 @@
+---
+title: Tackety
+tagline: Support tickets, ranked by impact.
+status: wip
+stack: [Python, FastAPI, SQLite]
+topics: [Open source, AI]
+links:
+  source: https://github.com/vassu-v/Tackety
+stats:
+  - { value: "4", label: GitHub stars }
+  - { value: "1", label: Fork }
+featured: false
+order: 1
+---
+
+An open-source, self-hostable support engine that sits between customers and developers. A chatbot sorts each complaint into a bug or a service request, similar issues get clustered, and the team sees what to fix first, ranked by real impact instead of arrival time.
+
+Python, FastAPI and one SQLite file. The core engine runs today; clustering and the developer dashboard are still being built.

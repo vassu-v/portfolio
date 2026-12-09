@@ -1,0 +1,20 @@
+---
+title: Gitling
+tagline: The GitHub client you design yourself.
+status: wip
+year: 2026
+period: Nov 2026
+stack: [TypeScript, PWA, Browser extension]
+topics: [Developer tools, Design]
+links:
+  live: https://gitling.truckcoding.workers.dev
+  source: https://github.com/vassu-v/gh-restyle
+featured: false
+order: 7
+---
+
+An installable phone app for your repos, inbox and pull requests, plus a browser extension that puts the same look on github.com.
+
+Pick a preset, then tune the accent, background, density and text size, or build a custom theme. Home shows only the sections you choose: review requests, your PRs, mentions, inbox, or any GitHub search under your own title. Designs can be shared as a code, a link or a `.gitling.json` file.
+
+It is local-first: it runs on your device and talks to GitHub directly. There is no Gitling account and no Gitling database. An independent app that uses the GitHub API, not made or endorsed by GitHub.

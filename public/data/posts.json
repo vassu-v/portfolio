@@ -1,0 +1,144 @@
+[
+  {
+    "slug": "pixel-budget",
+    "title": "A 3D room on a laptop with no graphics card",
+    "subtitle": "My portfolio's first 3D room took 95 ms to draw one frame on my own laptop. Here's how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.",
+    "date": "2026-10-17",
+    "dateLabel": "17 Oct 2026",
+    "category": "Building",
+    "tags": [
+      "three.js",
+      "performance",
+      "webgl",
+      "portfolio"
+    ],
+    "url": "/blog/pixel-budget/",
+    "readMinutes": 5,
+    "hero": "/img/blog/pixel-budget.jpg",
+    "heroAlt": "The 3D room from the old portfolio, a desk with a laptop, keyboard, lamp and phone under a corkboard of roles and photos",
+    "external": null,
+    "platform": null,
+    "featured": false
+  },
+  {
+    "slug": "why-i-build",
+    "title": "Nobody told me to start. That was the point.",
+    "subtitle": "Three years of shipping real things from Kolkata, and what nobody tells you about starting before you're supposed to.",
+    "date": "2026-06-21",
+    "dateLabel": "21 Jun 2026",
+    "category": "Reflection",
+    "tags": [
+      "building",
+      "starting early",
+      "kolkata"
+    ],
+    "url": "/blog/why-i-build/",
+    "readMinutes": 3,
+    "hero": "/img/blog/why-i-build.webp",
+    "heroAlt": "School Youth Ideathon certificate card reading Top 500 India, with a photo of Shoryavardhaan Gupta",
+    "external": null,
+    "platform": null,
+    "featured": true
+  },
+  {
+    "slug": "markets-dont-get-disrupted",
+    "title": "Markets don't get disrupted. They get aged out.",
+    "subtitle": "Everyone's watching AI take jobs. That's not where the quiet danger is.",
+    "date": "2026-05-15",
+    "dateLabel": "May 2026",
+    "category": "Perspective",
+    "tags": [
+      "ai",
+      "future of work",
+      "freelancing"
+    ],
+    "url": "/blog/markets-dont-get-disrupted/",
+    "readMinutes": 2,
+    "hero": "/img/blog/markets-dont-get-disrupted.jpeg",
+    "heroAlt": "Illustrated timeline, aged out: 2010, \"I need a developer.\" 2025, \"I need AI.\" 2040, \"I'll just make it.\"",
+    "external": null,
+    "platform": null,
+    "featured": true
+  },
+  {
+    "slug": "building-buy4chai",
+    "title": "Why Indian developers can't get paid online, and how I fixed it",
+    "subtitle": "How a Reddit thread confirmed the problem was real. Everyone was just coping.",
+    "date": "2026-05-01",
+    "dateLabel": "May 2026",
+    "category": "Building",
+    "tags": [
+      "buy4chai",
+      "payments",
+      "open source",
+      "india"
+    ],
+    "url": "/blog/building-buy4chai/",
+    "readMinutes": 2,
+    "hero": "/img/blog/building-buy4chai.jpeg",
+    "heroAlt": "An r/indiandevs post titled \"Stripe is invite-only in India and it's genuinely killing the open source support culture here\", with 29 upvotes, 33 comments and 9.4K views",
+    "external": null,
+    "platform": null,
+    "featured": true
+  },
+  {
+    "slug": "both-groups-are-losing",
+    "title": "Both groups are losing. Just differently.",
+    "subtitle": "One ships without understanding. The other learns syntax while the world moves on. Neither has figured out the actual question.",
+    "date": "2026-04-15",
+    "dateLabel": "Apr 2026",
+    "category": "Reflection",
+    "tags": [
+      "ai",
+      "learning",
+      "students"
+    ],
+    "url": "/blog/both-groups-are-losing/",
+    "readMinutes": 4,
+    "hero": "/img/blog/both-groups-are-losing.jpeg",
+    "heroAlt": "Split illustration of two students, one surrounded by AI chat windows and question marks, the other writing notes from a textbook, with a balance scale between them",
+    "external": "https://medium.com/p/703a2e7f624d",
+    "platform": "Medium",
+    "featured": false
+  },
+  {
+    "slug": "apple-ai-decade",
+    "title": "Apple's been playing a different game since 2017",
+    "subtitle": "While everyone rented Nvidia GPUs and called it infrastructure, Apple quietly built AI silicon before AI was the thing to build for.",
+    "date": "2026-04-01",
+    "dateLabel": "Apr 2026",
+    "category": "Perspective",
+    "tags": [
+      "ai",
+      "apple",
+      "hardware"
+    ],
+    "url": "/blog/apple-ai-decade/",
+    "readMinutes": 3,
+    "hero": "/img/blog/apple-ai-decade.jpeg",
+    "heroAlt": "An apple sitting on a pile of graphics cards, RAM and an NPU chip, with Google and Nvidia logos on the wall behind",
+    "external": "https://medium.com/@shoryavardhaans2/the-ai-market-is-quietly-shifting-it-started-a-decade-ago-67201dd22fa5",
+    "platform": "Medium",
+    "featured": false
+  },
+  {
+    "slug": "hardware-failure",
+    "title": "Why \"needs vs. wants\" is the wrong framework",
+    "subtitle": "Teaching traditional financial literacy to a generation running on algorithmic desire engines, and what we're actually missing.",
+    "date": "2026-02-01",
+    "dateLabel": "Feb 2026",
+    "category": "Research",
+    "tags": [
+      "money",
+      "behaviour",
+      "teens"
+    ],
+    "url": "/blog/hardware-failure/",
+    "readMinutes": 5,
+    "hero": "/img/blog/hardware-failure.png",
+    "heroAlt": "Cover art for The Hardware Failure: a glowing brain beside hands holding a dollar-sign orb, in front of pillars labelled survival, growth and care",
+    "external": "https://www.linkedin.com/pulse/hardware-failure-why-needs-vs-wants-killing-teen-financial-kim-0gjhe/",
+    "platform": "LinkedIn",
+    "featured": false
+  }
+]

@@ -4,64 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A 3D room on a laptop with no graphics card · Shoryavardhaan</title>
-<meta name="description" content="My portfolio's first 3D room took 95 ms to draw one frame on my own laptop. Here's how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.">
+<meta name="description" content="My portfolio&#39;s first 3D room took 95 ms to draw one frame on my own laptop. Here&#39;s how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.">
+<link rel="canonical" href="https://shoryavardhaan.vercel.app/blog/pixel-budget/">
+<meta property="og:site_name" content="Shoryavardhaan">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A 3D room on a laptop with no graphics card · Shoryavardhaan">
+<meta property="og:description" content="My portfolio&#39;s first 3D room took 95 ms to draw one frame on my own laptop. Here&#39;s how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.">
+<meta property="og:url" content="https://shoryavardhaan.vercel.app/blog/pixel-budget/">
+<meta property="og:image" content="https://shoryavardhaan.vercel.app/img/blog/pixel-budget.jpg">
+<meta property="og:image:alt" content="The 3D room from the old portfolio, a desk with a laptop, keyboard, lamp and phone under a corkboard of roles and photos">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-17">
+<meta property="article:tag" content="three.js">
+<meta property="article:tag" content="performance">
+<meta property="article:tag" content="webgl">
+<meta property="article:tag" content="portfolio">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2339d353'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='24' fill='%2306140a'%3Es%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.dataset.theme=localStorage.getItem('v4.theme')||'dark'</script>
+<link rel="alternate" type="application/rss+xml" title="Shoryavardhaan · Writing" href="/blog/feed.xml">
+<script>document.documentElement.dataset.theme=localStorage.getItem('v4.theme')||'dark';document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/site/pages.css?v=4e5b6c4f">
 </head>
-<body>
+<body data-page="post" data-crt="soft">
+<canvas id="crt" aria-hidden="true"></canvas><div class="crt-fx" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"><svg class="arrow" viewBox="0 0 22 24"><path d="M3 2 L3 19.5 L7.8 15.1 L11.2 22.4 L14.6 20.9 L11.3 13.7 L17.8 13.4 Z" fill="var(--green)" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="tag" id="curTag">shorya</span></div>
+<a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap pills">
-  <nav class="pill"><a href="/" class="logo" data-cur="home">shorya</a><a href="/blog/" data-cur="read">all posts</a></nav>
-  <div class="pill"><button id="theme" aria-label="Toggle theme" data-cur="theme">◐</button></div>
+  <nav class="pill nav" aria-label="Site"><a href="/" class="logo" data-cur="home">shorya</a><a href="/blog/" data-cur="read" aria-current="page">blog</a><a href="/projects/" data-cur="open">projects</a><button type="button" class="rd" id="rd" aria-label="Back to top" data-cur="top" tabindex="-1"><span class="rt">A 3D room on a laptop with no graphics card</span><i></i></button></nav>
+  <div class="pill"><button id="theme" type="button" aria-label="Toggle theme" data-cur="theme">◐</button></div>
 </div></header>
-<main class="wrap read">
-  <a class="back" href="/blog/" data-cur="back"><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All posts</a>
-  <article>
-    <div class="pmeta rv"><span>17 Oct 2026</span><span>6 min read</span><span>Building</span></div>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<main id="main">
+<article class="post has-toc">
+  <div class="ahead">
+    <div class="crumbs rv"><a class="back" href="/blog/" data-cur="back"><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Writing</a><a href="/blog/?c=building" data-cur="filter">Building</a></div>
     <h1 class="rv">A 3D room on a laptop with no graphics card</h1>
-    <p id="post-subtitle" class="sub rv">My portfolio's first 3D room took 95 ms to draw one frame on my own laptop. Here's how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.</p>
-    <figure class="hero rv"><img src="/room-poster.jpg" alt="" loading="eager"></figure>
+    <p class="sub rv">My portfolio&#39;s first 3D room took 95 ms to draw one frame on my own laptop. Here&#39;s how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.</p>
+    <div class="byline rv"><img src="/img/me.png" alt="" width="34" height="34"><span><b>Shoryavardhaan</b><span class="bm"><time datetime="2026-10-17">17 Oct 2026</time><i class="sep"></i>5 min read</span></span></div>
+    
+  </div>
+  <figure class="hero rv" data-zoom><img src="/img/blog/pixel-budget.jpg" alt="The 3D room from the old portfolio, a desk with a laptop, keyboard, lamp and phone under a corkboard of roles and photos" width="2000" height="1250" fetchpriority="high" decoding="async"></figure>
+  <div class="body">
+    <aside class="toc" aria-label="Contents"><nav><p>Contents</p><ol><li class="l2"><a href="#what-was-actually-slow" data-cur="jump">What was actually slow</a></li><li class="l2"><a href="#a-pixel-budget-not-a-resolution" data-cur="jump">A pixel budget, not a resolution</a></li><li class="l2"><a href="#where-it-landed" data-cur="jump">Where it landed</a></li><li class="l2"><a href="#what-broke-after-it-was-fast" data-cur="jump">What broke after it was fast</a></li></ol></nav></aside>
+    <details class="mtoc"><summary data-cur="open">Contents<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="l2"><a href="#what-was-actually-slow" data-cur="jump">What was actually slow</a></li><li class="l2"><a href="#a-pixel-budget-not-a-resolution" data-cur="jump">A pixel budget, not a resolution</a></li><li class="l2"><a href="#where-it-landed" data-cur="jump">Where it landed</a></li><li class="l2"><a href="#what-broke-after-it-was-fast" data-cur="jump">What broke after it was fast</a></li></ol></details>
     <div class="prose rv">
 <p>The homepage of this site is a 3D room: a desk, a corkboard, a drawer of projects, a diary. I built it on the only computer I have, a Ryzen 5 7430U laptop with AMD Radeon integrated graphics and 16 GB of RAM. No graphics card.</p>
 <p>The first version ran at about 11 frames a second on that laptop. At 1440×900 one frame took 95 ms to draw; at 1080p, 109 ms. On a phone with its CPU throttled 4× it was the same 95 ms. Under the hood it was making 2,156 draw calls for one view of the room, across 589 meshes.</p>
-<blockquote>Frame time grew almost exactly with pixel count. So I stopped picking a resolution and started handing out a budget.</blockquote>
-<h2>What was actually slow</h2>
+<blockquote class="pull">
+<p>Frame time grew almost exactly with pixel count. So I stopped picking a resolution and started handing out a budget.</p>
+</blockquote>
+<h2 id="what-was-actually-slow"><a class="anc" href="#what-was-actually-slow" aria-label="Link to this section" data-cur="link">#</a>What was actually slow</h2>
 <p>Draw calls first. The 3D models I used are built from dozens of tiny parts. The keyboard alone was 190 separate meshes, and every part got drawn once for the picture and again for every shadow. The fix was to merge everything that never moves into one mesh per material when the room loads, and to drop the keyboard's 60 per-key legend materials. Draw calls went from 2,156 to about 300–450, meshes from 589 to 221.</p>
 <p>The single biggest phone win was one material. The phone on the desk had a glass camera lens using transmission, which quietly forces a full second render of the whole scene every frame, and with tone mapping on it rebuilt shader programs every frame too. That was 30% of the CPU on phones. Swapping it for plain transparency took a phone frame from 43 ms to 20 ms.</p>
 <p>Then the room stopped drawing when nothing changes. It renders at full rate only while something moves (a scroll, the pointer, the camera easing, a drawer sliding) and otherwise idles at 24–30 fps, just enough to keep the steam and dust alive. Shadows became static: they re-render only when something that casts one moves. The desk lamp used to sway gently when idle; I removed that, because it forced the shadows to re-render constantly.</p>
 <p>Small things added up too. The phone's screen was a 900×1860 texture uploaded to the GPU every frame. Now it redraws once a minute, which is how often a clock needs to change.</p>
-<h2>A pixel budget, not a resolution</h2>
+<h2 id="a-pixel-budget-not-a-resolution"><a class="anc" href="#a-pixel-budget-not-a-resolution" aria-label="Link to this section" data-cur="link">#</a>A pixel budget, not a resolution</h2>
 <p>Once draw calls were down, cost was all about fill rate: frame time scaled almost linearly with the number of pixels drawn. So instead of a fixed resolution, each quality tier gets a budget in megapixels, and the render resolution is worked out from the visitor's screen: the square root of budget ÷ (width × height), kept between 0.6 and the device's own pixel ratio. A retina phone stays sharp enough. A 4K monitor on integrated graphics doesn't melt.</p>
 <p>There are four tiers. High is for proper graphics cards and Apple silicon: ambient occlusion, bloom, anti-aliasing, 2k shadows, up to 3.6 megapixels. Mid is for laptops like mine: bloom and anti-aliasing, no ambient occlusion, 1k shadows, 1.6 megapixels. Low is for phones and machines with 4 GB of RAM or 4 cores or fewer: no post-processing, no dust, 0.9 megapixels. Poster is for devices with no WebGL2, data saver on, 2 GB of RAM or less, or a software GPU: they get a still image of the room with every section one tap away, and never download the 3D at all.</p>
 <p>The first guess comes from the GPU name, RAM, cores, touch and screen. After the intro, a short frame-rate probe steps down one tier if the device can't hold it, and the result is remembered for next time. You can force any tier yourself: here is the room on the low tier.</p>
-<h2>Where it landed</h2>
+<h2 id="where-it-landed"><a class="anc" href="#where-it-landed" aria-label="Link to this section" data-cur="link">#</a>Where it landed</h2>
 <p>On my laptop at 1440×900: 95 ms per frame before, 6.7 ms now on mid. At 1080p: 109 ms before, 7.8 ms on mid and 10.9 ms on high. A phone with its CPU throttled 4×: 95 ms before, 17 ms now on low, about 58 frames a second. A budget phone at 6× throttling: 29 ms, about 35 frames a second. One honest caveat: a phone's GPU can't be emulated on a laptop, so the phone numbers are realistic for the CPU and optimistic for the GPU.</p>
 <hr>
-<h2>What broke after it was fast</h2>
+<h2 id="what-broke-after-it-was-fast"><a class="anc" href="#what-broke-after-it-was-fast" aria-label="Link to this section" data-cur="link">#</a>What broke after it was fast</h2>
 <p>Fast in a benchmark isn't the same as fast for a visitor. Three things went wrong after the numbers looked good.</p>
 <p>Laptops were mistaken for phones. Device detection leaned on screen size, and plenty of 1366×768 laptops looked like phones to it. Now phones are recognised by their primary input being touch, not by how small the screen is.</p>
 <p>Phones froze mid-scroll. Shaders were compiling the first time each object came into view, which on a phone meant stutter halfway through the tour, and at worst a 12-second freeze. Now the room is built in stages and every shader is compiled in the background before the loading screen lifts.</p>
 <p>And sometimes the screen just went black. Browsers can take the GPU away from a page mid-visit. When that happens now, the room shows a still image of itself and quietly rebuilds the 3D behind it.</p>
-<blockquote>The slowest machines don't get a worse room. They get a different door: a still picture, or the terminal.</blockquote>
+<blockquote class="pull">
+<p>The slowest machines don't get a worse room. They get a different door: a still picture, or the terminal.</p>
+</blockquote>
 <p>For machines that can't run it at all, the room isn't the only way in. They're offered the text terminal version of the site first, which has every project, role and essay, and loads instantly.</p>
 <p>If you want to see the cost for yourself, open the room in roam mode. You can fly around the whole setup, and an inspector shows the frame rate, draw calls, triangles and render resolution live, with a switch for every tier.</p>
 
     </div>
-  </article>
+    
+    
+    <div class="endtags"><a class="chip" href="/blog/tags/three-js/" data-cur="topic">three.js</a><a class="chip" href="/blog/tags/performance/" data-cur="topic">performance</a><a class="chip" href="/blog/tags/webgl/" data-cur="topic">webgl</a><a class="chip" href="/blog/tags/portfolio/" data-cur="topic">portfolio</a></div>
+  </div>
   <section class="more">
-    <h3>More from the log</h3>
-    <div class="list"><a href="/blog/building-buy4chai/" data-cur="read"><span class="t">Why Indian developers can't get paid online, and how I fixed it<small>How a Reddit thread confirmed the problem was real. Everyone was just coping.</small></span><span class="dt">May 2026<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><a href="/blog/why-i-build/" data-cur="read"><span class="t">Nobody told me to start. That was the point.<small>Three years of shipping real things from Kolkata, and what nobody tells you about starting before you're supposed to.</small></span><span class="dt">21 Jun 2026<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></div>
+    <h2>Keep reading</h2>
+    <ul class="list"><li><a href="/blog/building-buy4chai/" data-cur="read"><span class="t">Why Indian developers can&#39;t get paid online, and how I fixed it<small>How a Reddit thread confirmed the problem was real. Everyone was just coping.</small></span><span class="dt">May 2026<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="/blog/why-i-build/" data-cur="read"><span class="t">Nobody told me to start. That was the point.<small>Three years of shipping real things from Kolkata, and what nobody tells you about starting before you&#39;re supposed to.</small></span><span class="dt">21 Jun 2026<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="/blog/markets-dont-get-disrupted/" data-cur="read"><span class="t">Markets don&#39;t get disrupted. They get aged out.<small>Everyone&#39;s watching AI take jobs. That&#39;s not where the quiet danger is.</small></span><span class="dt">May 2026<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li></ul>
+    <nav class="pn" aria-label="Newer and older posts">
+      <span></span>
+      <a class="r" href="/blog/why-i-build/" rel="next" data-cur="older"><small>Older<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></small>Nobody told me to start. That was the point.</a>
+    </nav>
   </section>
-  <nav class="pn">
-    <span></span>
-    <a class="r" href="/blog/why-i-build/" data-cur="read"><small>Older</small>Nobody told me to start. That was the point.</a>
-  </nav>
+</article>
 </main>
-<footer class="wrap"><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span>curl shoryavardhaan.vercel.app</span></footer>
-<script src="/blog/blog.js"></script>
+<footer class="wrap"><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span class="fl"><a href="/blog/feed.xml" data-cur="rss">RSS</a><span>curl shoryavardhaan.vercel.app</span></span></footer>
+<script src="/site/pages.js?v=2c4f806a" defer></script>
 </body>
 </html>
