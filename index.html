@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shoryavardhaan · student developer, Kolkata</title>
+<meta name="description" content="Student developer in Kolkata building civic tech, hardware and AI: Buy4Chai, SarkarSathi, a LiFi lamp mesh and published planning research.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2339d353'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='24' fill='%2306140a'%3Es%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +117,7 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .graph{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;overflow:hidden}
 .graph i{border-radius:2px;background:var(--g0);transition:transform 0.2s var(--ease),outline-color .15s;outline:1px solid transparent;outline-offset:1px}
 .graph i:hover{transform:scale(1.35);outline-color:var(--text)}
-.graph i.l1{background:var(--g1)}.graph i.l2{background:var(--g2)}.graph i.l3{background:var(--g3)}.graph i.l4{background:var(--g4)}
+.graph i.pad{visibility:hidden}.graph i.l1{background:var(--g1)}.graph i.l2{background:var(--g2)}.graph i.l3{background:var(--g3)}.graph i.l4{background:var(--g4)}
 .gmeta{margin-top:10px;font-size:13.5px;color:var(--text2)}
 .gmeta b{color:var(--green);font-weight:600}
 .socials{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
@@ -298,7 +299,9 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 }
 
 /* ---------- CRT phosphor background ---------- */
-#crt{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;transition:opacity .8s}
+.crt-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#crt{position:absolute;left:0;top:0;image-rendering:pixelated;opacity:.9;transition:opacity .8s}
+.crt-grid{position:absolute;inset:0;--c:36px;background:linear-gradient(90deg,var(--bg) 4px,transparent 4px) 0 0/var(--c) var(--c),linear-gradient(var(--bg) 4px,transparent 4px) 0 0/var(--c) var(--c)}
 .crt-fx{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
 [data-theme="light"] #crt{opacity:.55}
@@ -328,7 +331,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 </style>
 </head>
 <body>
-<canvas id="crt" aria-hidden="true"></canvas><div class="crt-fx" aria-hidden="true"></div>
+<div class="crt-wrap" aria-hidden="true"><canvas id="crt"></canvas><div class="crt-grid"></div></div><div class="crt-fx" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true">
   <svg class="arrow" viewBox="0 0 22 24"><path d="M3 2 L3 19.5 L7.8 15.1 L11.2 22.4 L14.6 20.9 L11.3 13.7 L17.8 13.4 Z" fill="var(--green)" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round"/></svg>
   <span class="tag" id="curTag">shorya</span>
@@ -358,7 +361,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
     <div class="copy">
       <div class="idrow" id="idrow"><div class="av" id="avT"><img src="/img/me.png" alt="Shoryavardhaan"></div><div><h1 id="hiT">Hi, I'm Shorya.</h1><p><span class="fullname">Shoryavardhaan · </span>student developer, Kolkata</p></div></div>
       <div class="fade">
-        <p class="bio">I build the things people were told to <b>cope without</b>: a way for Indian devs to get paid without Stripe (<a href="https://land-chai.vercel.app/" target="_blank" data-cur="open">Buy4Chai</a>), a co-pilot that keeps municipal complaints from vanishing, and a street-lamp mesh that carries messages when towers fail. Then I write about why they were missing.</p>
+        <p class="bio">I build the things people were told to <b>cope without</b>: a way for Indian devs to get paid without Stripe (<a href="https://land-chai.vercel.app/" target="_blank" data-cur="open">Buy4Chai</a>), a co-pilot that keeps municipal complaints from vanishing, and a street-lamp mesh that carries messages when towers fail. I'm <span id="age">17</span>, in Kolkata, and I'd rather ship it and see what breaks.</p>
         <div class="ctas">
           <a class="btn solid" href="https://cal.com/shoryavardhaan/30min?overlayCalendar=true" target="_blank" rel="noopener" data-cur="book">Book a call</a>
           <a class="btn" href="#" data-cur="soon" id="resume">Résumé<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -373,7 +376,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
   <div class="bento-wrap">
     <div class="bento">
       <div class="card c-graph rv"><h3>Commits</h3><div class="graph" id="graph"></div>
-        <p class="gmeta"><b id="gcount">0</b> contributions this year</p>
+        <p class="gmeta"><b id="gcount">0</b> contributions in the last year</p>
         <div class="socials">
           <a href="https://github.com/vassu-v" target="_blank" rel="noopener" data-cur="github"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/shoryavardhaan" target="_blank" rel="noopener" data-cur="linkedin"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>LinkedIn</a>
@@ -382,10 +385,11 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
           <a href="https://orcid.org/0009-0009-1370-5230" target="_blank" rel="noopener" data-cur="orcid"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial" fill="var(--bg)">iD</text></svg>ORCID</a>
         </div></div>
       <div class="card c-now now rv" id="now"><h3><span class="live"></span>Now</h3><ul>
-        <li><i></i><div>Leading the bits&amp;bytes Kolkata fork<span>build nights, first-timers welcome</span></div></li>
-        <li><i></i><div>Consulting at 4MQ.org<span>youth partner since April</span></div></li>
-        <li><i></i><div>Rebuilding this site<span>in public, you're looking at it</span></div></li>
-        <li><i></i><div>Writing on the log<span>last: the pixel budget</span></div></li>
+        <li><i></i><div>Leading the Bits&amp;Bytes Kolkata fork<span>hackathons and builder nights for Eastern India</span></div></li>
+        <li><i></i><div>Youth Partner at 4MQ.org<span>running the Antigravity Workflow, co-writing on money and behaviour</span></div></li>
+        <li><i></i><div>Taking UI and landing page work<span>maintenance-based pricing, no surprises</span></div></li>
+        <li><i></i><div>Rebuilding this site<span>minimal, plain HTML, you're on it</span></div></li>
+        <li><i></i><div>Writing it up<span id="lastpost">last post: the pixel budget</span></div></li>
       </ul></div>
       <div class="card c-stack rv"><h3>Stack</h3>
         <div class="stk" id="stk">
@@ -412,7 +416,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
     <div class="vg rv" id="vg"><svg class="vgsvg" id="vgsvg" aria-hidden="true"></svg><div class="vrows" id="vrows"></div></div></section>
   <section class="sec" id="work"><div class="sec-h rv"><h2>Work</h2></div><ul class="rows" id="rows"></ul></section>
   <section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog" class="more-lk" data-cur="read">All posts<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div><div class="list" id="posts"></div></section>
-  <footer><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span>curl shoryavardhaan.vercel.app</span></footer>
+  <footer><span>Shoryavardhaan · Kolkata, <span id="clk"></span> · built on a laptop with no graphics card</span><span>curl shoryavardhaan.vercel.app</span></footer>
   </div>
 </div>
 <div class="machine" id="machine"></div>
@@ -422,7 +426,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 <div class="toast" id="toast"></div>
 
 <script type="module">
-const IMG='/projects/',EMAIL='shoryavardhaans2@gmail.com',BIRTH=new Date('2009-09-02T00:00:00+05:30');
+const IMG='/img/projects/',EMAIL='shoryavardhaans2@gmail.com',BIRTH=new Date('2009-09-02T00:00:00+05:30');
 const P=[
  {name:'Buy4Chai',q:'How do Indian devs get paid when Stripe says no?',side:'15★ · 2026',imgs:['buy4chai_live.png','buy4chai_community.png','buy4chai_readme.png'],links:[['live','https://land-chai.vercel.app/'],['source','https://github.com/vassu-v/Buy4Chai']]},
  {name:'SarkarSathi',q:'Can a citizen complaint survive a municipal office?',side:'top 1,000 / 26k',imgs:['sarkarsathi_cm.jpg'],links:[['source','https://github.com/vassu-v/india-innovates-CivicNTech']]},
@@ -522,20 +526,31 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.documentElem
 function days(){const ms=Date.now()-BIRTH,d=Math.floor(ms/864e5);$('#days').textContent=d.toLocaleString('en-IN');
   const rem=ms%864e5,h=Math.floor(rem/36e5),m=Math.floor(rem%36e5/6e4),s=Math.floor(rem%6e4/1e3);$('#dsec').textContent=`, ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;}
 setInterval(days,1000);days();
+{const n=new Date(),b=BIRTH;let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;$('#age').textContent=a;}
 
-/* ================= commit graph (sample data) ================= */
-(function(){let seed=11,h='',n=0;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const start=new Date(new Date().getFullYear(),0,1);
-  for(let w=0;w<53;w++)for(let d=0;d<7;d++){const r=rnd()*(Math.sin(w/5)+1.3);const lv=r>1.7?4:r>1.2?3:r>.8?2:r>.4?1:0;const c=lv?[0,1,3,6,10][lv]+Math.floor(rnd()*3):0;n+=c;
-    const day=new Date(start.getTime()+(w*7+d)*864e5);h+=`<i class="${lv?'l'+lv:''}" data-tip="${c} contribution${c===1?'':'s'} on ${day.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}"></i>`;}
-  $('#graph').innerHTML=h;const gEl=$('#graph');const toEnd=()=>{if(gEl.scrollWidth>gEl.clientWidth)gEl.scrollLeft=gEl.scrollWidth;};requestAnimationFrame(toEnd);addEventListener('resize',toEnd);const el=$('#gcount');const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();
-    let s0=null;const run=t=>{s0??=t;const k=Math.min(1,(t-s0)/1100),q=1-Math.pow(1-k,4);el.textContent=Math.round(n*q).toLocaleString('en-IN');if(k<1)requestAnimationFrame(run);};requestAnimationFrame(run);});o.observe(el);})();
+/* ================= commit graph: live from GitHub, build-time cache as the fallback ================= */
+(function(){const GH='vassu-v',gEl=$('#graph'),el=$('#gcount');
+  gEl.innerHTML='<i></i>'.repeat(53*7);                                   /* empty slots while loading, so the card never jumps */
+  const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  function render(days,total){const pad=new Date(days[0].d+'T00:00:00').getDay();
+    gEl.innerHTML='<i class="pad"></i>'.repeat(pad)+days.map(x=>`<i class="${x.l?'l'+Math.min(4,x.l):''}" data-tip="${x.c?x.c:'No'} contribution${x.c===1?'':'s'} on ${fmt(x.d)}"></i>`).join('');
+    requestAnimationFrame(toEnd);
+    const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();
+      let s0=null;const run=t=>{s0??=t;const k=Math.min(1,(t-s0)/1100),q=1-Math.pow(1-k,4);el.textContent=Math.round(total*q).toLocaleString('en-IN');if(k<1)requestAnimationFrame(run);};requestAnimationFrame(run);});o.observe(el);}
+  const toEnd=()=>{if(gEl.scrollWidth>gEl.clientWidth)gEl.scrollLeft=gEl.scrollWidth;};addEventListener('resize',toEnd);
+  const get=(u,ms)=>fetch(u,{signal:AbortSignal.timeout(ms)}).then(r=>{if(!r.ok)throw r.status;return r.json();});
+  get(`https://github-contributions-api.jogruber.de/v4/${GH}?y=last`,4500)
+    .then(j=>({days:j.contributions.map(x=>({d:x.date,c:x.count,l:x.level})),total:j.total.lastYear}))
+    .catch(()=>get('/data/github.json',4000).then(j=>({days:j.days,total:j.total})))
+    .then(({days,total})=>{if(days?.length)render(days,total);})
+    .catch(()=>{});})();
 const tip=$('#tip');
 $('#graph').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('i');if(!c)return;tip.textContent=c.dataset.tip;const r=c.getBoundingClientRect();tip.style.left=r.left+r.width/2+'px';tip.style.top=r.top+'px';tip.classList.add('on');});
 $('#graph').addEventListener('pointerleave',()=>tip.classList.remove('on'));
 
 /* ================= stack: big square + flying chips ================= */
 const TOOLS={
- react:{name:'React',line:'UI for most things I ship, including this site.',tags:['react','javascript','vercel'],proj:[['Buy4Chai','https://land-chai.vercel.app/'],['This site','#top']]},
+ react:{name:'React',line:'UI for most things I ship.',tags:['react','javascript','vercel'],proj:[['Buy4Chai','https://land-chai.vercel.app/']]},
  python:{name:'Python',line:'Research code, agents and the backends behind them.',tags:['python','llm'],proj:[['Planning Research','https://zenodo.org/records/19513284'],['SarkarSathi','https://github.com/vassu-v/india-innovates-CivicNTech']]},
  three:{name:'Three.js',line:'The 3D room this portfolio used to be.',tags:['three.js','javascript'],proj:[['The pixel budget','/blog/pixel-budget']]},
  hw:{name:'Hardware',line:'Microcontrollers, IR and things that blink.',tags:['arduino','embedded'],proj:[['LiFi Mesh','https://github.com/vassu-v/D-LiFi-Proto']]},
@@ -601,7 +616,7 @@ const EXPB=[
   desc:'Coordinated faculty engagement and research submissions for the Inquiry Series. Fielded 50+ research questions from 120+ students alongside researcher Chris Barry.'},
  {k:'4mq',name:'4MQ.org',col:'#58a6ff',from:[2026,0],to:null,type:'full-time · equity',commits:[[2026,3],[2026,4]],
   roles:[['Guest Fellow','Jan – Apr 2026'],['Youth Partner','Apr 2026 →'],['Consultant','May 2026 →']],
-  desc:'First Youth Partner. Own the Antigravity Workflow, the knowledge system powering how 4MQ synthesizes content. Co-authored episodes with Richard on money and behavior.'},
+  desc:'First Youth Partner. Own the Antigravity Workflow, the knowledge system powering how 4MQ synthesizes content. Co-authored episodes with Richard on money and behavior. I suggest what we build, then build it.'},
  {k:'free',name:'Freelance',col:'#e3b341',from:[2026,2],to:null,type:'freelance',
   roles:[['UI & Landing Page Design','Mar 2026 →']],
   desc:'Building landing pages and UI systems for lead conversion. Brand positioning, conversion optimization, maintenance-based pricing.'},
@@ -691,7 +706,7 @@ function machineText(){const PAD=matchMedia('(max-width:600px)').matches?12:18;c
   `<span class="k">status</span>    <span class="g">● open to work</span>`,`<span class="k">contact</span>   <a href="#" data-copy data-cur="click to copy">${EMAIL}</a>  <span class="c">(click to copy)</span>`,``,
   `<span class="h">## projects</span>`,
   ...P.flatMap(p=>[`<span class="k">${p.name.toLowerCase().padEnd(PAD,' ')}</span>${p.q}`,`${' '.repeat(PAD)}<span class="c">${p.side}</span>  ${p.links.map(([t,u])=>`<a href="${u}" target="_blank" data-cur="${t}">${t}</a>`).join('  ')}`]),``,
-  `<span class="h">## experience</span>`,`<span class="g">*</span> 4mq.org         youth partner, consultant   <span class="c">2026 —</span>`,`<span class="g">*</span> bits&amp;bytes      kolkata fork lead           <span class="c">2026 —</span>`,`<span class="g">*</span> freelance       UI &amp; landing pages        <span class="c">2026 —</span>`,`<span class="c">|</span> beyond-rote     research &amp; outreach lead   <span class="c">Jan–Apr 2026</span>`,`<span class="c">|</span> utsavy          experience designer         <span class="c">Jun–Jul 2025</span>`,``,`<span class="h">## now</span>`,`- leading the bits&amp;bytes Kolkata fork`,`- consulting at 4MQ.org`,`- rebuilding this site, in public`,``,
+  `<span class="h">## experience</span>`,`<span class="g">*</span> 4mq.org         youth partner, consultant   <span class="c">2026 —</span>`,`<span class="g">*</span> bits&amp;bytes      kolkata fork lead           <span class="c">2026 —</span>`,`<span class="g">*</span> freelance       UI &amp; landing pages        <span class="c">2026 —</span>`,`<span class="c">|</span> beyond-rote     research &amp; outreach lead   <span class="c">Jan–Apr 2026</span>`,`<span class="c">|</span> utsavy          experience designer         <span class="c">Jun–Jul 2025</span>`,``,`<span class="h">## now</span>`,`- leading the bits&amp;bytes Kolkata fork`,`- youth partner at 4MQ.org`,`- rebuilding this site, in public`,``,
   `<span class="h">## writing</span>`,...POSTS.map(p=>`${p[0].padEnd(PAD>12?10:9,' ')}<a href="/blog/${p[3]}" data-cur="read">${p[1]}</a>`),``,
   `<span class="c"># same site, for machines. flip back to human up top.</span>`];}
 const thumb=$('.hm .thumb'),hmBtns=[...document.querySelectorAll('.hm button')];
@@ -719,23 +734,27 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||document.docum
   if(e.key==='t')$('#theme').click();if(e.key==='m')setMode(document.documentElement.dataset.mode==='human'?'machine':'human');});
 const clk=()=>$('#clk').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).format(new Date());clk();setInterval(clk,15000);
 
-/* ================= CRT phosphor field (green pixels, slow blobs, cursor glow) ================= */
-(function(){const cv=$('#crt'),cx=cv.getContext('2d');let W=0,H=0,cols=0,rows=0,CELL=10,dpr=1,cmx=-1e4,cmy=-1e4,last=0,vis=!document.hidden;
-  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);CELL=innerWidth<600?26:36;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);};
-  size();addEventListener('resize',size);document.addEventListener('visibilitychange',()=>vis=!document.hidden);
-  addEventListener('pointermove',e=>{cmx=e.clientX;cmy=e.clientY;},{passive:true});
+/* ================= CRT phosphor field =================
+   One canvas pixel per square (~900 px), scaled up by the GPU with image-rendering:pixelated; a CSS grid
+   draws the gaps. Updates ~8x a second, and stops while the tab is hidden. */
+(function(){const cv=$('#crt'),cx=cv.getContext('2d'),grid=$('.crt-grid');let C=36,cols=0,rows=0,img=null,cmx=-1e4,cmy=-1e4,last=0,vis=!document.hidden,raf=0;
   const seed=new Float32Array(4096).map(()=>Math.random());
-  function frame(now){requestAnimationFrame(frame);if(!vis||reduce&&last)return;if(now-last<50)return;last=now;const t=now/1000;
-    const light=document.documentElement.dataset.theme==='light';cx.clearRect(0,0,W,H);
-    const g=light?'26,127,55':'57,211,83',maxA=light?.16:.22,sc=scrollY*.008;
-    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-      const u=x*.3,v=y*.3+sc*1.8;
+  const size=()=>{C=innerWidth<600?26:36;cols=Math.ceil(innerWidth/C);rows=Math.ceil(innerHeight/C);cv.width=cols;cv.height=rows;
+    cv.style.width=cols*C+'px';cv.style.height=rows*C+'px';grid.style.setProperty('--c',C+'px');img=cx.createImageData(cols,rows);draw(performance.now());};
+  function draw(now){const t=now/1000,light=document.documentElement.dataset.theme==='light',[r,g,b]=light?[26,127,55]:[57,211,83],maxA=light?.16:.22,sc=scrollY*.014,px=img.data,mx=cmx/C,my=cmy/C;
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const u=x*.3,v=y*.3+sc;
       let f=Math.sin(u*1.3+t*.35)+Math.sin(v*1.1-t*.28)+Math.sin((u+v)*.7+t*.22)+Math.sin(Math.hypot(u-6,v-4)*.9-t*.5);
-      f=(f+4)/8;f=Math.pow(f,3.2);
-      const px=x*CELL+CELL/2,py=y*CELL+CELL/2,d=Math.hypot(px-cmx,py-cmy);if(d<160)f+=(1-d/160)*.35;
-      const fl=seed[(x*31+y*17)&4095];f*=.82+.18*Math.sin(t*3+fl*20);
-      if(f<.05)continue;cx.fillStyle=`rgba(${g},${Math.min(maxA,f*maxA*1.4)})`;cx.fillRect(x*CELL+2,y*CELL+2,CELL-4,CELL-4);}}
-  requestAnimationFrame(frame);})();
+      f=Math.pow((f+4)/8,3.2);const d=Math.hypot(x+.5-mx,y+.5-my)*C;if(d<160)f+=(1-d/160)*.35;
+      f*=.82+.18*Math.sin(t*3+seed[(x*31+y*17)&4095]*20);
+      const k=(y*cols+x)*4;px[k]=r;px[k+1]=g;px[k+2]=b;px[k+3]=f<.05?0:Math.min(maxA,f*maxA*1.4)*255;}
+    cx.putImageData(img,0,0);}
+  function frame(now){raf=0;if(!vis)return;if(now-last>=125){last=now;draw(now);}if(!reduce)raf=requestAnimationFrame(frame);}
+  const start=()=>{if(!raf&&vis)raf=requestAnimationFrame(frame);};
+  addEventListener('resize',size);size();
+  document.addEventListener('visibilitychange',()=>{vis=!document.hidden;start();});
+  addEventListener('pointermove',e=>{cmx=e.clientX;cmy=e.clientY;if(reduce)draw(performance.now());},{passive:true});
+  new MutationObserver(()=>draw(performance.now())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  start();})();
 
 /* ================= boot ================= */
 applyMode(startMode);
