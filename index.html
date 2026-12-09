@@ -305,18 +305,6 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 [data-theme="light"] .crt-fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.08) 100%)}
 main,footer{position:relative;z-index:1}
 
-/* ---------- cylinder scroll ---------- */
-html.cyl,html.cyl body{overflow-x:clip}
-html.cyl .cy{will-change:transform;backface-visibility:hidden;transition-property:opacity,filter,background,border-color,color,box-shadow!important}
-[data-mode="machine"] .cy{transform:none!important}
-html.cyl{scroll-snap-type:y proximity}
-html.cyl .snap{scroll-snap-align:center}
-html.cyl header .wrap{transform-origin:50% 0;will-change:transform}
-/* fly-in commit map */
-#fly{position:fixed;inset:0;z-index:60;pointer-events:none}
-#fly b{position:absolute;width:10px;height:10px;border-radius:2px;will-change:transform}
-.graph.forming i{opacity:0}.graph.forming i.landed{opacity:1}
-
 /* ---------- fan ---------- */
 .fan{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:230px;height:150px}
 .fan img{position:absolute;inset:0;width:230px;height:144px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);box-shadow:0 1px 2px var(--sh),0 22px 44px -14px var(--sh);opacity:0;transform:scale(.7);transition:transform 0.68s var(--ease),opacity .3s}
@@ -736,71 +724,18 @@ const clk=()=>$('#clk').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'A
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);CELL=innerWidth<600?26:36;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);};
   size();addEventListener('resize',size);document.addEventListener('visibilitychange',()=>vis=!document.hidden);
   addEventListener('pointermove',e=>{cmx=e.clientX;cmy=e.clientY;},{passive:true});
-  const seed=new Float32Array(4096).map(()=>Math.random());const holes=new Map();let lit=new Float32Array(0),litCols=0,col='57,211,83';
-  window.crt={cell:()=>CELL,color:()=>col,hole:(x,y,ms)=>holes.set(y*4096+x,performance.now()+ms),
-    lit:()=>{const o=[];for(let i=0;i<lit.length;i++)if(lit[i]>.02&&!holes.has(Math.floor(i/litCols)*4096+i%litCols))o.push({x:i%litCols,y:Math.floor(i/litCols),a:lit[i]});return o;}};
+  const seed=new Float32Array(4096).map(()=>Math.random());
   function frame(now){requestAnimationFrame(frame);if(!vis||reduce&&last)return;if(now-last<50)return;last=now;const t=now/1000;
-    const light=document.documentElement.dataset.theme==='light';cx.clearRect(0,0,W,H);if(lit.length!==cols*rows){lit=new Float32Array(cols*rows);litCols=cols;}lit.fill(0);
-    const g=light?'26,127,55':'57,211,83';col=g;const maxA=light?.16:.22,sc=scrollY*.008;
+    const light=document.documentElement.dataset.theme==='light';cx.clearRect(0,0,W,H);
+    const g=light?'26,127,55':'57,211,83',maxA=light?.16:.22,sc=scrollY*.008;
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
       const u=x*.3,v=y*.3+sc*1.8;
       let f=Math.sin(u*1.3+t*.35)+Math.sin(v*1.1-t*.28)+Math.sin((u+v)*.7+t*.22)+Math.sin(Math.hypot(u-6,v-4)*.9-t*.5);
       f=(f+4)/8;f=Math.pow(f,3.2);
       const px=x*CELL+CELL/2,py=y*CELL+CELL/2,d=Math.hypot(px-cmx,py-cmy);if(d<160)f+=(1-d/160)*.35;
       const fl=seed[(x*31+y*17)&4095];f*=.82+.18*Math.sin(t*3+fl*20);
-      const hk=holes.get(y*4096+x);if(hk){const left=hk-now;if(left<=-1500)holes.delete(y*4096+x);else f*=left>0?0:-left/1500;}
-      if(f<.05)continue;const al=Math.min(maxA,f*maxA*1.4);lit[y*cols+x]=al;cx.fillStyle=`rgba(${g},${al})`;cx.fillRect(x*CELL+2,y*CELL+2,CELL-4,CELL-4);}}
+      if(f<.05)continue;cx.fillStyle=`rgba(${g},${Math.min(maxA,f*maxA*1.4)})`;cx.fillRect(x*CELL+2,y*CELL+2,CELL-4,CELL-4);}}
   requestAnimationFrame(frame);})();
-
-/* ================= cylinder scroll: flat reading band in the middle, the wall curves toward you above and below =================
-   Each block hinges at its edge nearest the centre, on the same curve, so neighbours stay joined; anything
-   touching the band is fully flat. Desktop only; phones and reduced motion get the plain page. */
-(function(){if(reduce)return;const root=document.documentElement,hdrWrap=$('header .wrap');
-  const SEL='.hero .copy,.portrait,.bento>.card,#experience .sec-h,.hg,#work .sec-h,.rows .row,#writing .sec-h,.list a,footer';
-  let els=[],on=false,ticking=false;
-  const collect=()=>{els=[...document.querySelectorAll(SEL)];els.forEach(e=>{e.classList.add('cy');if(!e.matches('.sec-h'))e.classList.add('snap');});};
-  const pos=e=>{let x=0,y=0,n=e;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return[x,y];};
-  const clear=()=>{els.forEach(e=>{e.style.transform='';e._cy=0;});hdrWrap.style.transform='';};
-  function surf(s,F,R,T){const sg=Math.sign(s),a=Math.abs(s);if(a<=F)return[s,0,0];const u=a-F;
-    if(u<=R*T){const th=u/R;return[sg*(F+R*Math.sin(th)),R*(1-Math.cos(th)),sg*th];}
-    const e=u-R*T;return[sg*(F+R*Math.sin(T)+e*Math.cos(T)),R*(1-Math.cos(T))+e*Math.sin(T),sg*T];}
-  function update(){ticking=false;const vw=innerWidth,vh=innerHeight,mid=vh/2,want=vw>=760;
-    if(want!==on){on=want;root.classList.toggle('cyl',on);if(!on)clear();}if(!on)return;
-    const F=vh*.3,R=vh*.42,T=1.25,P=1000;
-    for(const e of els){const [lx,ly]=pos(e),h=e.offsetHeight,top=ly-scrollY,bot=top+h;
-      if(bot<-160||top>vh+160||(top-mid<F&&bot-mid>-F)){if(e._cy){e.style.transform='';e._cy=0;}continue;}   /* in the band: flat */
-      const sn=top-mid>=F?top-mid:bot-mid,[y,z,th]=surf(sn,F,R,T);
-      e.style.transformOrigin=`${(vw/2-lx).toFixed(1)}px ${(mid-top).toFixed(1)}px`;
-      e.style.transform=`perspective(${P}px) translate3d(0,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${th.toFixed(4)}rad) translateY(${(-sn).toFixed(1)}px)`;e._cy=1;}
-    /* the navbar rides the top of the wall: it leans in and spreads as you leave the top of the page */
-    const k=Math.min(1,scrollY/260);hdrWrap.style.transform=k?`perspective(700px) rotateX(${(-16*k).toFixed(2)}deg) scale(${(1+.07*k).toFixed(3)},1)`:'';}
-  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
-  collect();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);new ResizeObserver(req).observe(document.body);
-  new MutationObserver(()=>{collect();req();}).observe($('#rows'),{childList:true});setTimeout(()=>{collect();req();},300);req();})();
-
-/* ================= commit map: background pixels lift off the wall and fly in to become the graph ================= */
-(function(){const g=$('#graph');if(reduce||!window.crt)return;const fly=document.createElement('div');fly.id='fly';document.body.appendChild(fly);
-  function go(){const gr=g.getBoundingClientRect(),cells=[...g.children].filter(c=>{const r=c.getBoundingClientRect();return r.right>gr.left&&r.left<gr.right;});
-    if(!cells.length)return;const C=crt.cell(),rgb=crt.color();
-    const seen=q=>q.filter(p=>{const el=document.elementFromPoint(p.x*C+C/2,p.y*C+C/2);return !el||!el.closest('.card,.portrait,header,.hg,.vg,.row,.list a,footer,#intro,.hero .copy h1,.hero .copy p');});   /* only pixels you can see */
-    let pool=seen(crt.lit());
-    if(pool.length<20)return setTimeout(go,300);                     /* wait until the wall actually has pixels lit */
-    g.classList.add('forming');const x0=gr.left;let done=0;
-    /* each commit square finds the nearest glowing pixel still on the wall; once taken, it's gone */
-    const order=cells.map(c=>({c,r:c.getBoundingClientRect()})).sort(()=>Math.random()-.5);
-    order.forEach(({c,r})=>{const tx=r.left+5,ty=r.top+5;const near=pool.map((p,k)=>[(p.x*C+C/2-tx)**2+(p.y*C+C/2-ty)**2,k]).sort((a,b)=>a[0]-b[0]).slice(0,6);const bi=near.length?near[Math.floor(Math.random()*near.length)][1]:0;
-      const p=pool.splice(bi,1)[0]||{x:Math.floor(tx/C),y:Math.floor(ty/C),a:.2};if(!pool.length)pool=seen(crt.lit());
-      const b=document.createElement('b');b.style.left=r.left+'px';b.style.top=r.top+'px';b.style.visibility='hidden';fly.appendChild(b);
-      const to=getComputedStyle(c).backgroundColor,sx=p.x*C+C/2-tx,sy=p.y*C+C/2-ty,sc=(C-4)/10,from=`rgba(${rgb},${p.a.toFixed(3)})`;
-      const delay=(r.left-x0)*2+Math.random()*300;
-      b.animate([{transform:`translate(${sx}px,${sy}px) scale(${sc})`,background:from}],{duration:1,fill:'forwards'});
-      setTimeout(()=>{crt.hole(p.x,p.y,1600);b.style.visibility='';                         /* pixel leaves the wall exactly as it lifts */
-        const a=b.animate([{transform:`translate(${sx}px,${sy}px) scale(${sc})`,background:from},
-          {transform:`translate(${(sx*.35).toFixed(1)}px,${(sy*.35-30).toFixed(1)}px) scale(${(1+(sc-1)*.4).toFixed(2)})`,background:to,offset:.55},
-          {transform:'none',background:to}],{duration:1300+Math.random()*400,easing:'cubic-bezier(.5,0,.15,1)',fill:'forwards'});
-        a.onfinish=()=>{c.classList.add('landed');b.remove();if(++done===order.length){g.classList.remove('forming');cells.forEach(x=>x.classList.remove('landed'));}};},delay);});}
-  const root=()=>document.documentElement;
-  const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();const wait=()=>root().classList.contains('intro-on')?setTimeout(wait,200):setTimeout(go,250);wait();},{threshold:.6});io.observe(g);})();
 
 /* ================= boot ================= */
 applyMode(startMode);
