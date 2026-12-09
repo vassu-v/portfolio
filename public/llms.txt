@@ -2,7 +2,7 @@
 
 > Builder and developer from Kolkata, India (born 2 Sep 2009), shipping civic tech, hardware and AI projects since age 14. India Innovates 2026: Top 1,000 of 26,000+ entries. Kolkata Fork Lead at Bits&Bytes, Youth Partner at 4MQ.org, freelance UI & landing page designer.
 
-The homepage (https://shoryavardhaan.vercel.app/) is an interactive 3D room rendered in the browser, so it has little readable text. Everything in it is also available as text: this file, the pages linked below, a terminal version at /terminal/, and JSON at /api/cli/*. Every project links to its public GitHub repository, so claims can be checked at the source.
+The homepage (https://shoryavardhaan.vercel.app/) is plain HTML. Everything on it is also available as text: this file and the pages linked below. Every project links to its public GitHub repository, so claims can be checked at the source.
 
 ## Projects
 
@@ -40,8 +40,8 @@ The homepage (https://shoryavardhaan.vercel.app/) is an interactive 3D room rend
 
 ## Machine-readable
 
-- JSON: https://shoryavardhaan.vercel.app/api/cli/projects · /api/cli/side · /api/cli/work · /api/cli/blog · /api/cli/wins · /api/cli/about
-- Terminal: https://shoryavardhaan.vercel.app/terminal/ or `curl shoryavardhaan.vercel.app`
+- JSON: https://shoryavardhaan.vercel.app/data/projects.json · /data/posts.json
+- RSS: https://shoryavardhaan.vercel.app/blog/feed.xml
 - Sitemap: https://shoryavardhaan.vercel.app/sitemap.xml
 
 ## Contact

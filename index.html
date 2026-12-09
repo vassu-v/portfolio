@@ -707,7 +707,7 @@ buildVG();new ResizeObserver(drawVG).observe(vrows);addEventListener('resize',dr
 
 /* ================= machine mode ================= */
 function machineText(){const PAD=matchMedia('(max-width:600px)').matches?12:18;const d=Math.floor((Date.now()-BIRTH)/864e5).toLocaleString('en-IN');
-  return [`<span class="c">$ curl shoryavardhaan.vercel.app</span>`,``,`<span class="h"># Hi, I'm Shorya.</span>`,
+  return [`<span class="h"># Hi, I'm Shorya.</span>`,
   `<span class="k">name</span>      Shoryavardhaan`,`<span class="k">role</span>      student developer`,`<span class="k">based</span>     Kolkata, IN`,`<span class="k">uptime</span>    ${d} days`,
   `<span class="k">status</span>    <span class="g">● open to work</span>`,`<span class="k">contact</span>   <a href="#" data-copy data-cur="click to copy">${EMAIL}</a>  <span class="c">(click to copy)</span>`,``,
   `<span class="h">## projects</span>`,

@@ -1,2 +1,0 @@
-fastapi>=0.137
-uvicorn[standard]>=0.49

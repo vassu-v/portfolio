@@ -245,7 +245,7 @@ ${head}</head>
 ${reading ? '<div class="readbar" id="readbar" aria-hidden="true"></div>\n' : ''}<main id="main">
 ${main}
 </main>
-<footer class="wrap"><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span class="fl"><a href="/blog/feed.xml" data-cur="rss">RSS</a><span>curl shoryavardhaan.vercel.app</span></span></footer>
+<footer class="wrap"><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span class="fl"><a href="/blog/feed.xml" data-cur="rss">RSS</a></span></footer>
 <script src="${asset('pages.js')}" defer></script>
 </body>
 </html>

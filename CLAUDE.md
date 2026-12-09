@@ -23,8 +23,6 @@ content/posts/*.md    blog posts (Markdown + frontmatter)
 content/projects/*.md project case studies
 scripts/build-content.mjs  renders blog (index, posts, tags, feed.xml, search) and projects from content/
 scripts/build-github.mjs   caches vassu-v's contribution calendar into public/data/github.json
-api/cli.py            curl easter egg (Vercel Python function, routed by vercel.json on curl user agents)
-api/cli_data.json     data for the curl page (a static snapshot; its old generator was removed)
 docs/minimal-redesign research, teardowns, catalogue, taste board, phone audit for this redesign
 SEO-PLAN.md, SEO-AUDIT-FINDINGS.md   SEO work, planned for later
 ```
