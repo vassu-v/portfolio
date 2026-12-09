@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste board · portfolio references</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Geist:wght@400;600&family=Geist+Mono&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;600&family=DM+Mono&family=EB+Garamond:ital@0;1&family=Cutive+Mono&family=Inter:wght@400;600&family=Newsreader:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#111;--ink2:#5b5b5b;--ink3:#9a9a9a;--line:#e3e3df;--love:#e4325f;--yes:#1f8f4e;--no:#b3b3b3;--focus:#2b3bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+header{position:sticky;top:0;z-index:20;background:rgba(244,244,242,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1480px;margin:0 auto;padding:14px 28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;letter-spacing:-.01em;margin-right:8px}
+.tabs,.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12.5px;color:var(--ink2);transition:all .2s}
+.chip:hover{border-color:#bbb;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.spacer{flex:1}
+.count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink2)}
+.cta{padding:8px 14px;border-radius:999px;background:var(--focus);color:#fff;font-weight:600;font-size:13px}
+.intro{max-width:1480px;margin:0 auto;padding:26px 28px 6px;color:var(--ink2);max-width:1480px}
+.intro b{color:var(--ink)}
+.intro kbd{font-family:'JetBrains Mono',monospace;font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:4px;background:#fff}
+main{max-width:1480px;margin:0 auto;padding:18px 28px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,border-color .25s}
+.card:hover{box-shadow:0 18px 50px rgba(0,0,0,.08)}
+.card[data-v="love"]{border-color:var(--love);box-shadow:0 0 0 2px var(--love)}
+.card[data-v="yes"]{border-color:var(--yes)}
+.card[data-v="no"]{opacity:.45}
+.shot{position:relative;aspect-ratio:16/10;background:#e9e9e6;overflow:hidden;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot .dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.shot .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.shot .dots i.on{background:#fff}
+.shot .src{position:absolute;top:10px;left:10px;font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.62);color:#fff;letter-spacing:.04em}
+.shot .nav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 8px;opacity:0;transition:opacity .2s}
+.shot:hover .nav{opacity:1}
+.shot .nav button{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);font-size:14px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.title a{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.title a:hover{text-decoration:underline}
+.title .who{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.vote{display:flex;gap:4px;flex-shrink:0}
+.vote button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);font-size:15px;transition:all .15s}
+.vote button:hover{border-color:#999}
+.vote button.on[data-k="love"]{background:var(--love);border-color:var(--love);color:#fff}
+.vote button.on[data-k="yes"]{background:var(--yes);border-color:var(--yes);color:#fff}
+.vote button.on[data-k="no"]{background:#444;border-color:#444;color:#fff}
+.oneliner{font-size:14px;color:var(--ink)}
+.lang{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw span{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.1);cursor:copy;position:relative}
+.sw span:hover:after{content:attr(title);position:absolute;bottom:120%;left:50%;transform:translateX(-50%);background:#111;color:#fff;font:10px 'JetBrains Mono',monospace;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.fonts{display:flex;gap:6px;flex-wrap:wrap}
+.font{padding:3px 8px;border-radius:6px;background:#f3f3f0;font-size:15px;cursor:pointer;border:1px solid transparent}
+.font.on{border-color:var(--yes);background:#e8f5ed}
+.font small{font-family:Inter,sans-serif;font-size:10px;color:var(--ink3);margin-left:4px}
+.comps{display:flex;flex-direction:column;gap:5px}
+.comp{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:6px 8px;border-radius:8px;border:1px solid var(--line);font-size:13px;line-height:1.4;transition:all .15s}
+.comp:hover{border-color:#bbb}
+.comp .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);min-width:62px;padding-top:2px}
+.comp .st{margin-left:auto;font-size:13px;min-width:16px;text-align:right}
+.comp[data-s="yes"]{background:#e8f5ed;border-color:#9ed3b2}
+.comp[data-s="no"]{opacity:.45;text-decoration:line-through}
+.status{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink3)}
+.status a{color:var(--ink2)}
+textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px Inter,sans-serif;resize:vertical;background:#fafaf8}
+textarea:focus{outline:2px solid var(--focus);border-color:transparent}
+.ctable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ctable th,.ctable td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px}
+.ctable th{background:#fafaf8}
+.ctable tr.kind td{background:#f6f6f3;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:8px 14px}
+.ctable .srcs a{display:inline-block;margin:0 6px 2px 0;font-size:12px;color:var(--ink2)}
+.ctable .st{white-space:nowrap}
+.ctable .st button{padding:3px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px;margin-right:3px}
+.ctable .st button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.9);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 30px 100px rgba(0,0,0,.6)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.modal .box header{position:static;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.modal textarea{border:0;border-top:1px solid var(--line);border-radius:0;flex:1;min-height:50vh;font:12.5px/1.55 'JetBrains Mono',monospace;padding:16px 20px}
+.modal .row{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line);justify-content:flex-end}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:13px}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hide{display:none!important}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.hwrap,main,.intro{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <h1>Taste board</h1>
+  <div class="tabs" id="views">
+    <button class="chip on" data-view="sites">Sites</button>
+    <button class="chip" data-view="components">Components</button>
+  </div>
+  <div class="filters" id="filters"></div>
+  <span class="spacer"></span>
+  <span class="count" id="count"></span>
+  <button class="cta" id="exportBtn">Export my taste →</button>
+</div></header>
+
+<p class="intro" id="intro">
+  <b>How to use:</b> rate each site <b>♥ love · ✓ like · ✕ nope</b>. Click any <b>component</b> to cycle ✓ / ✕ / unmarked, click a <b>font</b> to keep it,
+  click a <b>swatch</b> to copy its hex. Add a note if something specific grabs you. Everything saves in this browser automatically.
+  When done, hit <b>Export my taste</b> and paste the result to Claude. Click a screenshot to enlarge it; <kbd>←</kbd> <kbd>→</kbd> cycles shots.
+</p>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div id="compView" class="hide"></div>
+</main>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<div class="modal" id="modal"><div class="box">
+  <header><strong>Your taste, ready to paste</strong><button class="btn" id="mClose">Close</button></header>
+  <textarea id="mText" readonly></textarea>
+  <div class="row"><button class="btn" id="mReset">Reset all marks</button><button class="btn primary" id="mCopy">Copy</button></div>
+</div></div>
+
+<script>
+const S = 'shots/';
+const SITES = [
+ {id:'shantanu', name:'shantanu.lol', url:'https://www.shantanu.lol/', group:'Your picks', who:'Shantanu Joshi · IIT Jodhpur · bits&bytes',
+  one:'Arcade boot: CRT "Hello, World!" → hold to initialize → glassy cards over a pixelated magenta video.',
+  shots:['shantanu-1.jpg','shantanu-2.jpg','shantanu-3.jpg','shantanu-4.jpg'], verified:true, teardown:'../teardowns/shantanu-lol.md',
+  pal:['#09090B','#FAFAFA','#D4D4D8','#E0217A','#EF4444','#F2B33D'], fonts:[['Bricolage Grotesque'],['JetBrains Mono'],['script signature','custom']],
+  c:[['Intro','CRT boot screen: amber glowing mono, scanlines, vignette'],['Intro','"Hold to initialize" gate with corner brackets + fill bar'],['Ambient','Pixelated / mosaic video as the whole colour source'],['Cursor','Red crosshair reticle cursor'],['Nav','Floating glass pill nav with live keyboard hints [H] [E] [P] [C]'],['Nav','Music player (prev / play / next) built into the nav'],['Hero','"Hi, I\'m Shantanu" + blinking block caret'],['Layout','Glass bento cards, mono skill chips'],['Footer','Handwritten signature']]},
+ {id:'misbah', name:'misbah.lol', url:'https://www.misbah.lol/', group:'Your picks', who:'Misbah Khursheed · Lucknow · founder',
+  one:'README-calm white column. Proof up top (contribution graph), then projects, and real mini-games.',
+  shots:['misbah-1.jpg','misbah-2.jpg'], verified:true, teardown:'../teardowns/misbah-lol.md',
+  pal:['#FFFFFF','#171717','#737373','#2563EB','#BFDBFE'], fonts:[['Geist'],['Geist Mono'],['Instrument Serif','italic labels']],
+  c:[['Intro','First name alone, centered, then the page fades in'],['Nav','Lowercase text nav with dropdown groups + sound + theme toggles'],['Hero','Small identity row: avatar, name, role'],['Proof','GitHub contribution heatmap, "3,456 contributions YTD"'],['Proof','Early CTA row: Book a call · Email · Résumé'],['Writing','Bio links with tiny brand logos inline'],['Projects','List ⇄ Showcase view toggle'],['Projects','Sibling cards dim on hover'],['Play','Builder mini-games: Commit 2048, Flappy Ship, Type Race, chess, quiz'],['Layout','Serif-italic lowercase section labels: projects. games.']]},
+ {id:'sparsh', name:'sparshsharma.lol', url:'https://sparshsharma.lol/', group:'Your picks', who:'Sparsh Sharma · Bengaluru · bits&bytes',
+  one:'Black + cream editorial. One big moment: a line-art math surface over a horizon grid.',
+  shots:['sparsh-1.jpg','sparsh-2.jpg'], verified:true, teardown:'../teardowns/sparshsharma-lol.md',
+  pal:['#000000','#F2EADE','#EDB59B','#1A1A1A'], fonts:[['Instrument Serif','name + italic swaps'],['DM Sans'],['DM Mono']],
+  c:[['Hero','Name on two lines, second line peach italic'],['Hero','Wireframe parametric surface, slowly morphing (canvas)'],['Ambient','Perspective grid floor to the horizon'],['Nav','Light/dark switch + EN ⇄ ES language toggle'],['Projects','Each project framed as the question it answers'],['Projects','Inline demo data under a project (prompt → model)'],['Projects','Honesty labels: "Prototype · simulated data"'],['Layout','Sans heading with one serif-italic word: Behind the work.'],['Layout','+ / − accordion groups for secondary work']]},
+ {id:'decker', name:'deckerj.com', url:'https://www.deckerj.com/', group:'Personal portfolios', who:'Jan Decker · Prague · design lead',
+  one:'Dithered halftone portrait with hand-written notes and floating data labels. Playful, very crafted.',
+  shots:['decker-1.jpg'], verified:true,
+  pal:['#FFFFFF','#141414','#6B6B66','#3B5BFF'], fonts:[['Inter'],['Bricolage Grotesque'],['JetBrains Mono'],['handwriting','custom']],
+  c:[['Hero','Dithered / halftone portrait'],['Hero','Handwritten annotation with an arrow ("if we\'re being formal")'],['Hero','Floating stat labels around the face (p < 0.05, +12%)'],['Hero','"Hi, I\'m JD" speech chip'],['Nav','Pill nav with hard offset shadow'],['Nav','Email address + Copy button right in the header'],['Play','"Scroll to tidy, drag to make a mess"'],['Play','Hold-to-ship button']]},
+ {id:'siman', name:'siman.li', url:'https://www.siman.li/', group:'Personal portfolios', who:'Siman Li · creative technologist',
+  one:'Warm paper, Garamond italic, a hand-drawn ink landscape. Feels like a sketchbook.',
+  shots:['siman-1.jpg'], verified:true,
+  pal:['#F2EFE6','#1A1916','#A39E92','#EFEADF'], fonts:[['EB Garamond','italic display'],['Cutive Mono']],
+  c:[['Hero','Typing caret mid-word: "a Creative Technolo_"'],['Hero','Line-drawn landscape illustration'],['Proof','"I\'ve been Siman for 12,036 days."'],['Footer','Live city time + weather bar'],['Nav','Tiny mono nav, "[x] Open to opportunities" status'],['Projects','Index ⇄ Images view toggle']]},
+ {id:'rauno', name:'rauno.me', url:'https://rauno.me/', group:'Personal portfolios', who:'Rauno Freiberg · Vercel',
+  one:'A horizontal strip of poster cards with giant geometric shapes. Swiss, bold, playful.',
+  shots:['rauno-1.jpg','rauno-2.jpg'], verified:true,
+  pal:['#EDEDED','#FFFFFF','#171717','#FFFF00','#FF5A00'], fonts:[['X','custom grotesk']],
+  c:[['Layout','Horizontal gallery of poster cards'],['Hero','Bio set as staggered, indented lines'],['Ambient','Giant flat circles and letterforms as art'],['Nav','Tick-mark scrubber / minimap at the top'],['Cursor','Thin "+" crosshair cursor'],['Layout','Tiny label above each card']]},
+ {id:'paco', name:'paco.me', url:'https://paco.me/', group:'Personal portfolios', who:'Paco Coursey · Linear',
+  one:'The quietest possible page. A three-column index of tiny items.',
+  shots:['paco-1.jpg'], verified:true,
+  pal:['#1A1A1A','#EDEDED','#A0A0A0'], fonts:[['Söhne','paid'],['Newsreader','italic accent'],['Inter']],
+  c:[['Hero','One italic serif phrase in a sans bio: Crafting interfaces.'],['Layout','3-column index: Building / Projects / Writing'],['Intro','Slow, soft fade-in of the whole page'],['Layout','"Now" section']]},
+ {id:'jakub', name:'jakub.kr', url:'https://jakub.kr/', group:'Personal portfolios', who:'Jakub Krehel · design engineer',
+  one:'Near-black, small Inter, a pixel monogram. Lists with a grey descriptor after each name.',
+  shots:['jakub-1.jpg'], verified:true,
+  pal:['#0A0A0A','#E5E5E5','#737373'], fonts:[['Inter']],
+  c:[['Hero','Pixel / dithered monogram logo'],['Intro','Blur-and-rise staggered entrance'],['Projects','List rows: name + grey descriptor ("Loading library")'],['Nav','Link row incl. "Ask" (AI)']]},
+ {id:'dkton', name:'dkton.at', url:'https://www.dkton.at/', group:'Personal portfolios', who:'Dominik Kostolnik · sound designer',
+  one:'Giant condensed italic yellow name on black, then "Enter the experience" with sound.',
+  shots:['dkton-1.jpg'], verified:true,
+  pal:['#000000','#FFB800','#FFFFFF'], fonts:[['GT Walsheim Condensed','paid'],['Geist Mono']],
+  c:[['Hero','Huge condensed heavy italic caps name'],['Intro','"Enter the experience" gate'],['Ambient','Sound that plays only on click'],['Layout','[ bracketed ] section labels']]},
+ {id:'quang', name:'quang.studio', url:'https://quang.studio/', group:'Personal portfolios', who:'Quang · studio',
+  one:'Name letters tumble with physics, all caps, black and white.',
+  shots:['quang-1.jpg'], verified:true,
+  pal:['#000000','#FFFFFF'], fonts:[],
+  c:[['Hero','Physics letters: the name falls and can be tossed'],['Projects','Numbered project cards'],['Layout','GIF/image skills grid']]},
+ {id:'dennis', name:'dennissnellenberg.com', url:'https://dennissnellenberg.com/', group:'Personal portfolios', who:'Dennis Snellenberg · freelance',
+  one:'"Hello" preloader cycling through languages (incl. Hindi), then the classic Awwwards portfolio.',
+  shots:['dennis-1.jpg'], verified:true,
+  pal:['#1C1D20','#FFFFFF','#455CE9'], fonts:[['Dennis Sans','custom']],
+  c:[['Intro','Multilingual "hello" preloader (Hello → Hallo → स्वागत हे …)'],['Projects','Cursor-following image preview on project rows'],['Cursor','Cursor grows into "View" over projects'],['Ambient','Magnetic buttons'],['Hero','Name as a looping marquee over a portrait']]},
+ {id:'te', name:'teenage.engineering', url:'https://teenage.engineering/', group:'Companies', who:'teenage engineering · hardware',
+  one:'Tiny type, numbered tiles, monochrome 3D renders. Spec-sheet energy.',
+  shots:['te-1.jpg'], verified:true,
+  pal:['#000000','#D9D9D9','#FFFFFF','#FF5A1F'], fonts:[['custom grotesk','custom']],
+  c:[['Layout','Numbered square tile grid (1, 2, 3, 4…)'],['Nav','Tiny labels with line icons, super dense'],['Proof','Spec-sheet typography for details']]},
+ {id:'brittany', name:'brittanychiang.com', url:'https://brittanychiang.com/', group:'Personal portfolios', who:'Brittany Chiang · engineer',
+  one:'Navy + teal, sticky left column, cursor spotlight. The most copied dev portfolio layout.',
+  shots:[], verified:false,
+  pal:['#0F172A','#E2E8F0','#94A3B8','#5EEAD4'], fonts:[['Inter']],
+  c:[['Layout','Sticky left column with name, tagline, nav'],['Nav','Scroll-spy nav with growing line'],['Cursor','Soft radial spotlight following the cursor'],['Projects','Hover-lift cards with tech chips']]},
+ {id:'samuelkraft', name:'samuelkraft.com', url:'https://samuelkraft.com/', group:'Personal portfolios', who:'Samuel Kraft', one:'Fanned image stacks per project.', shots:[], verified:false, pal:[], fonts:[], c:[['Projects','Fanned image stack that spreads on hover']]},
+ {id:'jhey', name:'jhey.dev', url:'https://jhey.dev/', group:'Personal portfolios', who:'Jhey Tompkins', one:'Playful CSS demos, a living footer.', shots:[], verified:false, pal:[], fonts:[], c:[['Footer','Living footer: local time, build info'],['Play','Small CSS toys scattered in the page']]},
+ {id:'emil', name:'emilkowal.ski', url:'https://emilkowal.ski/', group:'Personal portfolios', who:'Emil Kowalski', one:'Motion discipline: one easing, springs, tap-scale.', shots:[], verified:false, pal:[], fonts:[], c:[['Ambient','One easing curve + springs everywhere'],['Ambient','Press-scale feedback on every button']]},
+ {id:'martin', name:'martinfoucaut.com', url:'https://www.martinfoucaut.com/', group:'Personal portfolios', who:'Martin Foucaut', one:'Grey page, local clock, filter bar, looping clips.', shots:[], verified:false, pal:['#696969','#EFEFEF','#333333'], fonts:[['Arial']], c:[['Hero','Live local time'],['Projects','Filter bar: All / Motion / Graphic / Web'],['Projects','Looping video clips as thumbnails']]},
+ {id:'aitor', name:'aitormurillo.com', url:'https://aitormurillo.com/', group:'Personal portfolios', who:'Aitor Murillo', one:'Plain numbered archive list by year.', shots:[], verified:false, pal:[], fonts:[], c:[['Projects','Numbered archive list grouped by year'],['Nav','"+ Menu" overlay toggle']]},
+ {id:'ashish', name:'ashishtewari.in', url:'https://ashishtewari.in/', group:'Personal portfolios', who:'Ashish Tewari · India', one:'Indian dev portfolio from Awwwards (comparable audience).', shots:[], verified:false, pal:[], fonts:[], c:[]},
+ {id:'linear', name:'linear.app', url:'https://linear.app/', group:'Companies', who:'Linear', one:'Dark, one accent, perfect spacing, product UI as hero.', shots:[], verified:false, pal:['#08090A','#F7F8F8','#8A8F98','#5E6AD2'], fonts:[['Inter']], c:[['Hero','Real product UI as the hero image'],['Ambient','Soft glow that follows content'],['Layout','Hairline borders, one accent colour']]},
+ {id:'basement', name:'basement.studio', url:'https://basement.studio/', group:'Companies', who:'basement.studio', one:'Black + orange, bold, a HUMAN / MACHINE toggle, 3D moments.', shots:[], verified:false, pal:['#000000','#FFFFFF','#FF4D00'], fonts:[], c:[['Nav','Counters next to nav items (Showcase 120)'],['Nav','HUMAN / MACHINE mode toggle'],['Hero','Big wordmark + playful 3D']]},
+ {id:'raycast', name:'raycast.com', url:'https://www.raycast.com/', group:'Companies', who:'Raycast', one:'Keycaps that press, a real ⌘K demo.', shots:[], verified:false, pal:['#070921','#FFFFFF','#FF6363'], fonts:[['Inter']], c:[['Nav','Working ⌘K command palette'],['Ambient','3D keycaps that press and light up']]},
+ {id:'resend', name:'resend.com', url:'https://resend.com/', group:'Companies', who:'Resend', one:'Black canvas, code as hero art, cursor light on cards.', shots:[], verified:false, pal:['#000000','#FFFFFF'], fonts:[], c:[['Hero','Code snippet as hero art'],['Cursor','Cursor-lit card borders']]},
+];
+
+const K='tasteboard.v1';
+let st=JSON.parse(localStorage.getItem(K)||'{}');
+const save=()=>localStorage.setItem(K,JSON.stringify(st));
+const get=id=>st[id]||(st[id]={v:null,c:{},f:{},n:''});
+const mshot=u=>`https://s.wordpress.com/mshots/v1/${encodeURIComponent(u)}?w=1280&h=800`;
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+const groups=['All','Your picks','Personal portfolios','Companies','♥ Loved','✓ Liked','Unrated'];
+let gf='All';
+const fEl=document.getElementById('filters');
+fEl.innerHTML=groups.map(g=>`<button class="chip${g==='All'?' on':''}" data-g="${g}">${g}</button>`).join('');
+fEl.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;gf=b.dataset.g;fEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render();};
+
+function shotsOf(s){return s.shots.length?s.shots.map(x=>({src:S+x,tag:'captured'})):[{src:mshot(s.url),tag:'auto thumbnail'}];}
+
+function card(s){
+  const m=get(s.id), sh=shotsOf(s);
+  return `<article class="card" data-id="${s.id}" data-v="${m.v||''}">
+    <div class="shot" data-i="0"><img src="${sh[0].src}" alt="${esc(s.name)} screenshot" loading="lazy">
+      <span class="src">${s.verified?'✓ broken down':'not opened yet'} · ${sh[0].tag}</span>
+      ${sh.length>1?`<div class="nav"><button data-step="-1" aria-label="Previous shot">‹</button><button data-step="1" aria-label="Next shot">›</button></div><div class="dots">${sh.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+    </div>
+    <div class="body">
+      <div class="top">
+        <div class="title"><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><span class="who">${esc(s.who)}</span></div>
+        <div class="vote">
+          <button data-k="love" class="${m.v==='love'?'on':''}" title="Love">♥</button>
+          <button data-k="yes" class="${m.v==='yes'?'on':''}" title="Like">✓</button>
+          <button data-k="no" class="${m.v==='no'?'on':''}" title="Nope">✕</button>
+        </div>
+      </div>
+      <p class="oneliner">${esc(s.one)}</p>
+      ${(s.pal.length||s.fonts.length)?`<div class="lang">
+        ${s.pal.length?`<span class="mono">Colour</span><div class="sw">${s.pal.map(h=>`<span style="background:${h}" title="${h}" data-hex="${h}"></span>`).join('')}</div>`:''}
+        ${s.fonts.length?`<span class="mono">Type</span><div class="fonts">${s.fonts.map(([f,t])=>`<span class="font${m.f[f]?' on':''}" data-f="${esc(f)}" style="font-family:'${f}',Inter,sans-serif">${esc(f)}${t?`<small>${esc(t)}</small>`:''}</span>`).join('')}</div>`:''}
+      </div>`:''}
+      ${s.c.length?`<div class="comps">${s.c.map(([k,t],i)=>`<button class="comp" data-ci="${i}" data-s="${m.c[i]||''}"><span class="k">${k}</span><span>${esc(t)}</span><span class="st">${m.c[i]==='yes'?'✓':m.c[i]==='no'?'✕':''}</span></button>`).join('')}</div>`:''}
+      <textarea placeholder="Note: what grabs you (or annoys you) here?" data-note>${esc(m.n||'')}</textarea>
+      <div class="status">${s.teardown?`<a href="${s.teardown}">full teardown →</a>`:'teardown pending'}</div>
+    </div>
+  </article>`;
+}
+
+function visible(s){const v=get(s.id).v;
+  if(gf==='All')return true; if(gf==='♥ Loved')return v==='love'; if(gf==='✓ Liked')return v==='yes'||v==='love'; if(gf==='Unrated')return !v; return s.group===gf;}
+const grid=document.getElementById('grid');
+function render(){const list=SITES.filter(visible);grid.innerHTML=list.map(card).join('');count();}
+function count(){const r=SITES.filter(s=>get(s.id).v).length;document.getElementById('count').textContent=`${r}/${SITES.length} rated`;}
+
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c)return; const s=SITES.find(x=>x.id===c.dataset.id), m=get(s.id);
+  const vb=e.target.closest('.vote button');
+  if(vb){m.v=m.v===vb.dataset.k?null:vb.dataset.k;save();c.dataset.v=m.v||'';c.querySelectorAll('.vote button').forEach(b=>b.classList.toggle('on',b.dataset.k===m.v));count();return;}
+  const cp=e.target.closest('.comp');
+  if(cp){const i=cp.dataset.ci,n={'':'yes',yes:'no',no:''}[m.c[i]||''];if(n)m.c[i]=n;else delete m.c[i];save();cp.dataset.s=n;cp.querySelector('.st').textContent=n==='yes'?'✓':n==='no'?'✕':'';return;}
+  const f=e.target.closest('.font');
+  if(f){const k=f.dataset.f;m.f[k]=!m.f[k];if(!m.f[k])delete m.f[k];save();f.classList.toggle('on',!!m.f[k]);return;}
+  const sw=e.target.closest('[data-hex]');
+  if(sw){navigator.clipboard?.writeText(sw.dataset.hex);sw.title='copied!';setTimeout(()=>sw.title=sw.dataset.hex,900);return;}
+  const step=e.target.closest('[data-step]');
+  const shot=e.target.closest('.shot');
+  if(step&&shot){e.stopPropagation();cycle(shot,s,+step.dataset.step);return;}
+  if(shot){openLb(shot.querySelector('img').src,s,+shot.dataset.i);}
+});
+grid.addEventListener('input',e=>{if(!e.target.matches('[data-note]'))return;const c=e.target.closest('.card');get(c.dataset.id).n=e.target.value;save();});
+grid.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.closest('.shot').style.background='#ddd';}},true);
+grid.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.src.includes('mshots'))return;
+  const tries=+(im.dataset.tries||0);
+  if(im.naturalWidth<=400&&tries<6){im.dataset.tries=tries+1;setTimeout(()=>{im.src=im.src.replace(/&r=\d+$/,'')+'&r='+Date.now();},4000);}},true);
+
+function cycle(shot,s,d){const sh=shotsOf(s);let i=(+shot.dataset.i+d+sh.length)%sh.length;shot.dataset.i=i;shot.querySelector('img').src=sh[i].src;
+  shot.querySelectorAll('.dots i').forEach((x,j)=>x.classList.toggle('on',j===i));}
+
+const lb=document.getElementById('lb');let lbS=null,lbI=0;
+function openLb(src,s,i){lbS=s;lbI=i;lb.querySelector('img').src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const sh=shotsOf(lbS);lbI=(lbI+(e.key==='ArrowRight'?1:-1)+sh.length)%sh.length;lb.querySelector('img').src=sh[lbI].src;}});
+
+/* components view */
+const KIND_ORDER=['Intro','Hero','Nav','Cursor','Proof','Projects','Writing','Layout','Play','Ambient','Footer'];
+function compRows(){const map={};SITES.forEach(s=>s.c.forEach(([k,t],i)=>{(map[k]=map[k]||[]).push({s,t,i});}));return map;}
+function renderComps(){const map=compRows();let h='<table class="ctable"><thead><tr><th style="width:56%">Component / interaction</th><th>Seen on</th><th>Your call</th></tr></thead><tbody>';
+  KIND_ORDER.filter(k=>map[k]).forEach(k=>{h+=`<tr class="kind"><td colspan="3">${k} · ${map[k].length}</td></tr>`;
+    map[k].forEach(({s,t,i})=>{const v=get(s.id).c[i]||'';h+=`<tr><td>${esc(t)}</td><td class="srcs"><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></td><td class="st" data-id="${s.id}" data-ci="${i}"><button data-set="yes" class="${v==='yes'?'on':''}">✓ want</button><button data-set="no" class="${v==='no'?'on':''}">✕ skip</button></td></tr>`;});});
+  document.getElementById('compView').innerHTML=h+'</tbody></table>';}
+document.getElementById('compView').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;const td=b.closest('td'),m=get(td.dataset.id),i=td.dataset.ci;
+  if(m.c[i]===b.dataset.set)delete m.c[i];else m.c[i]=b.dataset.set;save();renderComps();});
+
+document.getElementById('views').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;
+  document.querySelectorAll('#views .chip').forEach(c=>c.classList.toggle('on',c===b));
+  const comp=b.dataset.view==='components';grid.classList.toggle('hide',comp);fEl.classList.toggle('hide',comp);
+  document.getElementById('compView').classList.toggle('hide',!comp);if(comp)renderComps();else render();};
+
+/* export */
+function exportText(){const L=[];const by=v=>SITES.filter(s=>get(s.id).v===v).map(s=>s.name);
+  L.push('# My taste (from the board)','',`Loved: ${by('love').join(', ')||'-'}`,`Liked: ${by('yes').join(', ')||'-'}`,`Nope: ${by('no').join(', ')||'-'}`,'');
+  const want=[],skip=[];SITES.forEach(s=>s.c.forEach(([k,t],i)=>{const v=get(s.id).c[i];if(v==='yes')want.push(`- [${k}] ${t} (${s.name})`);if(v==='no')skip.push(`- [${k}] ${t} (${s.name})`);}));
+  L.push('## Components I want',...(want.length?want:['-']),'','## Components to skip',...(skip.length?skip:['-']),'');
+  const fonts=[];SITES.forEach(s=>Object.keys(get(s.id).f).forEach(f=>fonts.push(`${f} (${s.name})`)));
+  L.push('## Fonts I liked',fonts.length?fonts.join(', '):'-','');
+  const notes=SITES.filter(s=>(get(s.id).n||'').trim()).map(s=>`- ${s.name}: ${get(s.id).n.trim()}`);
+  L.push('## Notes',...(notes.length?notes:['-']));return L.join('\n');}
+const modal=document.getElementById('modal'),mText=document.getElementById('mText');
+document.getElementById('exportBtn').onclick=()=>{mText.value=exportText();modal.classList.add('on');};
+document.getElementById('mClose').onclick=()=>modal.classList.remove('on');
+document.getElementById('mCopy').onclick=e=>{mText.select();navigator.clipboard?.writeText(mText.value);e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='Copy',1200);};
+document.getElementById('mReset').onclick=()=>{if(confirm('Clear every mark and note on this board?')){st={};save();modal.classList.remove('on');render();}};
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on');};
+
+render();
+</script>
+</body>
+</html>
