@@ -23,7 +23,7 @@ export const EXPERIENCE: Branch[] = [
     roles: [['Research & Outreach Lead', 'Jan – Apr 2026']],
     desc: 'Coordinated faculty engagement and research submissions for the Inquiry Series. Fielded 50+ research questions from 120+ students alongside researcher Chris Barry.' },
   { k: '4mq', name: '4MQ.org', col: '#58a6ff', from: [2026, 0], to: null, type: 'full-time · equity', commits: [[2026, 3], [2026, 4]],
-    roles: [['Guest Fellow', 'Jan – Apr 2026'], ['Youth Partner', 'Apr 2026 →'], ['Consultant', 'May 2026 →']],
+    roles: [['Guest Fellow', 'Jan – Apr 2026'], ['Youth Partner', 'Apr 2026 →'], ['Consultant', 'May – Aug 2026']],
     desc: 'First Youth Partner. Own the Antigravity Workflow, the knowledge system powering how 4MQ synthesizes content. Co-authored episodes with Richard on money and behavior. I suggest what we build, then build it.' },
   { k: 'free', name: 'Freelance', col: '#e3b341', from: [2026, 2], to: null, type: 'freelance',
     roles: [['UI & Landing Page Design', 'Mar 2026 →']],

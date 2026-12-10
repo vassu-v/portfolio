@@ -1,0 +1,30 @@
+---
+// Highlights: a grid of awards, a publication and a recommendation. Photos sit as tilted prints in the
+// card's corner and straighten on hover (always visible, so touch gets them too).
+import { HIGHLIGHTS } from '../../../data/highlights'
+const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
+---
+<section class="sec" id="highlights">
+  <div class="sec-h rv"><h2>Highlights</h2></div>
+  <div class="hl">
+    {HIGHLIGHTS.map((h, i) => {
+      const Tag = h.href ? 'a' : 'div'
+      const ext = h.href?.startsWith('http')
+      return (
+        <Tag class:list={['hl-c', 'rv', { wide: h.span === 2, q: h.quote, pic: h.img, link: h.href }]}
+          href={h.href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}
+          data-cur={h.href ? (ext ? 'open' : 'read') : undefined} style={`--tilt:${i % 2 ? 4 : -5}deg`}>
+          {h.img && <img class="hl-pic" src={h.img.src} alt={h.img.alt} loading="lazy" decoding="async" />}
+          <span class="hl-meta">{h.meta}</span>
+          {h.quote
+            ? <blockquote><p>“{h.quote.text}”</p><footer><b>{h.quote.by}</b> · {h.quote.role}</footer></blockquote>
+            : <>
+                <h3>{h.title}{h.href && <Fragment set:html={ARW} />}</h3>
+                <p>{h.desc}</p>
+                {h.stat && <span class="hl-stat">{h.stat}</span>}
+              </>}
+        </Tag>
+      )
+    })}
+  </div>
+</section>

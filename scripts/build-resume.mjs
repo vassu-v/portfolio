@@ -39,6 +39,15 @@ try {
     // site-relative links point at the public site inside the PDF
     for (const a of document.querySelectorAll('a[href^="/"]')) a.href = site + a.getAttribute('href')
   }, SITE)
+  // the sheet is exactly one A4 page in print and clips anything past it: refuse to print a cut-off résumé
+  const spare = await page.evaluate(() => {
+    const s = document.querySelector('.sheet'), last = s?.lastElementChild
+    if (!s || !last) return null
+    return Math.floor(s.getBoundingClientRect().bottom - parseFloat(getComputedStyle(s).paddingBottom) - last.getBoundingClientRect().bottom)
+  })
+  if (spare == null) throw new Error('no .sheet on /resume/')
+  if (spare < 0) throw new Error(`résumé overflows one A4 page by ${-spare}px: cut a line`)
+  console.log(`fits one A4 page, ${spare}px to spare`)
   mkdirSync(dirname(out), { recursive: true })
   await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true })
   const pdf = await import('node:fs').then(fs => fs.readFileSync(out, 'latin1'))
