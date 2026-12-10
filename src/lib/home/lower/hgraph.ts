@@ -2,7 +2,7 @@ import { hirePills } from '../../hire'
 // Desktop experience: a horizontal git graph. Every distinct event month gets a column (ordinal x),
 // branches leave main and merge back (or run on into HEAD), hover/click focuses one and fills the card.
 // Owner: home-lower.
-import { assignLanes, ago, mkey, type LanedBranch } from './graph'
+import { assignLanes, ago, mkey, headDot, type LanedBranch } from './graph'
 import type { YM } from '../../../data/experience'
 
 export function initHGraph(): void {
@@ -42,8 +42,9 @@ export function initHGraph(): void {
       ;(b.commits ?? []).forEach(c => { o += `<circle class="cm" data-b="${b.k}" cx="${X(c)}" cy="${y}" r="4.5" fill="${b.col}"/>` })
       o += `<text class="lbl" data-b="${b.k}" x="${x0 + r + 8}" y="${y - 9}" fill="${b.col}">${b.name} <tspan class="ago">${ago(b.from)}</tspan></text>`
     })
-    o += `<circle class="now" cx="${xHead}" cy="${mainY}" r="7" fill="var(--green)"/><text class="headlbl" x="${xHead}" y="${mainY + 22}" text-anchor="end">HEAD → main</text>`
+    o += `<text class="headlbl" x="${xHead}" y="${mainY + 22}" text-anchor="end">HEAD → main</text>`
     svg!.innerHTML = o
+    headDot(scroll!, xHead, mainY, 7)
     svg!.querySelectorAll<SVGPathElement>('.br').forEach(p => p.style.setProperty('--len', String(p.getTotalLength())))
     if (!hg!.dataset.drawn) svg!.classList.add('draw')
     svg!.querySelectorAll('.hit').forEach(h => h.setAttribute('data-cur', 'details'))

@@ -1,6 +1,6 @@
 /* Home page (/). Ported verbatim from the old index.html <style>; shared rules are in base.css. */
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background 0.68s var(--ease),color 0.68s var(--ease)}
+body{background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
 
 
@@ -84,8 +84,10 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .card{background:var(--glass);border:1px solid var(--line2);border-radius:16px;padding:16px;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);transition:border-color .3s}
 .card:hover{border-color:color-mix(in srgb,var(--text) 30%,transparent)}
 .card h3{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 60%,transparent);animation:live 2.2s infinite}
-@keyframes live{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.live{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green)}
+/* pulse as a scaled ring (transform + opacity run on the compositor; an animated box-shadow repaints every frame) */
+.live::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:0;animation:live 2.2s infinite}
+@keyframes live{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3);opacity:0}}
 .c-graph{grid-column:span 4}.c-now{grid-column:span 2;grid-row:span 2}.c-stack{grid-column:span 4}
 .graph{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;overflow:hidden}
 .graph i{border-radius:2px;background:var(--g0);transition:transform 0.2s var(--ease),outline-color .15s;outline:1px solid transparent;outline-offset:1px}
@@ -203,8 +205,9 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 #hgsvg .lbl{font:600 12.5px var(--sans);transition:opacity .3s}
 #hgsvg .ago{font:400 11.5px var(--sans);fill:var(--text3)}
 #hgsvg .cm{transition:opacity .3s}
-#hgsvg .now{animation:headp 2s infinite}
 @keyframes headp{50%{opacity:.4}}
+.hg-scroll{position:relative}
+.headdot{position:absolute;border-radius:50%;background:var(--green);pointer-events:none;animation:headp 2s infinite}
 #hgsvg .headlbl{font:500 11px var(--mono);fill:var(--text3)}
 #hgsvg.focus [data-b]:not(.hi){opacity:.12}
 #hgsvg [data-b].hi.br{stroke-width:4.5}
@@ -231,7 +234,6 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 .vgsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .vgsvg .br{fill:none;stroke-width:2.6;stroke-linecap:round;transition:opacity .3s}
 .vg.focus .vgsvg [data-b]:not(.hi){opacity:.15}
-.vgsvg .now{animation:headp 2s infinite}
 .vrows{position:relative}
 .vr{display:block;padding:10px 0;border-radius:10px}
 .vr .vt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
@@ -300,7 +302,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 [data-mode="machine"] .machine{display:block}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--text);color:var(--bg);padding:7px 12px;border-radius:8px;font-size:13px;transition:all 0.47s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}.machine .ln{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}.machine .ln{opacity:1}}
 
 /* ---------- freelance: Now line that opens into buttons, Experience pills, closing CTA ---------- */
 .now li.hire-li{flex-wrap:wrap;cursor:pointer;outline:none}

@@ -50,3 +50,11 @@ export function logEvents(list: readonly Branch[] = EXPERIENCE): LogEvent[] {
 
 /** Left gutter of the phone log, room for main plus one column per lane. */
 export const vGutter = (lanes: number): number => 22 + lanes * 18 + 14
+
+/** The pulsing HEAD dot, an HTML span over the SVG so its fade runs on the compositor
+ *  (an animated SVG circle repaints every frame). Browser only. */
+export function headDot(host: HTMLElement, x: number, y: number, r: number): void {
+  let d = host.querySelector<HTMLElement>(':scope > .headdot')
+  if (!d) { d = document.createElement('span'); d.className = 'headdot'; d.setAttribute('aria-hidden', 'true'); host.appendChild(d) }
+  d.style.cssText = `left:${x - r}px;top:${y - r}px;width:${r * 2}px;height:${r * 2}px`
+}

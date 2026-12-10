@@ -1,7 +1,7 @@
 // Phone experience: a vertical git log, newest at the top. The rows are rendered at build time
 // (Experience.astro); this draws the branch lines against their live offsets and opens a row on tap.
 // Owner: home-lower.
-import { assignLanes } from './graph'
+import { assignLanes, headDot } from './graph'
 
 export function initVGraph(): void {
   const vg = document.getElementById('vg'), svg = document.getElementById('vgsvg') as SVGSVGElement | null
@@ -30,8 +30,8 @@ export function initVGraph(): void {
       } else d += ` V ${yH + 18 + b.lane * 6} C ${x} ${yH + 6}, ${MX + 6} ${yH}, ${MX} ${yH}`
       o += `<path class="br" data-b="${b.k}" d="${d}" stroke="${b.col}"/><circle data-b="${b.k}" cx="${x}" cy="${yS}" r="4.5" fill="${b.col}"/>`
     })
-    o += `<circle class="now" cx="${MX}" cy="${yH}" r="6.5" fill="var(--green)"/>`
     svg!.innerHTML = o
+    headDot(vg!, MX, yH, 6.5)
   }
 
   rows.addEventListener('click', e => {

@@ -1,6 +1,6 @@
 /* Blog + projects pages. Ported verbatim from public/site/pages.css; shared rules are in base.css. */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background .68s var(--ease),color .68s var(--ease);min-height:100vh;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
 img{max-width:100%}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px;width:100%}

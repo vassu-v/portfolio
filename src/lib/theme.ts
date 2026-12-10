@@ -5,9 +5,19 @@ import { STORAGE } from '../data/site'
 export type Theme = 'dark' | 'light'
 export const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
+/**
+ * Swap the theme in one step: element transitions are switched off for the swap (otherwise every
+ * colour on the page animates at once, which is slow on phones) and, where supported, the whole
+ * screen cross-fades as one composited snapshot instead.
+ */
 export function setTheme(t: Theme): void {
-  document.documentElement.dataset.theme = t
-  localStorage.setItem(STORAGE.theme, t)
+  const d = document.documentElement
+  const swap = (): void => { d.classList.add('theme-swap'); d.dataset.theme = t }
+  const done = (): void => { requestAnimationFrame(() => requestAnimationFrame(() => d.classList.remove('theme-swap'))) }
+  try { localStorage.setItem(STORAGE.theme, t) } catch {}
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.startViewTransition(swap).finished.finally(done)
+  } else { swap(); done() }
 }
 export const toggleTheme = (): void => setTheme(getTheme() === 'dark' ? 'light' : 'dark')
 
