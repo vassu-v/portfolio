@@ -45,7 +45,7 @@ docs/minimal-redesign research, teardowns, catalogue, taste board, phone audit, 
 - One accent: green (`--green`). Dark default with a light toggle; light theme is a cool grey page with white cards and ink text.
 - Shadows only where something actually floats (lifted header, hover previews, the Hire menu). Buttons and cards are flat.
 - Motion uses the spring easing (`src/lib/motion.ts`); keep things slow and physical. Nothing moves under the user's cursor while they hover it. Never leave a transition-delay on an element after its reveal.
-- No autoplay sound, no entry gates (the hello intro plays once per visit, any tap/key skips it). Respect `prefers-reduced-motion`.
+- No autoplay sound, no entry gates (the hello intro plays on a fresh visit and on reload, not when coming back from another page of the site; any tap/key skips it). Respect `prefers-reduced-motion`.
 - Phones get their own treatment (see `docs/minimal-redesign/PHONE-AUDIT.md`), never just a squeezed desktop.
 
 ## Git and deploy
