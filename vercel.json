@@ -5,8 +5,9 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/project/:slug/", "destination": "/projects/:slug/", "permanent": true },
     { "source": "/project/:slug", "destination": "/projects/:slug/", "permanent": true },
-    { "source": "/project", "destination": "/projects/", "permanent": true }
+    { "source": "/project/", "destination": "/projects/", "permanent": true }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
