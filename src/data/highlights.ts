@@ -9,6 +9,8 @@ export interface Highlight {
   desc: string
   /** a big figure shown under the text */
   stat?: string
+  /** several small figures side by side (value + what it counts) */
+  stats?: { v: string; l: string }[]
   img?: { src: string; alt: string }
   href?: string
   /** 2 = spans two grid columns on desktop */
@@ -60,5 +62,10 @@ export const HIGHLIGHTS: Highlight[] = [
   {
     k: 'bcci', meta: 'Bengal Chamber of Commerce & Industry · 2021', title: 'Silver medal, national quiz',
     desc: 'The earliest one on the list.',
+  },
+  {
+    k: 'followers', meta: 'LinkedIn + Instagram', title: 'People following along',
+    desc: 'No algorithm chasing, just building in public. One post passed 15,000 impressions.',
+    stats: [{ v: '1,300+', l: 'on LinkedIn' }, { v: '110+', l: 'on Instagram' }],
   },
 ]

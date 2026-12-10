@@ -4,6 +4,10 @@
 import { getPosts } from '../../../lib/content'
 import Icon from '../../icons/Icon.astro'
 
-const posts = (await getPosts()).slice(0, 4).map(p => ({ url: `/blog/${p.slug}/`, title: p.title, label: p.dateLabel.replace(/^\d+ /, '') }))
+const posts = (await getPosts()).slice(0, 4).map(p => ({
+  url: `/blog/${p.slug}/`, title: p.title, label: p.dateLabel.replace(/^\d+ /, ''),
+  // for the hover preview (PostPeek.astro + lib/home/lower/writing.ts)
+  hero: p.hero ?? undefined, sub: p.subtitle, len: p.external ? `on ${p.platform}` : `${p.readMinutes} min read`,
+}))
 ---
-<section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog/" class="more-lk" data-cur="read">All posts<Icon name="arw" /></a></div><div class="list" id="posts">{posts.map(p => <a class="rv" href={p.url} data-cur="read"><span class="t">{p.title}</span><span class="dt">{p.label}<Icon name="arw" /></span></a>)}</div></section>
+<section class="sec" id="writing"><div class="sec-h rv"><h2>Writing</h2><a href="/blog/" class="more-lk" data-cur="read">All posts<Icon name="arw" /></a></div><div class="list" id="posts">{posts.map(p => <a class="rv" href={p.url} data-cur="read" data-hero={p.hero} data-sub={p.sub} data-len={p.len}><span class="t">{p.title}</span><span class="dt">{p.label}<Icon name="arw" /></span></a>)}</div></section>

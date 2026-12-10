@@ -291,6 +291,16 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 .fan.on img{opacity:1}
 @media (hover:none){.fan{display:none}}
 
+/* ---------- writing preview (lib/home/lower/writing.ts) ---------- */
+.wpk{position:fixed;left:0;top:0;z-index:40;pointer-events:none;will-change:transform}
+.wpk-c{width:272px;padding:8px 8px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);box-shadow:0 1px 2px var(--sh),0 22px 44px -14px var(--sh);opacity:0;transform:scale(.88) rotate(-2deg);transform-origin:0 30%;transition:opacity .3s,transform .68s var(--ease)}
+.wpk.on .wpk-c{opacity:1;transform:none}
+.wpk img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:var(--bg2)}
+.wpk img[hidden]{display:none}
+.wpk p{margin:10px 4px 0;font-size:13.5px;line-height:1.45;color:var(--text2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wpk span{display:block;margin:6px 4px 0;font-size:12px;color:var(--text3)}
+@media (hover:none){.wpk{display:none}}
+
 /* ---------- machine mode ---------- */
 main{transition:opacity 0.35s var(--ease),filter 0.35s var(--ease),transform 0.35s var(--ease)}
 main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
@@ -340,6 +350,9 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 .hl-c h3 .arw{width:14px;height:14px;color:var(--text3);transition:transform .3s var(--ease),color .25s}
 .hl-c p{font-size:14px;line-height:1.5;color:var(--text2)}
 .hl-stat{margin-top:auto;padding-top:10px;font-size:28px;font-weight:600;letter-spacing:-.035em;color:var(--green)}
+.hl-stats{margin-top:auto;padding-top:10px;display:flex;gap:22px}
+.hl-stats span{display:flex;flex-direction:column;font-size:12.5px;color:var(--text3)}
+.hl-stats b{font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.15;color:var(--green)}
 .hl-c.link:hover{border-color:var(--text3)}
 .hl-c.link:hover h3{color:var(--green)}
 .hl-c.link:hover h3 .arw{transform:translate(2px,-2px);color:var(--green)}

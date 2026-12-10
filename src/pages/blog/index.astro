@@ -5,12 +5,12 @@ import PostList from '../../components/blog/PostList.astro'
 import BlogFilters from '../../components/blog/BlogFilters.astro'
 import Peek from '../../components/blog/Peek.astro'
 import { getPosts, tagCounts, slugify, tagUrl } from '../../lib/content'
-import { AUTHOR, BLOG_DESCRIPTION } from '../../data/site'
+import { SHORT, BLOG_DESCRIPTION } from '../../data/site'
 
 const posts = await getPosts()
 const categories = [...new Set(posts.map(p => p.category))]
 ---
-<Page title={`Writing · ${AUTHOR}`} description={BLOG_DESCRIPTION} path="/blog/" active="blog" page="blog-index">
+<Page title={`Writing · ${SHORT}`} description={BLOG_DESCRIPTION} path="/blog/" active="blog" page="blog-index">
   <div class="wrap">
     <section class="ph">
       <h1 class="rv">Writing</h1>

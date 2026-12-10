@@ -3,10 +3,10 @@
 import Page from '../../../layouts/Page.astro'
 import Icon from '../../../components/icons/Icon.astro'
 import { getPosts, tagCounts, tagUrl } from '../../../lib/content'
-import { AUTHOR } from '../../../data/site'
+import { AUTHOR, SHORT } from '../../../data/site'
 const tags = tagCounts(await getPosts())
 ---
-<Page title={`Topics · Writing · ${AUTHOR}`} description={`Every topic ${AUTHOR} writes about.`} path="/blog/tags/" active="blog" page="blog-list">
+<Page title={`Topics · ${SHORT}`} description={`Every topic ${AUTHOR} writes about.`} path="/blog/tags/" active="blog" page="blog-list">
   <div class="wrap">
     <section class="ph">
       <a class="back rv" href="/blog/" data-cur="back"><Icon name="back" />Writing</a>

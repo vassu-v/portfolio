@@ -10,7 +10,7 @@ import HireBox from '../../components/projects/HireBox.astro'
 import Figure from '../../components/projects/Figure.astro'
 import ProjectLink from '../../components/projects/ProjectLink.astro'
 import { getPosts, getProjects, relatedProjects, statusLabel, LINKS, type Project, type Post } from '../../lib/content'
-import { AUTHOR } from '../../data/site'
+import { SHORT } from '../../data/site'
 
 export const getStaticPaths = (async () => {
   const [projects, posts] = await Promise.all([getProjects(), getPosts()])
@@ -36,7 +36,7 @@ const facts = ([
 const ctaLabel = { live: 'Open live', paper: 'Read the paper', source: 'Source' } as const
 const ctas = LINKS.filter(([k]) => p.links[k]).map(([k]) => k)
 ---
-<Page title={`${p.title} · Projects · ${AUTHOR}`} description={p.description} path={p.url} image={cover?.src} imageAlt={cover?.alt}
+<Page title={`${p.title} · ${SHORT}`} description={p.description} path={p.url} image={cover?.src} imageAlt={cover?.alt}
   active="projects" page="project" softCrt>
   <article class="post case-study">
     <div class="ahead">

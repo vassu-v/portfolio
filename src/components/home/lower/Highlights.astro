@@ -22,6 +22,7 @@ const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentCol
                 <h3>{h.title}{h.href && <Fragment set:html={ARW} />}</h3>
                 <p>{h.desc}</p>
                 {h.stat && <span class="hl-stat">{h.stat}</span>}
+                {h.stats && <div class="hl-stats">{h.stats.map(s => <span><b>{s.v}</b>{s.l}</span>)}</div>}
               </>}
         </Tag>
       )

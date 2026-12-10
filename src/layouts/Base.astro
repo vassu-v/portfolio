@@ -27,6 +27,8 @@ export interface OpenGraph {
 
 interface Props {
   title: string
+  /** og:title when it should differ from the short tab title */
+  ogTitle?: string
   description: string
   /** canonical + Open Graph tags (blog/projects). The home page has none, like the old site. */
   og?: OpenGraph
@@ -39,7 +41,7 @@ interface Props {
   /** <link rel="alternate"> to the RSS feed + theme-color (blog/projects) */
   feed?: boolean
 }
-const { title, description, og, crt, mode = false, bodyAttrs = {}, feed = false } = Astro.props
+const { title, ogTitle, description, og, crt, mode = false, bodyAttrs = {}, feed = false } = Astro.props
 const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 ---
 <!DOCTYPE html>
@@ -53,7 +55,7 @@ const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 <link rel="canonical" href={SITE + og.path}>
 <meta property="og:site_name" content={AUTHOR}>
 <meta property="og:type" content={og.type ?? 'website'}>
-<meta property="og:title" content={title}>
+<meta property="og:title" content={ogTitle ?? title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={SITE + og.path}>
 <meta property="og:image" content={ogImage}>

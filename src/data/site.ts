@@ -1,6 +1,8 @@
 // Site-wide constants. Shared by every page; edit with care (all owners read it).
 export const SITE = 'https://shoryavardhaan.vercel.app'
 export const AUTHOR = 'Shoryavardhaan'
+/** the short name used in browser-tab titles, so they stay readable instead of getting cut */
+export const SHORT = 'Shorya'
 export const EMAIL = 'shoryavardhaans2@gmail.com'
 export const CAL = 'https://cal.com/shoryavardhaan/30min?overlayCalendar=true'
 export const GITHUB_USER = 'vassu-v'

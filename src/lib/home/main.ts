@@ -7,6 +7,7 @@ import { initStack } from './bento/stack'
 import { initHGraph } from './lower/hgraph'
 import { initVGraph } from './lower/vgraph'
 import { initWork } from './lower/work'
+import { initWritingPeek } from './lower/writing'
 import { initHomeShell } from './shell'
 import { initHire } from '../hire'
 
@@ -18,6 +19,7 @@ initStack($('stk'))
 initHGraph()
 initVGraph()
 initWork()
+initWritingPeek()
 initHomeShell()
 initHire()
 
