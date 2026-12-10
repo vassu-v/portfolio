@@ -35,4 +35,6 @@ export function setAge(): void {
   let a = n.getFullYear() - b.getFullYear()
   if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--
   el.textContent = String(a)
+  // years since I started building, at 14 (content/about/about.md's {years})
+  document.querySelectorAll<HTMLElement>('[data-years]').forEach(y => { y.textContent = String(Math.max(1, a - 14)) })
 }

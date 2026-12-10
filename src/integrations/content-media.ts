@@ -18,7 +18,7 @@ const walk = (d: string): string[] => readdirSync(d).flatMap(f => { const p = jo
 export async function syncMedia(log: (m: string) => void = () => {}): Promise<number> {
   const want = new Set<string>()
   let n = 0
-  for (const kind of ['posts', 'projects'] as Kind[]) {
+  for (const kind of ['posts', 'projects', 'highlights'] as Kind[]) {
     const base = join(CONTENT_DIR, kind)
     if (!existsSync(base)) continue
     for (const src of walk(base).filter(f => IMAGE_EXT.test(f))) {

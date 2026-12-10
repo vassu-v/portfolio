@@ -1,13 +1,15 @@
 ---
 // OWNER: home-top. Hero: id row, bio (age set on the client), Book a call, Résumé (toast), portrait
 // (cut-out canvas, src/lib/home/top/portrait.ts). The days counter is home-bento's, via the "days" slot.
-// Markup is the old one, verbatim.
+// The bio paragraph comes from content/about/about.md (`hero:`).
+import { getAbout } from '../../../lib/content'
+const { hero } = await getAbout()
 ---
 <section class="hero">
   <div class="copy">
     <div class="idrow" id="idrow"><div class="av" id="avT"><img src="/img/me.webp" alt="Shoryavardhaan"></div><div><h1 id="hiT">Hi, I'm Shorya.</h1><p><span class="fullname">Shoryavardhaan · </span>student developer, Kolkata</p></div></div>
     <div class="fade">
-      <p class="bio">I build the things people were told to <b>cope without</b>: a way for Indian devs to get paid without Stripe (<a href="https://land-chai.vercel.app/" target="_blank" data-cur="open">Buy4Chai</a>), a co-pilot that keeps municipal complaints from vanishing, and a street-lamp mesh that carries messages when towers fail. I'm <span id="age">17</span>, in Kolkata, and I'd rather ship it and see what breaks.</p>
+      <p class="bio" set:html={hero}></p>
       <div class="ctas">
         <button class="btn solid" type="button" data-hire aria-haspopup="menu" aria-expanded="false" data-cur="hire">Hire me</button>
         <a class="btn" href="/resume.pdf" target="_blank" rel="noopener" data-cur="pdf" id="resume">Résumé<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>

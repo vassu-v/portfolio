@@ -7,7 +7,7 @@
 // maps it to "/media/<kind>/<slug>/<name>.webp". Root paths ("/img/...") and URLs pass through.
 import { join, parse } from 'node:path'
 
-export type Kind = 'posts' | 'projects'
+export type Kind = 'posts' | 'projects' | 'highlights'
 export const CONTENT_DIR = join(process.cwd(), 'content')
 export const MEDIA_DIR = join(process.cwd(), 'public', 'media')
 export const IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif)$/i
@@ -25,6 +25,6 @@ export const thumbUrl = (url: string | null): string | null => url?.startsWith('
 
 /** content/<kind>/<slug>/... -> { kind, slug }, for resolving images inside a Markdown body. */
 export function ownerOf(file: string | undefined): { kind: Kind; slug: string } | null {
-  const m = file?.replace(/\\/g, '/').match(/\/content\/(posts|projects)\/([^/]+)\//)
+  const m = file?.replace(/\\/g, '/').match(/\/content\/(posts|projects|highlights)\/([^/]+)\//)
   return m ? { kind: m[1] as Kind, slug: m[2]! } : null
 }

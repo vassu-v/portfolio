@@ -19,13 +19,16 @@ import Writing from '../components/home/lower/Writing.astro'
 import HomeFooter from '../components/home/lower/HomeFooter.astro'
 import HireEnd from '../components/home/lower/HireEnd.astro'
 import Highlights from '../components/home/lower/Highlights.astro'
+import About from '../components/home/lower/About.astro'
+import { homeNode } from '../lib/seo'
 import Fan from '../components/home/lower/Fan.astro'
 
-const title = 'Shorya'
-const ogTitle = 'Shoryavardhaan · student developer, Kolkata'
-const description = 'Student developer in Kolkata building civic tech, hardware and AI: Buy4Chai, SarkarSathi, a LiFi lamp mesh and published planning research.'
+// the tab/search title carries the full name: it's what people search for (lib/seo.ts has the rest)
+const title = 'Shoryavardhaan Gupta'
+const ogTitle = 'Shoryavardhaan Gupta · builder from Kolkata'
+const description = 'Shoryavardhaan Gupta (Shorya) is a student developer from Kolkata building AI agents, web apps and embedded hardware. Projects, writing, and open for freelance work.'
 ---
-<Base title={title} ogTitle={ogTitle} description={description} og={{ path: "/", imageAlt: "Shoryavardhaan, student developer in Kolkata, open for freelance work" }} crt="grid" mode>
+<Base title={title} ogTitle={ogTitle} description={description} og={{ path: "/", imageAlt: "Shoryavardhaan, student developer in Kolkata, open for freelance work" }} crt="grid" mode schema={[homeNode(description)]}>
 <link slot="head" rel="preload" as="image" href="/img/me-cut.webp" fetchpriority="high">
 <Intro />
 <Header variant="home" />
@@ -39,6 +42,7 @@ const description = 'Student developer in Kolkata building civic tech, hardware 
   <Work />
   <Writing />
   <Highlights />
+  <About />
   <HireEnd />
   <HomeFooter />
   </div>
@@ -50,5 +54,7 @@ const description = 'Student developer in Kolkata building civic tech, hardware 
 <div class="toast" id="toast"></div>
 <script>
   import '../lib/home/main'
+  import { initEggs } from '../lib/eggs'
+  initEggs()
 </script>
 </Base>

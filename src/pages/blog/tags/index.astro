@@ -3,10 +3,12 @@
 import Page from '../../../layouts/Page.astro'
 import Icon from '../../../components/icons/Icon.astro'
 import { getPosts, tagCounts, tagUrl } from '../../../lib/content'
-import { AUTHOR, SHORT } from '../../../data/site'
+import { AUTHOR } from '../../../data/site'
+import { breadcrumbNode } from '../../../lib/seo'
 const tags = tagCounts(await getPosts())
 ---
-<Page title={`Topics · ${SHORT}`} description={`Every topic ${AUTHOR} writes about.`} path="/blog/tags/" active="blog" page="blog-list">
+<Page title={`Topics · ${AUTHOR}`} description={`Every topic ${AUTHOR} writes about.`} path="/blog/tags/" active="blog" page="blog-list"
+  schema={[breadcrumbNode([['Home', '/'], ['Writing', '/blog/'], ['Topics', '/blog/tags/']])]}>
   <div class="wrap">
     <section class="ph">
       <a class="back rv" href="/blog/" data-cur="back"><Icon name="back" />Writing</a>

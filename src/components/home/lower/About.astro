@@ -1,0 +1,7 @@
+---
+// OWNER: home-lower. About: the longer, personal part, from the body of content/about/about.md.
+// The hero paragraph (same file, `hero:`) stays about me; projects get named here.
+import { getAbout } from '../../../lib/content'
+const { html } = await getAbout()
+---
+<section class="sec" id="about"><div class="sec-h rv"><h2>About</h2></div><div class="about rv" set:html={html} /></section>

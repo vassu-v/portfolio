@@ -22,11 +22,13 @@ interface Props extends Omit<OpenGraph, 'path'> {
   softCrt?: boolean
   /** posts: the title for the header's reading segment (also adds the phone read bar) */
   reading?: string
+  /** structured-data nodes for this page (lib/seo.ts) */
+  schema?: Record<string, unknown>[]
 }
-const { title, description, path, active, page, softCrt = false, reading, ...og } = Astro.props
+const { title, description, path, active, page, softCrt = false, reading, schema, ...og } = Astro.props
 const bodyAttrs: Record<string, string> = { 'data-page': page, ...(softCrt ? { 'data-crt': 'soft' } : {}) }
 ---
-<Base title={title} description={description} og={{ path, ...og }} crt="field" feed bodyAttrs={bodyAttrs}>
+<Base title={title} description={description} og={{ path, ...og }} crt="field" feed bodyAttrs={bodyAttrs} schema={schema}>
   <slot name="head" slot="head" />
   <a class="skip" href="#main">Skip to content</a>
   <Header variant="page" active={active} reading={reading} />
@@ -39,7 +41,9 @@ const bodyAttrs: Record<string, string> = { 'data-page': page, ...(softCrt ? { '
   <script>
     import { initPageShell } from '../lib/pages/shell'
     import { initHire } from '../lib/hire'
+    import { initEggs } from '../lib/eggs'
     initPageShell()
     initHire()
+    initEggs()
   </script>
 </Base>

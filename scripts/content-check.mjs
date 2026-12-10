@@ -10,7 +10,7 @@
 // Cloudflare build settings) and a git-ignored content/.banned file (one term per line). Private
 // terms (like a school name) go in those two, never in this public file.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, dirname, basename } from 'node:path'
+import { join, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parse as parseYaml } from 'yaml'
 
@@ -37,9 +37,9 @@ export function checkContent() {
   const err = (f, m) => (drafts.has(f) ? warnings : errors).push(`${f}: ${m}${drafts.has(f) ? ' (draft)' : ''}`)
   const warn = (f, m) => warnings.push(`${f}: ${m}`)
   const today = new Date().toISOString().slice(0, 10)
-  const items = { posts: [], projects: [] }
+  const items = { posts: [], projects: [], highlights: [] }
 
-  for (const [kind, file] of [['posts', 'post.md'], ['projects', 'project.md']]) {
+  for (const [kind, file] of [['posts', 'post.md'], ['projects', 'project.md'], ['highlights', 'highlight.md']]) {
     const base = join(CONTENT, kind)
     if (!existsSync(base)) continue
     for (const slug of readdirSync(base)) {
@@ -72,7 +72,7 @@ export function checkContent() {
       ref(it, mm[2], 'image')
       if (!mm[1].trim()) err(it.rel, `image "${mm[2]}" needs alt text: ![what the image shows](${mm[2]})`)
     }
-    for (const mm of it.body.matchAll(/<img\b[^>]*>/g)) err(it.rel, 'use ![alt](file) instead of an <img> tag')
+    if (/<img\b/.test(it.body)) err(it.rel, 'use ![alt](file) instead of an <img> tag')
   }
   const common = it => {
     const live = !it.fm.draft
@@ -124,7 +124,38 @@ export function checkContent() {
   }
   if (!homeOrder.size) err('content/projects', 'no project has a home: block, so the home Work list would be empty')
 
-  for (const it of [...items.posts, ...items.projects]) {
+  const hlOrder = new Map()
+  for (const h of items.highlights) {
+    const f = h.fm
+    common(h); bodyImages(h)
+    if (!f.meta) err(h.rel, 'needs meta (the event or issuer, and when)')
+    if (!f.quote && !f.title) err(h.rel, 'needs a title (or a quote: block for a recommendation)')
+    if (!f.quote && !h.body.trim()) err(h.rel, 'needs the card text as the body, under the --- block')
+    if (f.quote && (!f.quote.text || !f.quote.by)) err(h.rel, 'quote needs text and by')
+    if (f.image) { ref(h, f.image, 'image'); if (!f.imageAlt) err(h.rel, 'image needs imageAlt (describe the photo)') }
+    if (f.href && /^\/(blog|projects)\//.test(f.href)) {
+      const [, sec, slug] = f.href.match(/^\/(blog|projects)\/([^/]+)/) ?? []
+      if (slug && !items[sec === 'blog' ? 'posts' : 'projects'].some(o => o.slug === slug)) err(h.rel, `href ${f.href} goes to a page that doesn't exist`)
+    }
+    if (!Number.isInteger(f.order) || f.order < 1) err(h.rel, 'order must be 1, 2, 3...')
+    else if (hlOrder.has(f.order)) err(h.rel, `order ${f.order} is also used by ${hlOrder.get(f.order)}`)
+    else hlOrder.set(f.order, h.rel)
+  }
+
+  // content/about/about.md: the hero paragraph + About section
+  const ab = join(CONTENT, 'about', 'about.md')
+  if (!existsSync(ab)) err('content/about/about.md', 'missing (the hero paragraph and the About section)')
+  else {
+    const src = readFileSync(ab, 'utf8').replace(/\r\n/g, '\n'), m = src.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+    let fm = {}
+    try { fm = m ? parseYaml(m[1]) ?? {} : {} } catch (e) { err('content/about/about.md', 'frontmatter is not valid YAML') }
+    if (!fm.hero) err('content/about/about.md', 'needs hero: (the paragraph under the name)')
+    const it = { rel: 'content/about/about.md', fm, body: m?.[2] ?? '', dir: join(CONTENT, 'about') }
+    common(it)
+    for (const p of items.projects) if (new RegExp(`\\b${p.fm.title?.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(String(fm.hero ?? ''))) err(it.rel, `hero names a project (${p.fm.title}): keep the hero about you; name projects in the body`)
+  }
+
+  for (const it of [...items.posts, ...items.projects, ...items.highlights]) {
     const u = used.get(it.dir) ?? new Set()
     for (const f of readdirSync(it.dir)) {
       const p = join(it.dir, f)
@@ -134,7 +165,7 @@ export function checkContent() {
       }
     }
   }
-  return { errors, warnings, counts: { posts: items.posts.length, projects: items.projects.length } }
+  return { errors, warnings, counts: { posts: items.posts.length, projects: items.projects.length, highlights: items.highlights.length } }
 }
 
 // CLI
@@ -142,6 +173,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { errors, warnings, counts } = checkContent()
   for (const w of warnings) console.log(`  warn  ${w}`)
   for (const e of errors) console.log(`  ERROR ${e}`)
-  console.log(`content: ${counts.posts} posts, ${counts.projects} projects, ${errors.length} error(s), ${warnings.length} warning(s)`)
+  console.log(`content: ${counts.posts} posts, ${counts.projects} projects, ${counts.highlights} highlights, ${errors.length} error(s), ${warnings.length} warning(s)`)
   process.exit(errors.length ? 1 : 0)
 }

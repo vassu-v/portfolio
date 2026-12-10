@@ -1,5 +1,6 @@
-// Content collections: one folder per item. content/posts/<slug>/post.md and
-// content/projects/<slug>/project.md, with that item's images in the same folder (see lib/media.ts).
+// Content collections: one folder per item. content/posts/<slug>/post.md,
+// content/projects/<slug>/project.md and content/highlights/<slug>/highlight.md, with that item's
+// images in the same folder (see lib/media.ts). Plus content/about/about.md for the hero + About.
 // The folder name is the URL slug. A folder named `_something` is ignored.
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
@@ -79,4 +80,35 @@ const projects = defineCollection({
   }),
 })
 
-export const collections = { posts, projects }
+const highlights = defineCollection({
+  loader: glob({ base: './content/highlights', pattern: '[^_]*/highlight.md', generateId: folderId }),
+  schema: z.object({
+    /** position on the home page, 1 = first */
+    order: z.number().int().positive(),
+    /** event or issuer, and when */
+    meta: str,
+    title: str.default(''),
+    /** spans two grid columns on desktop */
+    wide: z.boolean().default(false),
+    /** where the card links: /projects/<slug>/, /blog/<slug>/ or a full URL */
+    href: str.optional(),
+    /** a big figure under the text */
+    stat: str.optional(),
+    /** several small figures side by side */
+    stats: z.array(z.object({ value: str, label: str })).default([]),
+    /** an image file in the folder, shown as a tilted print */
+    image: str.optional(),
+    imageAlt: str.default(''),
+    /** a recommendation card instead of a title + text */
+    quote: z.object({ text: str, by: str, role: str }).optional(),
+    draft: z.boolean().default(false),
+  }),
+})
+
+/** content/about/about.md: the hero paragraph (frontmatter `hero`) and the About section (body). */
+const about = defineCollection({
+  loader: glob({ base: './content/about', pattern: 'about.md' }),
+  schema: z.object({ hero: str }),
+})
+
+export const collections = { posts, projects, highlights, about }

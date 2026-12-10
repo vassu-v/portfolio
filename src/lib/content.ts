@@ -6,6 +6,7 @@ import { slugify, fmtDate, clip } from './text'
 import { imgSize, type Size } from './img-size'
 import { mediaUrl } from './media'
 import type { WorkItem, WorkLinkKind } from './home/work-item'
+import { BIRTH } from '../data/site'
 import type { SiteFrontmatter, TocItem } from './markdown/rehype-site'
 
 // drafts show in `npm run dev` (and with SHOW_DRAFTS=1), never in a production build
@@ -164,6 +165,48 @@ export async function getHomeWork(): Promise<WorkItem[]> {
     imgs: p.images.slice(0, 3).map(i => i.src),
     links: LINKS.filter(([k]) => p.links[k] && (!p.home!.links || p.home!.links.includes(k))).map(([k]) => [k, p.links[k]!] as [WorkLinkKind, string]),
   }))
+}
+
+export interface Highlight {
+  slug: string; order: number; meta: string; title: string; wide: boolean; href: string | null
+  stat: string | null; stats: { value: string; label: string }[]; quote: { text: string; by: string; role: string } | null
+  img: { src: string; alt: string } | null
+  /** the card text, rendered from the Markdown body */
+  html: string
+}
+
+/** Home Highlights, by `order` (drafts only in dev). */
+export async function getHighlights(): Promise<Highlight[]> {
+  return (await getCollection('highlights')).filter(e => SHOW_DRAFTS || !e.data.draft).map(e => {
+    const d = e.data
+    return {
+      slug: e.id, order: d.order, meta: d.meta, title: d.title, wide: d.wide, href: d.href ?? null,
+      stat: d.stat ?? null, stats: d.stats, quote: d.quote ?? null,
+      img: d.image ? { src: mediaUrl('highlights', e.id, d.image)!, alt: d.imageAlt } : null,
+      html: e.rendered?.html ?? '',
+    }
+  }).sort((a, b) => a.order - b.order)
+}
+
+/** Whole years since BIRTH on `at` (build time; the page updates it on the client too). */
+export function ageAt(at = new Date()): number {
+  let a = at.getFullYear() - BIRTH.getFullYear()
+  if (at < new Date(at.getFullYear(), BIRTH.getMonth(), BIRTH.getDate())) a--
+  return a
+}
+
+/** content/about/about.md: the hero paragraph as HTML ({age}/{years} become live spans, **x** bold)
+ *  and the About section body. */
+export async function getAbout(): Promise<{ hero: string; html: string }> {
+  const e = (await getCollection('about'))[0]
+  if (!e) throw new Error('content/about/about.md is missing')
+  const age = ageAt()
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  const hero = esc(e.data.hero)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\{age\}/g, `<span id="age">${age}</span>`)
+    .replace(/\{years\}/g, `<span data-years>${Math.max(1, age - 14)}</span>`)
+  return { hero, html: e.rendered?.html ?? '' }
 }
 
 export const tagUrl = (t: string) => `/blog/tags/${slugify(t)}/`

@@ -60,7 +60,7 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .idrow .av img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .idrow h1{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.2}
 .idrow p{color:var(--text2);font-size:14px}
-.bio{margin-top:22px;color:var(--text2);font-size:16.5px;line-height:1.6;max-width:520px}
+.bio{margin-top:22px;color:var(--text2);font-size:16.5px;line-height:1.62;max-width:560px}
 .bio b{color:var(--text);font-weight:500}
 .bio a{color:var(--text);border-bottom:1px solid var(--line2);transition:border-color .2s,color .2s}
 .bio a:hover{border-color:var(--green);color:var(--green)}
@@ -371,3 +371,9 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
   .hl-pic,.hl-c.wide .hl-pic{top:-8px;right:auto;left:16px;width:132px}
   .hl-c.q blockquote p{font-size:17px}
 }
+/* About (content/about/about.md body): plain reading text, one column */
+.about{max-width:660px}
+.about p{color:var(--text2);font-size:16px;line-height:1.72;margin:0 0 14px}
+.about p:first-child{color:var(--text);font-size:17.5px;line-height:1.6;letter-spacing:-.01em}
+.about a{color:var(--text);border-bottom:1px solid var(--line2);transition:border-color .2s,color .2s}
+.about a:hover{border-color:var(--green);color:var(--green)}

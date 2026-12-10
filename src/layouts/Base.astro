@@ -13,6 +13,7 @@ import HireMenu from '../components/shell/HireMenu.astro'
 import { AUTHOR, DEFAULT_OG, FAVICON, SITE } from '../data/site'
 import { themeBootstrap } from '../lib/theme'
 import { absUrl } from '../lib/text'
+import { jsonLd, NOINDEX, SAME_AS, FULL_NAME } from '../lib/seo'
 
 export interface OpenGraph {
   /** root-relative canonical path, e.g. "/blog/pixel-budget/" */
@@ -40,8 +41,10 @@ interface Props {
   bodyAttrs?: Record<string, string>
   /** <link rel="alternate"> to the RSS feed + theme-color (blog/projects) */
   feed?: boolean
+  /** the page's own structured-data nodes (lib/seo.ts); the site + person nodes are always added */
+  schema?: Record<string, unknown>[]
 }
-const { title, ogTitle, description, og, crt, mode = false, bodyAttrs = {}, feed = false } = Astro.props
+const { title, ogTitle, description, og, crt, mode = false, bodyAttrs = {}, feed = false, schema = [] } = Astro.props
 const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 ---
 <!DOCTYPE html>
@@ -51,6 +54,8 @@ const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
+<meta name="author" content={FULL_NAME}>
+{NOINDEX && <meta name="robots" content="noindex, nofollow">}
 {og && <>
 <link rel="canonical" href={SITE + og.path}>
 <meta property="og:site_name" content={AUTHOR}>
@@ -61,12 +66,16 @@ const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 <meta property="og:image" content={ogImage}>
 {og.imageAlt && <meta property="og:image:alt" content={og.imageAlt}>}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@shoryavardhaan">
 {og.published && <meta property="article:published_time" content={og.published}>}
 {og.modified && <meta property="article:modified_time" content={og.modified}>}
 {(og.tags ?? []).map(t => <meta property="article:tag" content={t}>)}
 </>}
 {feed && <meta name="theme-color" content="#0b0b0c">}
 <link rel="icon" type="image/svg+xml" href={FAVICON}>
+{SAME_AS.map(u => <link rel="me" href={u}>)}
+<link rel="sitemap" href="/sitemap-index.xml">
+<script type="application/ld+json" is:inline set:html={jsonLd(schema)} />
 {feed && <link rel="alternate" type="application/rss+xml" title={`${AUTHOR} · Writing`} href="/blog/feed.xml">}
 <script is:inline set:html={themeBootstrap(mode)} />
 <link rel="preconnect" href="https://fonts.googleapis.com">

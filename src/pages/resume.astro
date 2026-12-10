@@ -7,7 +7,7 @@
 // src/content/posts/*.md, docs/minimal-redesign/LINKEDIN-FACTS.md, public/llms.txt.
 // Owner rules: no school name, no grade, no age. Open for freelance work.
 import Page from '../layouts/Page.astro'
-import { SHORT, CAL, EMAIL, SITE } from '../data/site'
+import { AUTHOR, CAL, EMAIL, SITE } from '../data/site'
 import { getProjects } from '../lib/content'
 import '../styles/resume.css'
 
@@ -90,7 +90,7 @@ const SKILLS: [string, string][] = [
   ['Interests', 'Agent reasoning, disaster communication, behavioural economics'],
 ]
 ---
-<Page title={`Résumé · ${SHORT}`} description="Résumé of Shoryavardhaan Gupta, a builder from Kolkata: AI agents, web apps and embedded hardware."
+<Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta, a builder from Kolkata: AI agents, web apps and embedded hardware."
   path="/resume/" page="resume">
   <meta slot="head" name="robots" content="noindex">
   <div class="cv-bar">

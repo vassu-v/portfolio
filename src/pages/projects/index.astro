@@ -6,7 +6,8 @@ import SideCard from '../../components/projects/SideCard.astro'
 import HireBox from '../../components/projects/HireBox.astro'
 import { getProjects } from '../../lib/content'
 import { slugify } from '../../lib/text'
-import { SHORT } from '../../data/site'
+import { AUTHOR } from '../../data/site'
+import { breadcrumbNode, listNode } from '../../lib/seo'
 
 const projects = await getProjects()
 const feat = projects.filter(p => p.featured), side = projects.filter(p => !p.featured)
@@ -15,8 +16,9 @@ const freq = new Map<string, number>()
 projects.forEach(p => p.stack.forEach(s => freq.set(s, (freq.get(s) || 0) + 1)))
 const top = [...freq].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([s]) => s)
 ---
-<Page title={`Projects · ${SHORT}`} description="Projects by Shoryavardhaan: Buy4Chai, SarkarSathi, a LiFi street-lamp mesh, AI planning research, and smaller side projects."
-  path="/projects/" active="projects" page="projects" image={projects.find(p => p.images[0])?.images[0]?.src}>
+<Page title={`Projects · ${AUTHOR}`} description="Projects by Shoryavardhaan: Buy4Chai, SarkarSathi, a LiFi street-lamp mesh, AI planning research, and smaller side projects."
+  path="/projects/" active="projects" page="projects" image={projects.find(p => p.images[0])?.images[0]?.src}
+  schema={[listNode('Projects', '/projects/', projects.map(p => ({ name: p.title, url: p.url }))), breadcrumbNode([['Home', '/'], ['Projects', '/projects/']])]}>
   <div class="wrap">
     <section class="ph">
       <h1 class="rv">Projects</h1>

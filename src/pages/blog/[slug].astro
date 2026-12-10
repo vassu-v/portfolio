@@ -8,7 +8,8 @@ import TocList from '../../components/blog/TocList.astro'
 import Chip from '../../components/blog/Chip.astro'
 import { getPosts, getProjects, relatedPosts, slugify, tagUrl, type Post, type Project } from '../../lib/content'
 import { dims } from '../../lib/img-size'
-import { SHORT } from '../../data/site'
+import { AUTHOR } from '../../data/site'
+import { breadcrumbNode, postNode } from '../../lib/seo'
 
 export const getStaticPaths = (async () => {
   const [posts, projects] = await Promise.all([getPosts(), getProjects()])
@@ -25,8 +26,9 @@ const hs = p.heroSize
 const tall = !!hs && hs.h / hs.w > 0.9
 const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
 ---
-<Page title={`${p.title} · ${SHORT}`} description={p.description} path={p.url} type="article" image={p.hero} imageAlt={p.heroAlt}
-  published={p.date} modified={p.updated} tags={p.tags} active="blog" page="post" softCrt reading={p.title}>
+<Page title={`${p.title} · ${AUTHOR}`} description={p.description} path={p.url} type="article" image={p.hero} imageAlt={p.heroAlt}
+  published={p.date} modified={p.updated} tags={p.tags} active="blog" page="post" softCrt reading={p.title}
+  schema={[postNode(p), breadcrumbNode([['Home', '/'], ['Writing', '/blog/'], [p.title, p.url]])]}>
   <article class:list={['post', { 'has-toc': toc.length }]}>
     <div class="ahead">
       <div class="crumbs rv"><a class="back" href="/blog/" data-cur="back"><Icon name="back" />Writing</a><a href={`/blog/?c=${slugify(p.category)}`} data-cur="filter">{p.category}</a></div>

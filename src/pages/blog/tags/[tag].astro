@@ -6,7 +6,8 @@ import Icon from '../../../components/icons/Icon.astro'
 import PostList from '../../../components/blog/PostList.astro'
 import Peek from '../../../components/blog/Peek.astro'
 import { getPosts, tagCounts, slugify, type Post } from '../../../lib/content'
-import { AUTHOR, SHORT } from '../../../data/site'
+import { AUTHOR } from '../../../data/site'
+import { breadcrumbNode, listNode } from '../../../lib/seo'
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts()
@@ -16,7 +17,8 @@ export const getStaticPaths = (async () => {
 interface Props { tag: string; posts: Post[] }
 const { tag, posts } = Astro.props
 ---
-<Page title={`${tag} · ${SHORT}`} description={`Posts about ${tag} by ${AUTHOR}.`} path={`/blog/tags/${slugify(tag)}/`} active="blog" page="blog-list">
+<Page title={`${tag} · ${AUTHOR}`} description={`Posts about ${tag} by ${AUTHOR}.`} path={`/blog/tags/${slugify(tag)}/`} active="blog" page="blog-list"
+  schema={[listNode(`Posts about ${tag}`, `/blog/tags/${slugify(tag)}/`, posts.map(p => ({ name: p.title, url: p.url }))), breadcrumbNode([['Home', '/'], ['Writing', '/blog/'], [tag, `/blog/tags/${slugify(tag)}/`]])]}>
   <div class="wrap">
     <section class="ph">
       <a class="back rv" href="/blog/" data-cur="back"><Icon name="back" />Writing</a>

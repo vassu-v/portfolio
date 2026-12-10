@@ -51,6 +51,41 @@ hostname isn't enough). Paste the opening of the post as the body: the page show
    ```
 5. `draft: false`, `npm run check:content`, commit, push.
 
+## Add a highlight (home page Highlights grid)
+
+Make `content/highlights/<name>/highlight.md` (copy any existing one), put its photo beside it:
+
+```yaml
+---
+order: 3                     # position, 1 = first; no two the same
+meta: India Innovates · Mar 2026   # event or issuer, and when
+title: National semi-finalist
+wide: true                   # optional: spans two columns
+href: /projects/sarkarsathi/ # optional: where the card links
+stat: Top 1,000 of 26,000+   # optional: a big figure
+stats:                       # optional: small figures side by side
+  - { value: "1,500+", label: on LinkedIn }
+image: photo.webp            # optional: a file in this folder
+imageAlt: What the photo shows
+---
+The card text, one or two sentences.
+```
+
+A recommendation uses `quote: { text, by, role }` instead of title and text.
+
+## The hero paragraph and the About section
+
+`content/about/about.md`. `hero:` is the paragraph under "Hi, I'm Shorya.": about you, no project
+names (the check refuses them there). `{age}` and `{years}` (years since you started at 14) update by
+themselves on every visit. The body is the About section further down the home page: personality
+first, projects linked by name.
+
+## The résumé
+
+The Résumé button opens `public/resume.pdf`. Either replace that file with any PDF, or edit
+`src/pages/resume.astro` (it reads experience and projects from the same data) and run
+`npm run build:resume` with the dev server running to print it again.
+
 ## What the check refuses (build stops)
 
 - missing title; missing subtitle (posts) or tagline (projects): they are the Google and
@@ -69,13 +104,14 @@ Drafts (`draft: true`) get the same checks as warnings only: they are never buil
 
 ## What updates by itself
 
-Blog index, post pages, tag pages, RSS feed, search index, sitemap, link previews, the home Writing
-list (newest four), the home Work rows (`home:` blocks), the Writing reading panel (the post's
-opening ~70 words), and machine mode's text.
+Blog index, post pages, tag pages, RSS feed, search index, sitemap, robots.txt, llms.txt, link
+previews, structured data for Google (lib/seo.ts), the home Writing list (newest four), the home Work
+rows (`home:` blocks), Highlights, the Writing reading panel (the post's opening ~70 words), and
+machine mode's text.
 
 ## Not content (edit the data files)
 
-- Experience: `src/data/experience.ts` · Highlights: `src/data/highlights.ts` · Stack: `src/data/stack.ts`
+- Experience: `src/data/experience.ts` (also feeds machine mode and llms.txt) · Stack: `src/data/stack.ts`
 - Email, booking link, site URL: `src/data/site.ts`
 
 ## Facts (never break)

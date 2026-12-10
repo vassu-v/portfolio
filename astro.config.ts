@@ -15,7 +15,7 @@ export default defineConfig({
   build: { format: 'directory' },
   server: { port: 4321, host: 'localhost' },
   devToolbar: { enabled: false },
-  integrations: [contentMedia(), sitemap(), githubCache()],
+  integrations: [contentMedia(), sitemap({ filter: page => !page.includes('/resume/') }), githubCache()],
   markdown: {
     // Same output as the old markdown-it setup: no smart quotes, GFM tables/footnotes,
     // `::: pull` / `::: note` containers, definition lists, heading anchors, figures, wrapped code.
