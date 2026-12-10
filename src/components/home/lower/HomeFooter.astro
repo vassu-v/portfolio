@@ -1,4 +1,6 @@
 ---
-// OWNER: home-lower. The #clk time is filled by startClock() (src/lib/clock.ts) from the home shell.
+// OWNER: home-lower. The shared footer (components/shell/SiteFooter.astro); #clk is filled by
+// startClock() (src/lib/clock.ts) from the home shell.
+import SiteFooter from '../../shell/SiteFooter.astro'
 ---
-<footer><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span></footer>
+<SiteFooter />

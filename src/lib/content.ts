@@ -88,6 +88,14 @@ export interface Project {
   text: string
 }
 
+/** {age} / {years} written in content: the build-time number, wrapped so the page keeps it current. */
+export function liveTokens(html: string): string {
+  const a = ageAt()
+  return html.replace(/\{age\}/g, `<span data-age>${a}</span>`).replace(/\{years\}/g, `<span data-years>${Math.max(1, a - 14)}</span>`)
+}
+/** The same tokens as plain numbers (descriptions, search text, feeds). */
+export const plainTokens = (s: string): string => s.replace(/\{age\}/g, String(ageAt())).replace(/\{years\}/g, String(Math.max(1, ageAt() - 14)))
+
 function toPost(e: PostEntry): Post {
   const d = e.data, m = siteMeta(e)
   const external = d.external, hero = mediaUrl('posts', e.id, d.hero)
@@ -103,7 +111,7 @@ function toPost(e: PostEntry): Post {
     external, platform: d.platform || (external ? new URL(external).hostname.replace(/^www\./, '') : null),
     project: d.project, keywords: d.keywords,
     readMinutes: d.readMinutes ?? m.readMinutes,
-    words: m.words, html: e.rendered?.html ?? '', toc: m.toc, text: m.text,
+    words: m.words, html: liveTokens(e.rendered?.html ?? ''), toc: m.toc, text: plainTokens(m.text),
     showToc: d.toc != null ? d.toc : m.toc.filter(h => h.level === 2).length >= 3 && m.words > 700,
   }
 }
@@ -121,7 +129,7 @@ function toProject(e: ProjectEntry): Project {
     home: d.home,
     featured: d.featured, order: d.order, draft: d.draft,
     description: d.description || d.tagline || clip(m.text),
-    html: e.rendered?.html ?? '', toc: m.toc, text: m.text,
+    html: liveTokens(e.rendered?.html ?? ''), toc: m.toc, text: plainTokens(m.text),
   }
 }
 
@@ -183,7 +191,7 @@ export async function getHighlights(): Promise<Highlight[]> {
       slug: e.id, order: d.order, meta: d.meta, title: d.title, wide: d.wide, href: d.href ?? null,
       stat: d.stat ?? null, stats: d.stats, quote: d.quote ?? null,
       img: d.image ? { src: mediaUrl('highlights', e.id, d.image)!, alt: d.imageAlt } : null,
-      html: e.rendered?.html ?? '',
+      html: liveTokens(e.rendered?.html ?? ''),
     }
   }).sort((a, b) => a.order - b.order)
 }
@@ -206,7 +214,7 @@ export async function getAbout(): Promise<{ hero: string; html: string }> {
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/\{age\}/g, `<span id="age">${age}</span>`)
     .replace(/\{years\}/g, `<span data-years>${Math.max(1, age - 14)}</span>`)
-  return { hero, html: e.rendered?.html ?? '' }
+  return { hero, html: liveTokens(e.rendered?.html ?? '') }
 }
 
 export const tagUrl = (t: string) => `/blog/tags/${slugify(t)}/`

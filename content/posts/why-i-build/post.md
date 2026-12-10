@@ -40,6 +40,6 @@ Time spent building is never wasted even when the project fails. Time spent wait
 
 ---
 
-I'm 17. I have no idea what the next five years look like except that I'm going to keep shipping things and seeing what sticks. Some of it will fail, quietly or loudly. Some of it already has.
+I'm {age}. I have no idea what the next five years look like except that I'm going to keep shipping things and seeing what sticks. Some of it will fail, quietly or loudly. Some of it already has.
 
 But the thing about building in public is that the record is real. The GitHub commits exist. The Reddit thread has 9.4K views. The India Innovates result is what it is. You can't fake your way to those things. You just have to do the work, earlier than anyone told you to.

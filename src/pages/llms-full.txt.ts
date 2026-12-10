@@ -1,0 +1,35 @@
+// /llms-full.txt: everything on the site as one Markdown file: about, every case study and every post
+// in full, experience, highlights, stack, structure. Generated from lib/dossier.ts at build.
+import type { APIRoute } from 'astro'
+import { getDossier, STRUCTURE, VOICE } from '../lib/dossier'
+import { SITE } from '../data/site'
+
+export const GET: APIRoute = async () => {
+  const d = await getDossier(), p = d.person as Record<string, string | number | string[]>
+  const L = [
+    `# ${p.name}`, '',
+    `> ${p.role}. ${p.based}. Age ${p.age}, building for roughly ${p.yearsBuilding} years. ${p.status}. Email ${p.email}. Updated ${d.updated}.`, '',
+    d.hero, '', ...d.about.flatMap(t => [t, '']),
+    `Profiles: ${(p.profiles as string[]).join(', ')}`, '',
+    '# Projects', '',
+    ...d.projects.flatMap(x => [
+      `## ${x.title}`, '', `URL: ${x.url}`, x.tagline && `Tagline: ${x.tagline}`, x.question && `Question: ${x.question}`,
+      [x.period || x.year, x.statusLabel, x.role, x.license].filter(Boolean).join(' · '),
+      x.stack.length ? `Stack: ${x.stack.join(', ')}` : '', x.topics.length ? `Topics: ${x.topics.join(', ')}` : '',
+      ...Object.entries(x.links).map(([k, u]) => `${k[0]!.toUpperCase() + k.slice(1)}: ${u}`),
+      ...x.stats.map(s => `- ${s.value}: ${s.label}`), '', ...x.body.flatMap(t => [t, '']),
+    ]),
+    '# Writing', '',
+    ...d.posts.flatMap(x => [
+      `## ${x.title}`, '', `URL: ${x.url}`, `Published: ${x.date} · ${x.category} · ${x.tags.join(', ')}${x.external ? ` · original on ${x.platform}: ${x.external}` : ''}`,
+      x.subtitle, '', ...x.body.flatMap(t => [t, '']),
+    ]),
+    '# Experience', '',
+    ...d.experience.flatMap(x => [`## ${x.name} (${x.type}${x.ongoing ? ', ongoing' : ''})`, '', ...x.roles.map(r => `- ${r.role}, ${r.period}`), '', x.desc, '']),
+    '# Highlights', '', ...d.highlights.map(x => `- ${x.title} (${x.meta}): ${x.text}${x.stat ? ` ${x.stat}.` : ''}${x.url ? ` ${x.url}` : ''}`), '',
+    '# Stack', '', ...d.stack.map(x => `- ${x.name}: ${x.line}`), `- Tools: ${d.tools.join(', ')}`, '',
+    '# How I write', '', ...VOICE.map(v => `- ${v}`), '',
+    '# Site structure', '', ...STRUCTURE.map(([path, what]) => `- ${SITE}${path.startsWith('/') ? path : '/' + path}: ${what}`), '',
+  ]
+  return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+}

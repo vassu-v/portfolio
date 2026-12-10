@@ -1,5 +1,5 @@
 // Small hero/header behaviours: email copy pill, [data-copy] links (machine mode), résumé toast, age.
-import { BIRTH, EMAIL } from '../../../data/site'
+import { EMAIL } from '../../../data/site'
 import { toast } from '../../toast'
 
 export function initMail(): void {
@@ -27,14 +27,4 @@ export function initResume(): void {
 
 }
 
-/** Whole years since BIRTH, in the visitor's local calendar (as the old page did). */
-export function setAge(): void {
-  const el = document.getElementById('age')
-  if (!el) return
-  const n = new Date(), b = BIRTH
-  let a = n.getFullYear() - b.getFullYear()
-  if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--
-  el.textContent = String(a)
-  // years since I started building, at 14 (content/about/about.md's {years})
-  document.querySelectorAll<HTMLElement>('[data-years]').forEach(y => { y.textContent = String(Math.max(1, a - 14)) })
-}
+export { setAge } from '../../age'

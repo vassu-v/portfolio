@@ -8,6 +8,7 @@
 //        head    -> extra <head> tags;  after -> after the footer
 import Base, { type OpenGraph } from './Base.astro'
 import Header from '../components/Header.astro'
+import SiteFooter from '../components/shell/SiteFooter.astro'
 import '../styles/pages.css'
 
 interface Props extends Omit<OpenGraph, 'path'> {
@@ -36,14 +37,16 @@ const bodyAttrs: Record<string, string> = { 'data-page': page, ...(softCrt ? { '
   <main id="main">
     <slot />
   </main>
-  <footer class="wrap"><span>Shoryavardhaan · Kolkata, <span id="clk"></span></span><span class="fl"><a href="/blog/feed.xml" data-cur="rss">RSS</a></span></footer>
+  <SiteFooter wrap />
   <slot name="after" />
   <script>
     import { initPageShell } from '../lib/pages/shell'
     import { initHire } from '../lib/hire'
     import { initEggs } from '../lib/eggs'
+    import { setAge } from '../lib/age'
     initPageShell()
     initHire()
     initEggs()
+    setAge()
   </script>
 </Base>

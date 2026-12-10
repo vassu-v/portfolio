@@ -1,7 +1,8 @@
 ---
 # The paragraph under "Hi, I'm Shorya." No project names here: it's about me.
 # {age} and {years} (years since I started at 14) update by themselves, on every visit.
-hero: "I'm a builder from Kolkata. Most weekends I'm inside a terminal, usually on a laptop that can't quite run the thing I want, working out how to make it run anyway. I start with a problem that's actually **mine**, ship the rough version and see what breaks. Mostly that means AI agents, web apps and small pieces of hardware. I'm {age}, I've been at it for {years} years, and I'd still rather ship it than wait to be qualified."
+# {age} works in any post, project or highlight too.
+hero: "I'm a builder from Kolkata. Most weekends I'm inside a terminal, usually on a laptop that can't quite run the thing I want, working out how to make it run anyway. I start with a problem that's actually **mine**, ship the rough version and see what breaks. Mostly that means AI agents, web apps and small pieces of hardware. I'm {age}, I've been at it for roughly {years} years, and I'd still rather ship it than wait to be qualified."
 ---
 
 I started at 14, bored in a way school couldn't fix. Nobody told me to start, and that turned out to be the point: everything since began with something that irritated me, not a brief.

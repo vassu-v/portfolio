@@ -192,6 +192,9 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .list a:hover .dt{color:var(--text2)}
 @media (max-width:600px){.list a{grid-template-columns:1fr}}
 footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--text3)}
+.site-ft .fl{display:flex;gap:18px}
+.site-ft a{color:var(--text2);transition:color .2s}
+.site-ft a:hover{color:var(--green)}
 
 /* ---------- experience: relative git graph ---------- */
 .hg{border:1px solid var(--line2);border-radius:16px;background:var(--glass);padding:14px 18px}
@@ -296,9 +299,13 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 .wr-pv{display:none}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
 .wr-g{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px}
-.wr-pv{display:block;position:relative;border-left:1px solid var(--line)}
-.wr-x{position:absolute;inset:4px 0 0 28px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .6s var(--ease)}
-.wr-x.on{opacity:1;transform:none;transition-delay:.06s}
+.wr-pv{display:block;position:relative;min-height:236px;border-left:1px solid var(--line)}
+.wr-x{position:absolute;inset:4px 0 0 28px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .3s,transform .6s var(--ease),visibility 0s .3s}
+.wr-t{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.wr-more{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;font-weight:500;color:var(--text);transition:border-color .2s,color .2s}
+.wr-more:hover{border-color:var(--green);color:var(--green)}
+.wr-more:hover .arw{transform:translate(2px,-2px)}
+.wr-x.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .6s var(--ease) .06s,visibility 0s}
 .wr-x span{display:block;font-size:13px;color:var(--text3);margin-bottom:10px}
 .wr-x p{font-size:14.5px;line-height:1.62;color:var(--text2);margin:0 0 10px}
 }

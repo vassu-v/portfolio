@@ -1,9 +1,11 @@
 ---
-// OWNER: home-top. Machine mode: filled on the client when data-mode="machine"
-// (src/lib/home/top/machine.ts). The newest four posts are serialised here at build time.
-import { getHomeWork, getPosts } from '../../../lib/content'
-import type { MachinePost } from '../../../lib/home/top/machine'
+// OWNER: home-top. Machine mode: the whole site as text lines, built here at build time from
+// lib/dossier.ts (the same source as /agents/, /agents.json and /llms.txt). Hidden until the page is
+// in machine mode; lib/home/top/machine.ts fills the live uptime.
+import { getDossier } from '../../../lib/dossier'
+import { machineLines } from '../../../lib/home/top/machine-lines'
+import { SITE } from '../../../data/site'
 
-const posts: MachinePost[] = (await getPosts()).slice(0, 4).map(p => [p.dateLabel.replace(/^\d+ /, ''), p.title, p.slug])
+const lines = machineLines(await getDossier(), SITE)
 ---
-<div class="machine" id="machine" data-posts={JSON.stringify(posts)} data-work={JSON.stringify(await getHomeWork())}></div>
+<div class="machine" id="machine" set:html={lines.map((l, i) => `<span class="ln" style="animation-delay:${Math.min(i, 40) * 22}ms">${l || '&nbsp;'}</span>`).join('')}></div>
