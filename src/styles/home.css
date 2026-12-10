@@ -301,3 +301,23 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--text);color:var(--bg);padding:7px 12px;border-radius:8px;font-size:13px;transition:all 0.47s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}.machine .ln{opacity:1}}
+
+/* ---------- freelance: Now line that opens into buttons, Experience pills, closing CTA ---------- */
+.now li.hire-li{flex-wrap:wrap;cursor:pointer;outline:none}
+.now li.hire-li .hx{flex-basis:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.now li.hire-li .hx>div{overflow:hidden;padding-left:15px}
+.now li.hire-li .hp-row{padding:8px 0 2px}
+.now li.hire-li:hover .hx,.now li.hire-li:focus-within .hx,.now li.hire-li.open .hx{grid-template-rows:1fr}
+.hg-in .hp-row{grid-column:2/-1;margin-top:4px}
+.vr .vm .hp-row{padding-top:10px}
+.hire-end{margin-top:72px;padding:26px 28px;border-radius:18px;border:1px solid var(--line2);background:var(--glass);display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+.hire-end h2{font-size:24px;font-weight:600;letter-spacing:-.03em}
+.hire-end p{color:var(--text2);font-size:14.5px;margin-top:4px;max-width:460px}
+.hire-end .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:600px){.hire-end{padding:20px;margin-top:56px}.hire-end h2{font-size:21px}.hire-end .acts,.hire-end .acts .btn{flex:1}.hire-end .acts .btn{justify-content:center;padding:12px 14px}}
+
+/* ---------- phone pass ---------- */
+@media (max-width:600px){
+  .tools{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .tool{width:auto;aspect-ratio:1;height:auto}
+}

@@ -24,3 +24,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
 [data-theme="light"] .crt-fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.08) 100%)}
 main,footer{position:relative;z-index:1}
+
+/* ---------- hire: floating menu + inline pill rows (src/lib/hire.ts) ---------- */
+.hp-row{display:flex;flex-wrap:wrap;gap:8px}
+.hp{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.hp:hover{border-color:var(--text)}
+.hp.solid{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.hp.solid:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.hmenu{position:fixed;left:0;top:0;z-index:80;width:260px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line2);box-shadow:0 18px 40px -16px var(--sh);display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transition:opacity .22s,transform .42s var(--ease),visibility 0s .42s}
+.hmenu.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .42s var(--ease),visibility 0s}
+.hmenu p{font-size:13px;color:var(--text2);margin:0 2px 2px}
+.hmenu .hp{padding:10px 12px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.hmenu{transition:none}}
+@media (hover:none){.hp{min-height:40px;padding:8px 16px;font-size:14px}}
+@media (max-width:600px){.hmenu{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;padding:18px;border-radius:18px;transform:translateY(24px)}.hmenu p{font-size:14px}}

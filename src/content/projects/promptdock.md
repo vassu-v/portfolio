@@ -10,7 +10,7 @@ links:
   live: https://vassu-v.github.io/promptdock-intool/
   source: https://github.com/vassu-v/promptdock-intool
 featured: false
-order: 9
+order: 7
 ---
 
 A hotkey prompt library for AI chats. Press a hotkey, type two words, hit Enter, and the prompt lands wherever your cursor is: ChatGPT, Claude, Antigravity, an IDE.

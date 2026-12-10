@@ -10,8 +10,9 @@ links:
   source: https://github.com/vassu-v/agent-supervisor-multiprovider_mcp
 stats:
   - { value: "2", label: GitHub stars }
-featured: false
-order: 3
+featured: true
+order: 5
+question: "What if one terminal could steer every coding agent?"
 ---
 
 A small local daemon that keeps one live session per coding agent (agy, Claude Code, OpenCode, Codex). Spawn, watch, steer, interrupt and stop them from one CLI, an MCP bridge or a dashboard, with tier routing and a policy guard for risky commands.

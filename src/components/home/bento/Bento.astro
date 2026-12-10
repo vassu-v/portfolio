@@ -4,6 +4,8 @@
 // contributions load. Behaviour: src/lib/home/bento/graph.ts and stack.ts.
 import { CHIPS } from '../../../data/stack'
 const EMPTY_GRAPH = '<i></i>'.repeat(53 * 7)
+import { CAL } from '../../../data/site'
+import { mailto } from '../../../lib/hire'
 ---
 <div class="bento-wrap">
   <div class="bento">
@@ -19,7 +21,7 @@ const EMPTY_GRAPH = '<i></i>'.repeat(53 * 7)
     <div class="card c-now now rv" id="now"><h3><span class="live"></span>Now</h3><ul>
       <li><i></i><div>Leading the Bits&amp;Bytes Kolkata fork<span>hackathons and builder nights for Eastern India</span></div></li>
       <li><i></i><div>Youth Partner at 4MQ.org<span>running the Antigravity Workflow, co-writing on money and behaviour</span></div></li>
-      <li><i></i><div>Taking UI and landing page work<span>maintenance-based pricing, no surprises</span></div></li>
+      <li class="hire-li" tabindex="0" data-cur="hire"><i></i><div>Taking UI and landing page work<span>maintenance-based pricing, no surprises</span></div><div class="hx"><div><div class="hp-row"><a class="hp solid" href={CAL} target="_blank" rel="noopener" data-cur="book">Book a call</a><a class="hp" href={mailto()} data-email="" target="_blank" rel="noopener" data-cur="email">Email me</a></div></div></div></li>
       <li><i></i><div>Writing it up<span id="lastpost">last post: the pixel budget</span></div></li>
     </ul></div>
     <div class="card c-stack rv"><h3>Stack</h3>
@@ -39,9 +41,3 @@ const EMPTY_GRAPH = '<i></i>'.repeat(53 * 7)
   </div>
 </div>
 
-<script>
-  import { initGraph } from '../../../lib/home/bento/graph'
-  import { initStack } from '../../../lib/home/bento/stack'
-  initGraph(document.getElementById('graph')!, document.getElementById('gcount')!, document.getElementById('tip')!)
-  initStack(document.getElementById('stk')!)
-</script>

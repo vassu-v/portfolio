@@ -5,7 +5,7 @@ date: 2026-05-15
 datePrecision: month
 category: Perspective
 tags: [ai, future of work, freelancing]
-hero: /img/blog/markets-dont-get-disrupted.jpeg
+hero: /img/blog/markets-dont-get-disrupted.webp
 heroAlt: "Illustrated timeline, aged out: 2010, \"I need a developer.\" 2025, \"I need AI.\" 2040, \"I'll just make it.\""
 featured: true
 keywords: [market disruption, AI jobs future, freelance economy future, generational shift tech, builder economy, future of work India]

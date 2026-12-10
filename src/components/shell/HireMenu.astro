@@ -1,0 +1,10 @@
+---
+// The floating "Hire me" menu, opened by any [data-hire] button (src/lib/hire.ts).
+import { CAL } from '../../data/site'
+import { mailto } from '../../lib/hire'
+---
+<div class="hmenu" id="hmenu" role="menu" aria-label="Hire me">
+  <p>Open for UI, landing page and web app work.</p>
+  <a class="hp solid" role="menuitem" href={CAL} target="_blank" rel="noopener" data-cur="book">Book a 30-min call</a>
+  <a class="hp" role="menuitem" href={mailto()} data-email="" target="_blank" rel="noopener" data-cur="email">Email me</a>
+</div>

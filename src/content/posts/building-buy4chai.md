@@ -5,7 +5,7 @@ date: 2026-05-01
 datePrecision: month
 category: Building
 tags: [buy4chai, payments, open source, india]
-hero: /img/blog/building-buy4chai.jpeg
+hero: /img/blog/building-buy4chai.webp
 heroAlt: An r/indiandevs post titled "Stripe is invite-only in India and it's genuinely killing the open source support culture here", with 29 upvotes, 33 comments and 9.4K views
 featured: true
 project: buy4chai

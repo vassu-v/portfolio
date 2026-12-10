@@ -1,7 +1,7 @@
 ---
 title: ShieldVPN
 tagline: System-wide ad and tracker blocking for Android.
-status: wip
+status: personal
 year: 2026
 period: Nov 2026
 stack: [Kotlin, Rust, Android]
@@ -10,7 +10,7 @@ license: MIT
 links:
   source: https://github.com/vassu-v/adb-cortisols
 featured: false
-order: 8
+order: 6
 ---
 
 Brave blocks ads well, but only inside Brave. ShieldVPN brings the same matching engine, Brave's adblock-rust, and the same default filter lists to the whole phone: other browsers, apps, games, system services. No root, no browser, one toggle.

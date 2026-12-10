@@ -5,7 +5,7 @@ date: 2026-04-01
 datePrecision: month
 category: Perspective
 tags: [ai, apple, hardware]
-hero: /img/blog/apple-ai-decade.jpeg
+hero: /img/blog/apple-ai-decade.webp
 heroAlt: An apple sitting on a pile of graphics cards, RAM and an NPU chip, with Google and Nvidia logos on the wall behind
 featured: false
 external: https://medium.com/@shoryavardhaans2/the-ai-market-is-quietly-shifting-it-started-a-decade-ago-67201dd22fa5

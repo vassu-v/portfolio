@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config'
-import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
 import { remarkDefinitionList, defListHastHandlers } from 'remark-definition-list'
@@ -15,7 +14,7 @@ export default defineConfig({
   build: { format: 'directory' },
   server: { port: 4321, host: 'localhost' },
   devToolbar: { enabled: false },
-  integrations: [react(), sitemap(), githubCache()],
+  integrations: [sitemap(), githubCache()],
   markdown: {
     // Same output as the old markdown-it setup: no smart quotes, GFM tables/footnotes,
     // `::: pull` / `::: note` containers, definition lists, heading anchors, figures, wrapped code.

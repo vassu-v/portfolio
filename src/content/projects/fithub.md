@@ -10,7 +10,7 @@ stats:
   - { value: "1", label: GitHub star }
   - { value: 3 hours, label: To build }
 featured: false
-order: 5
+order: 4
 ---
 
 A gamified fitness tracker for students: no app install, no account. Count reps with a DIY ESP8266 + MPU-6050 band, or just your phone's motion sensor.

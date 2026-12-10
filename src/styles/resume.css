@@ -1,0 +1,94 @@
+/* Résumé page (/resume/). Screen: a document column in the site's tokens. Print: one A4 sheet,
+   black on white, no header / cursor / CRT. public/resume.pdf is printed from this (npm run build:resume). */
+
+.cv{max-width:860px;padding-top:44px}
+.cv a{transition:color .2s}
+
+/* ---------- head ---------- */
+.cv-head{display:grid;grid-template-columns:1fr auto;gap:18px 24px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.cv-head h1{font-size:clamp(34px,5vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.04}
+.cv-pos{margin-top:12px;font-size:17px;line-height:1.5;color:var(--text2);max-width:520px}
+.cv-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cv-contact{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--text2)}
+.cv-contact a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.cv-contact a:hover{color:var(--text);border-color:var(--green)}
+
+/* ---------- sections: heading column + body column ---------- */
+.cv-sec{display:grid;grid-template-columns:168px 1fr;gap:12px 28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.cv-sec:last-child{border-bottom:0}
+.cv-sec h2{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.5}
+.cv-body{min-width:0;font-size:15px;line-height:1.6;color:var(--prose)}
+.cv-lede{max-width:var(--measure)}
+.cv-list{list-style:none;display:flex;flex-direction:column;gap:20px}
+.cv-tight{gap:8px}
+.cv-item p+p{margin-top:4px}
+.cv-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-bottom:2px}
+.cv-row h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.cv-row h3 a:hover{color:var(--green)}
+.cv-type{font-weight:400;color:var(--text2);margin-left:10px;font-size:14px}
+.cv-when{font-size:14px;color:var(--text2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv-roles{color:var(--text);font-weight:500}
+.cv-period{color:var(--text2)}
+.cv-links{display:block;margin-top:4px;font-size:13.5px;color:var(--text2);overflow-wrap:anywhere}
+.cv-links a:hover,.cv-tight a:hover,.cv-more a:hover{color:var(--green)}
+.cv-tight b{color:var(--text);font-weight:600}
+.cv-tight a{color:var(--text);border-bottom:1px solid var(--line2)}
+.cv-tight a:hover{border-color:var(--green)}
+.cv-more{color:var(--text2)}
+.cv-skills{display:grid;grid-template-columns:112px 1fr;gap:6px 16px}
+.cv-skills dt{color:var(--text);font-weight:500}
+.cv .sep{margin:0 8px}
+
+/* ---------- phones: one column, actions full width ---------- */
+@media screen and (max-width:700px){
+  .cv{padding-top:24px}
+  .cv-head{grid-template-columns:1fr;align-items:start}
+  .cv-act{justify-content:stretch;order:3}
+  .cv-act .btn{flex:1;justify-content:center;min-height:44px}
+  .cv-contact{order:2;flex-direction:column;gap:8px;font-size:15px}
+  .cv-contact a{display:inline-block;padding:2px 0}
+  .cv-sec{grid-template-columns:1fr;gap:12px;padding:24px 0}
+  .cv-sec h2{font-size:17px}
+  .cv-type{display:block;margin:2px 0 0}
+  .cv-row{flex-direction:column;gap:0}
+  .cv-skills{grid-template-columns:1fr;gap:0}
+  .cv-skills dd{margin-bottom:10px}
+}
+
+/* ---------- print: one A4 sheet ---------- */
+@page{size:A4;margin:11mm 14mm 10mm}
+@media print{
+  :root,[data-theme="dark"],[data-theme="light"]{--bg:#fff;--bg2:#fff;--text:#000;--text2:#444;--text3:#666;--prose:#111;--line:#d4d4d4;--line2:#bbb;--green:#000}
+  html,body{background:#fff!important;color:#000;min-height:0;display:block;transition:none}
+  body{font-size:8.6pt;line-height:1.32;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>header,.skip,.readbar,footer,#cur,#crt,.crt-fx,.toast,.cv-act{display:none!important}
+  main{display:block}
+  .rv,.js .rv{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .wrap.cv{max-width:none;padding:0;margin:0}
+  a{color:inherit}
+
+  .cv-head{grid-template-columns:1fr;gap:2px;padding:0 0 5pt;align-items:start}
+  .cv-head h1{font-size:20pt;letter-spacing:-.03em}
+  .cv-pos{margin-top:2pt;font-size:10pt;color:#222;max-width:none}
+  .cv-contact{gap:0 9pt;font-size:8.2pt;color:#000;margin-top:3pt}
+  .cv-contact a{border:0;padding:0}
+
+  .cv-sec{grid-template-columns:22mm 1fr;gap:0 4mm;padding:4.5pt 0;break-inside:avoid}
+  .cv-sec h2{font-size:9.2pt;line-height:1.32}
+  .cv-body{font-size:8.6pt;line-height:1.32;color:#111}
+  .cv-lede{max-width:none}
+  .cv-list{gap:3pt}
+  .cv-tight{gap:1pt}
+  .cv-item{break-inside:avoid}
+  .cv-item p+p{margin-top:0}
+  .cv-row{margin-bottom:0;gap:0 10pt}
+  .cv-row h3{font-size:9.3pt}
+  .cv-type,.cv-when,.cv-period{font-size:8.2pt;color:#555}
+  .cv-type{margin-left:6pt}
+  .cv-links{display:inline;margin:0 0 0 4pt;font-size:8pt;color:#555}
+  .cv-tight a{border:0}
+  .cv-skills{grid-template-columns:20mm 1fr;gap:0 3mm}
+  .cv-more{display:none}
+  .cv .sep{background:#888;margin:0 6pt}
+  .cv-alt{display:none!important}
+}

@@ -15,7 +15,7 @@ stats:
   - { value: "6", label: GitHub stars }
   - { value: "3", label: Forks }
 images:
-  - src: /img/projects/sarkarsathi_cm.jpg
+  - src: /img/projects/sarkarsathi_cm.webp
     alt: Team demoing SarkarSathi on laptops to West Bengal officials at the India Innovates 2026 exhibition
     caption: Demoing SarkarSathi to West Bengal officials at the India Innovates 2026 exhibition.
 featured: true
@@ -52,4 +52,4 @@ Agentic advisor
 
 ## Results
 
-National Semi-Finalist at India Innovates 2026: top 1,000 from 26,000+ entries, with national media coverage. A spin-off, the [Delhi CM Dashboard](/projects/delhi-cm-dashboard/), took the same clustering and advisor ideas to a grievance command centre.
+National Semi-Finalist at India Innovates 2026: top 1,000 from 26,000+ entries, with national media coverage.

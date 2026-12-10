@@ -25,7 +25,7 @@ export function initGridCrt(reduce: boolean): void {
   function draw(now: number) {
     if (!img) return
     const t = now / 1000, light = document.documentElement.dataset.theme === 'light'
-    const [r, g, b] = light ? [26, 127, 55] : [57, 211, 83], maxA = light ? .16 : .22, sc = scrollY * .014, px = img.data, mx = cmx / C, my = cmy / C
+    const [r, g, b] = light ? [11, 115, 48] : [57, 211, 83], maxA = light ? .2 : .22, sc = scrollY * .014, px = img.data, mx = cmx / C, my = cmy / C
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
       const u = x * .3, v = y * .3 + sc
       let f = Math.sin(u * 1.3 + t * .35) + Math.sin(v * 1.1 - t * .28) + Math.sin((u + v) * .7 + t * .22) + Math.sin(Math.hypot(u - 6, v - 4) * .9 - t * .5)
@@ -75,7 +75,7 @@ export function initFieldCrt(reduce: boolean): void {
     last = now; drawn = true
     const t = now / 1000, light = d.dataset.theme === 'light'
     cx!.clearRect(0, 0, W, H)
-    const g = light ? '26,127,55' : '57,211,83', maxA = light ? .16 : .22, sc = scrollY * .008
+    const g = light ? '11,115,48' : '57,211,83', maxA = light ? .2 : .22, sc = scrollY * .008
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
       const u = x * .3, v = y * .3 + sc * 1.8
       let f = Math.sin(u * 1.3 + t * .35) + Math.sin(v * 1.1 - t * .28) + Math.sin((u + v) * .7 + t * .22) + Math.sin(Math.hypot(u - 6, v - 4) * .9 - t * .5)

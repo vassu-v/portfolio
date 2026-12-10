@@ -9,6 +9,9 @@ export function bootHomeTop(): void {
   initMail(); initResume(); setAge()
   const mode = initModePill()
   applyMode(mode)
-  if (mode === 'human' && !prefersReducedMotion()) void runIntro()
+  // the hello intro plays once per visit (tab session); later loads and reloads go straight to the page
+  let seen = false
+  try { seen = sessionStorage.getItem('v4.intro') === '1'; sessionStorage.setItem('v4.intro', '1') } catch { /* storage blocked */ }
+  if (mode === 'human' && !prefersReducedMotion() && !seen) void runIntro()
   else finishIntro()
 }

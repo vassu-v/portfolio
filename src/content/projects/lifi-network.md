@@ -14,13 +14,13 @@ stats:
   - { value: "6", label: GitHub stars }
   - { value: "5", label: Forks }
 images:
-  - src: /img/projects/lifi_exhibit.jpeg
+  - src: /img/projects/lifi_exhibit.webp
     alt: D-LiFi-Proto exhibition table with the mesh-node prototype, laptop demo, and printed project poster
     caption: The exhibition table, with the mesh-node prototype, the laptop demo and the poster.
-  - src: /img/projects/lifi_slide.jpeg
+  - src: /img/projects/lifi_slide.webp
     alt: Title slide for the Disaster-Resilient Communication System presentation
     caption: Title slide of the presentation.
-  - src: /img/projects/lifi_report.png
+  - src: /img/projects/lifi_report.webp
     alt: Excerpt from the project report listing the rationale, scientific principles, and hardware materials used
     caption: From the project report, the rationale, principles and materials.
 featured: true

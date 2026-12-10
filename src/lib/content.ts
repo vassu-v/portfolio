@@ -50,8 +50,8 @@ export interface Post {
 }
 
 export interface ProjectImage { src: string; alt: string; caption: string; width: number | null; height: number | null }
-export type ProjectStatus = 'shipped' | 'wip' | 'parked'
-export const STATUS: Record<ProjectStatus, string> = { shipped: 'Shipped', wip: 'In progress', parked: 'Parked' }
+export type ProjectStatus = 'shipped' | 'wip' | 'parked' | 'paused' | 'validating' | 'personal'
+export const STATUS: Record<ProjectStatus, string> = { shipped: 'Shipped', wip: 'In progress', parked: 'Parked', paused: 'Paused', validating: 'Validating', personal: 'Personal use' }
 export const statusLabel = (s: string) => STATUS[s as ProjectStatus] ?? s
 export const LINKS = [['live', 'Live'], ['source', 'Source'], ['paper', 'Paper']] as const
 export type LinkKind = (typeof LINKS)[number][0]

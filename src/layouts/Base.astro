@@ -6,8 +6,10 @@
 // Slots:  default -> everything after the cursor (header, main, footer, overlays)
 //         head    -> extra <head> tags
 import '../styles/base.css'
+import '../styles/light.css'
 import Cursor from '../components/shell/Cursor.astro'
 import Crt from '../components/shell/Crt.astro'
+import HireMenu from '../components/shell/HireMenu.astro'
 import { AUTHOR, DEFAULT_OG, FAVICON, SITE } from '../data/site'
 import { themeBootstrap } from '../lib/theme'
 import { absUrl } from '../lib/text'
@@ -74,5 +76,6 @@ const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 <Crt variant={crt} />
 <Cursor />
 <slot />
+<HireMenu />
 </body>
 </html>

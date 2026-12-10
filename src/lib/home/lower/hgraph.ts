@@ -1,3 +1,4 @@
+import { hirePills } from '../../hire'
 // Desktop experience: a horizontal git graph. Every distinct event month gets a column (ordinal x),
 // branches leave main and merge back (or run on into HEAD), hover/click focuses one and fills the card.
 // Owner: home-lower.
@@ -58,7 +59,7 @@ export function initHGraph(): void {
     if (!b) { card!.classList.remove('on'); return }
     card!.innerHTML = `<div><div class="hg-in" style="border-color:${b.col}55"><span class="sw" style="background:${b.col}"></span><h4>${b.name}<span>${b.type}</span></h4>
     <span class="per">${b.to ? `${ago(b.from)} · ended ${ago(b.to)}` : `since ${ago(b.from).replace(' ago', '')} · ongoing`}</span>
-    <div class="roles">${b.roles.map(([r, p]) => `<span><b>${r}</b> · ${p}</span>`).join('')}</div><p>${b.desc}</p></div></div>`
+    <div class="roles">${b.roles.map(([r, p]) => `<span><b>${r}</b> · ${p}</span>`).join('')}</div><p>${b.desc}</p>${b.type === 'freelance' ? hirePills() : ''}</div></div>`
     card!.classList.add('on')
   }
 

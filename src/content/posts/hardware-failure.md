@@ -5,7 +5,7 @@ date: 2026-02-01
 datePrecision: month
 category: Research
 tags: [money, behaviour, teens]
-hero: /img/blog/hardware-failure.png
+hero: /img/blog/hardware-failure.webp
 heroAlt: "Cover art for The Hardware Failure: a glowing brain beside hands holding a dollar-sign orb, in front of pillars labelled survival, growth and care"
 featured: false
 external: https://www.linkedin.com/pulse/hardware-failure-why-needs-vs-wants-killing-teen-financial-kim-0gjhe/

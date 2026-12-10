@@ -9,8 +9,9 @@ topics: [Developer tools, Design]
 links:
   live: https://gitling.truckcoding.workers.dev
   source: https://github.com/vassu-v/gh-restyle
-featured: false
-order: 7
+featured: true
+order: 6
+question: "What if GitHub looked the way you wanted it to?"
 ---
 
 An installable phone app for your repos, inbox and pull requests, plus a browser extension that puts the same look on github.com.

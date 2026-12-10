@@ -5,7 +5,7 @@ date: 2026-04-15
 datePrecision: month
 category: Reflection
 tags: [ai, learning, students]
-hero: /img/blog/both-groups-are-losing.jpeg
+hero: /img/blog/both-groups-are-losing.webp
 heroAlt: Split illustration of two students, one surrounded by AI chat windows and question marks, the other writing notes from a textbook, with a balance scale between them
 featured: false
 external: https://medium.com/p/703a2e7f624d

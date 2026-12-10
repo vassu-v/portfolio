@@ -56,7 +56,7 @@ const projects = defineCollection({
     period: str.nullable().default(null),
     role: str.nullable().default(null),
     /** shipped | wip | parked (anything else is shown as written) */
-    status: z.union([z.enum(['shipped', 'wip', 'parked']), z.string()]).nullable().default(null),
+    status: z.union([z.enum(['shipped', 'wip', 'parked', 'paused', 'validating', 'personal']), z.string()]).nullable().default(null),
     license: str.nullable().default(null),
     stack: strList.default([]),
     topics: strList.default([]),

@@ -1,9 +1,9 @@
-// Hero portrait: /img/me-pagdi.jpg with its background cut out on a canvas (flood fill from the
+// Hero portrait: /img/me-pagdi.webp with its background cut out on a canvas (flood fill from the
 // edges, dilate, keep the largest blob, soften the edge, fade the bottom 10%), shown as an <img>.
 // The avatar fades in once the intro is over (revealAvatar).
 
 type BgTest = (r: number, g: number, b: number) => boolean
-const PHOTO_SRC = '/img/me-pagdi.jpg'
+const PHOTO_SRC = '/img/me-pagdi.webp'
 const S = 640
 
 /** Background testers per photo. `pagdi`: blue sky or near-white. */

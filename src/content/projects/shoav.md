@@ -1,7 +1,7 @@
 ---
 title: S.H.O.A.V.
 tagline: A bodyguard for web agents.
-status: wip
+status: shipped
 year: 2026
 period: Oct 2026
 stack: [MCP]

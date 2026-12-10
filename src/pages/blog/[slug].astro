@@ -32,7 +32,7 @@ const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
       <div class="crumbs rv"><a class="back" href="/blog/" data-cur="back"><Icon name="back" />Writing</a><a href={`/blog/?c=${slugify(p.category)}`} data-cur="filter">{p.category}</a></div>
       <h1 class="rv">{p.title}</h1>
       {p.subtitle && <p class="sub rv">{p.subtitle}</p>}
-      <div class="byline rv"><img src="/img/me.png" alt="" width="34" height="34"><span><b>Shoryavardhaan</b><span class="bm"><time datetime={p.date}>{p.dateLabel}</time><i class="sep"></i>{p.external ? `excerpt · ${p.readMinutes} min on ${p.platform}` : `${p.readMinutes} min read`}</span></span></div>
+      <div class="byline rv"><img src="/img/me.webp" alt="" width="34" height="34"><span><b>Shoryavardhaan</b><span class="bm"><time datetime={p.date}>{p.dateLabel}</time><i class="sep"></i>{p.external ? `excerpt · ${p.readMinutes} min on ${p.platform}` : `${p.readMinutes} min read`}</span></span></div>
       {p.draft && <p class="draft">Draft, not published.</p>}
     </div>
     {p.hero && <figure class:list={['hero rv', { tall }]} data-zoom><img src={p.hero} alt={p.heroAlt} {...dims(p.hero)} fetchpriority="high" decoding="async">{p.heroCaption && <figcaption>{p.heroCaption}</figcaption>}</figure>}

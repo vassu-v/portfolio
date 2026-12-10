@@ -17,12 +17,14 @@ import Experience from '../components/home/lower/Experience.astro'
 import Work from '../components/home/lower/Work.astro'
 import Writing from '../components/home/lower/Writing.astro'
 import HomeFooter from '../components/home/lower/HomeFooter.astro'
+import HireEnd from '../components/home/lower/HireEnd.astro'
 import Fan from '../components/home/lower/Fan.astro'
 
 const title = 'Shoryavardhaan · student developer, Kolkata'
 const description = 'Student developer in Kolkata building civic tech, hardware and AI: Buy4Chai, SarkarSathi, a LiFi lamp mesh and published planning research.'
 ---
 <Base title={title} description={description} crt="grid" mode>
+<link slot="head" rel="preload" as="image" href="/img/me-pagdi.webp" fetchpriority="high">
 <Intro />
 <Header variant="home" />
 
@@ -34,6 +36,7 @@ const description = 'Student developer in Kolkata building civic tech, hardware 
   <Experience />
   <Work />
   <Writing />
+  <HireEnd />
   <HomeFooter />
   </div>
 </div>
@@ -43,7 +46,6 @@ const description = 'Student developer in Kolkata building civic tech, hardware 
 <GraphTip />
 <div class="toast" id="toast"></div>
 <script>
-  import { initHomeShell } from '../lib/home/shell'
-  initHomeShell()
+  import '../lib/home/main'
 </script>
 </Base>

@@ -17,7 +17,7 @@ stats:
   - { value: "3", label: GitHub stars }
   - { value: MIT, label: Open licensed }
 images:
-  - src: /img/projects/preprint.jpg
+  - src: /img/projects/preprint.webp
     alt: The published research preprint on Zenodo
     caption: "The preprint: Object Commitment as a Diagnostic Pressure Point in Grounded Planning."
 featured: true

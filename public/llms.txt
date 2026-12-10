@@ -10,7 +10,7 @@ The homepage (https://shoryavardhaan.vercel.app/) is plain HTML. Everything on i
 - [SarkarSathi](https://shoryavardhaan.vercel.app/project/sarkarsathi): AI co-pilot for municipal accountability in India: commitment tracking, complaint clustering and governance intelligence for elected representatives. India Innovates 2026, Top 1,000 of 26,000+ entries. Source: https://github.com/vassu-v/india-innovates-CivicNTech
 - [Disaster-Resilient LiFi Network](https://shoryavardhaan.vercel.app/project/lifi-network): Off-grid IR mesh that turns solar street lamps into emergency communication nodes. CBSE Regional Science Exhibition 2025–26. Source: https://github.com/vassu-v/D-LiFi-Proto
 - [ChemX](https://shoryavardhaan.vercel.app/project/chemx): Physical chemistry reaction simulator controlled from a browser, built on Arduino. Source: https://github.com/vassu-v/ChemX_001
-- [Grounded Planning Research](https://shoryavardhaan.vercel.app/project/planning-research): Explicit object commitment in non-linguistic agent planning, published on Zenodo. DOI: 10.5281/zenodo.19513284. Source: https://github.com/vassu-v/action-vs-object-planning
+- [Grounded Planning Research](https://shoryavardhaan.vercel.app/project/planning-research): Explicit object commitment in non-linguistic agent planning, published on Zenodo. DOI: 10.5281/zenodo.18196407. Source: https://github.com/vassu-v/action-vs-object-planning
 
 ## Side projects
 

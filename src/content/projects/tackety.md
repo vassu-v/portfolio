@@ -1,7 +1,7 @@
 ---
 title: Tackety
 tagline: Support tickets, ranked by impact.
-status: wip
+status: paused
 stack: [Python, FastAPI, SQLite]
 topics: [Open source, AI]
 links:

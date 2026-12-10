@@ -1,0 +1,137 @@
+---
+// Résumé: one page on screen, one A4 sheet in print. public/resume.pdf is printed from this page
+// by `npm run build:resume` (scripts/build-resume.mjs), so edit here and regenerate.
+//
+// Facts come only from the repo: src/data/experience.ts, src/data/stack.ts, src/data/site.ts,
+// src/content/projects/*.md, src/content/posts/*.md, public/llms.txt, docs/minimal-redesign/ABOUT-COPY.md.
+// Owner rules: no school name, no grade, no age. Open for freelance work.
+import Page from '../layouts/Page.astro'
+import Icon from '../components/icons/Icon.astro'
+import { EXPERIENCE, type YM } from '../data/experience'
+import { AUTHOR, CAL, EMAIL, SITE } from '../data/site'
+import { getPosts, getProjects } from '../lib/content'
+import '../styles/resume.css'
+
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const ym = ([y, m]: YM) => `${MON[m]} ${y}`
+const span = (from: YM, to: YM | null) =>
+  !to ? `${ym(from)} – Present` : from[0] === to[0] ? `${MON[from[1]]} – ${ym(to)}` : `${ym(from)} – ${ym(to)}`
+const present = (p: string) => p.replace(/\s*→\s*$/, ' – Present')
+/** "https://github.com/vassu-v/x" -> "github.com/vassu-v/x" (printed links read as text) */
+const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').replace(/\?.*$/, '')
+
+// newest first; ongoing roles before finished ones that started at the same time
+const roles = [...EXPERIENCE].sort((a, b) => (b.from[0] - a.from[0]) || (b.from[1] - a.from[1]) || ((a.to ? 1 : 0) - (b.to ? 1 : 0)))
+
+// one impact line per project, written from the case study (numbers as the sources give them)
+const PICKS: [slug: string, line: string][] = [
+  ['buy4chai', 'Self-hosted supporter page for Indian developers Stripe locked out of: Razorpay and UPI, no platform fee, live in about ten minutes. 15 GitHub stars, 10 forks.'],
+  ['sarkarsathi', 'AI co-pilot for municipal complaints, grown into commitment tracking, complaint clustering and an agentic advisor for elected representatives. Sole technical member of a 5-person team; top 1,000 of 26,000+ at India Innovates 2026.'],
+  ['lifi-network', 'Off-grid IR mesh that turns solar street lamps into emergency nodes, with ESP8266 nodes and gradient-based routing. Stable multi-hop delivery in live testing; shown at the CBSE Regional Science Exhibition 2025–26.'],
+  ['planning-research', 'Ablation study showing that making an agent commit to an object before acting exposes brittle planning that high success rates hide. Published on Zenodo, January 2026.'],
+  ['switchyard', 'Local daemon that keeps one live session per coding agent (agy, Claude Code, OpenCode, Codex) and steers them from one CLI, an MCP bridge or a dashboard.'],
+  ['gitling', 'Installable, local-first GitHub client and browser extension with a look you design yourself. No account, no database.'],
+  ['shoav', 'MCP server that gives AI agents a real browser with a deterministic guard against clickjacking, dark patterns and hidden prompt injection. Built for Genesis Hackathon 2026.'],
+]
+const all = await getProjects()
+const projects = PICKS.map(([slug, line]) => {
+  const p = all.find(x => x.slug === slug)
+  if (!p) throw new Error(`resume: no project "${slug}" in src/content/projects`)
+  // first link is the one printed (live, then paper, then source); the rest are screen-only
+  const links = (['live', 'paper', 'source'] as const).map(k => p.links[k]).filter((u): u is string => !!u)
+  const when = [p.period ?? p.year, p.status === 'wip' ? (slug === 'shoav' ? 'alpha' : 'in progress') : null].filter(Boolean).join(', ')
+  return { title: p.title, url: p.url, stack: p.stack, when, line, links }
+})
+
+const WRITING = ['pixel-budget', 'building-buy4chai', 'why-i-build']
+const posts = (await getPosts()).filter(p => WRITING.includes(p.slug)).sort((a, b) => WRITING.indexOf(a.slug) - WRITING.indexOf(b.slug))
+
+const SKILLS: [string, string][] = [
+  ['Code', 'JavaScript, TypeScript, Python, C / embedded C, React, Node, Three.js'],
+  ['AI', 'LLM agents, MCP servers, Claude Code, Gemini, FastAPI, vector databases'],
+  ['Hardware', 'Arduino, ESP8266, IR transceivers, microcontrollers'],
+  ['Web & design', 'UI and landing pages for clients, PWAs, browser extensions, Vercel, Razorpay / UPI, Git, Linux'],
+]
+
+const site = bare(SITE)
+const CONTACT: [href: string, text: string][] = [
+  [`mailto:${EMAIL}`, EMAIL],
+  [SITE + '/', site],
+  ['https://github.com/vassu-v', 'github.com/vassu-v'],
+  ['https://www.linkedin.com/in/shoryavardhaan', 'linkedin.com/in/shoryavardhaan'],
+  [CAL, 'cal.com/shoryavardhaan/30min'],
+]
+---
+<Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta, a student developer in Kolkata: experience, projects, recognition, skills and writing. Open for freelance work."
+  path="/resume/" page="resume">
+  <article class="wrap cv">
+    <div class="cv-head rv">
+      <div class="cv-id">
+        <h1>Shoryavardhaan Gupta</h1>
+        <p class="cv-pos">Student developer in Kolkata, India, building civic tech, hardware and AI tools. Open for freelance work.</p>
+      </div>
+      <div class="cv-act">
+        <a class="btn solid" href="/resume.pdf" download="Shoryavardhaan-Gupta-Resume.pdf" data-cur="download">Download PDF<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg></a>
+        <button class="btn" type="button" data-hire aria-haspopup="menu" aria-expanded="false" data-cur="hire">Hire me</button>
+      </div>
+      <ul class="cv-contact">
+        {CONTACT.map(([href, text]) => <li><a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" data-cur="open">{text}</a></li>)}
+      </ul>
+    </div>
+
+    <section class="cv-sec rv" aria-labelledby="cv-sum">
+      <h2 id="cv-sum">Summary</h2>
+      <div class="cv-body">
+        <p class="cv-lede">I build for problems I'm actually irritated by: developers who can't get paid without Stripe, complaints that vanish into government portals, networks that die with the power. I ship things, see what breaks, and figure it out from there. Right now I'm Youth Partner at 4MQ.org, lead the Kolkata fork of Bits&amp;Bytes, and take freelance work: landing pages, UI, prototypes, hardware and software builds.</p>
+      </div>
+    </section>
+
+    <section class="cv-sec rv" aria-labelledby="cv-exp">
+      <h2 id="cv-exp">Experience</h2>
+      <ol class="cv-body cv-list">
+        {roles.map(r => (
+          <li class="cv-item">
+            <div class="cv-row"><h3>{r.name}<span class="cv-type">{r.type}</span></h3><span class="cv-when">{span(r.from, r.to)}</span></div>
+            <p><span class="cv-roles">{r.roles.map(([role, period], i) => <>{i > 0 && ', '}{role}{r.roles.length > 1 && <span class="cv-period"> ({present(period)})</span>}</>)}.</span> {r.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec rv" aria-labelledby="cv-proj">
+      <h2 id="cv-proj">Selected projects</h2>
+      <ol class="cv-body cv-list">
+        {projects.map(p => (
+          <li class="cv-item">
+            <div class="cv-row"><h3><a href={p.url} data-cur="open">{p.title}</a><span class="cv-type">{p.stack.join(', ')}</span></h3><span class="cv-when">{p.when}</span></div>
+            <p>{p.line} <span class="cv-links">{p.links.map((u, i) => <>{i > 0 && <span class="sep cv-alt" aria-hidden="true"></span>}<a href={u} class={i > 0 ? 'cv-alt' : undefined} target="_blank" rel="noopener" data-cur="open">{bare(u)}</a></>)}</span></p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec rv" aria-labelledby="cv-rec">
+      <h2 id="cv-rec">Recognition</h2>
+      <ul class="cv-body cv-list cv-tight">
+        <li><b>India Innovates 2026</b>: National Semi-Finalist, top 1,000 of 26,000+ entries, with SarkarSathi.</li>
+        <li><b>CBSE Regional Science Exhibition 2025–26</b>: exhibited the LiFi street-lamp mesh.</li>
+        <li><b>Published paper</b>: <a href="https://zenodo.org/records/18196407" target="_blank" rel="noopener" data-cur="open"><i>Object Commitment as a Diagnostic Pressure Point in Grounded Planning</i></a> (Zenodo, Jan 2026).</li>
+      </ul>
+    </section>
+
+    <section class="cv-sec rv" aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Skills</h2>
+      <dl class="cv-body cv-skills">
+        {SKILLS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+      </dl>
+    </section>
+
+    <section class="cv-sec rv" aria-labelledby="cv-write">
+      <h2 id="cv-write">Writing</h2>
+      <ul class="cv-body cv-list cv-tight">
+        {posts.map(p => <li><a href={p.url} data-cur="read">{p.title}</a><span class="sep" aria-hidden="true"></span><span class="cv-period">{p.dateLabel}</span></li>)}
+        <li class="cv-more">More at <a href={`${SITE}/blog/`} data-cur="read">{site}/blog</a></li>
+      </ul>
+    </section>
+  </article>
+</Page>

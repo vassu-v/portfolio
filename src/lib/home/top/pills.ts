@@ -24,7 +24,7 @@ export function initMail(): void {
 
 export function initResume(): void {
   const r = document.getElementById('resume')
-  if (r) r.onclick = e => { e.preventDefault(); toast('Résumé link goes here') }
+
 }
 
 /** Whole years since BIRTH, in the visitor's local calendar (as the old page did). */

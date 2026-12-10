@@ -16,13 +16,13 @@ stats:
   - { value: "0%", label: Platform fee }
   - { value: 10 min, label: From fork to deployed }
 images:
-  - src: /img/projects/buy4chai_live.png
+  - src: /img/projects/buy4chai_live.webp
     alt: Buy4Chai live supporter page showing the "Buy me a chai" checkout button and profile header
     caption: The live supporter page. Supporters pick an amount and check out without leaving it.
-  - src: /img/projects/buy4chai_readme.png
+  - src: /img/projects/buy4chai_readme.webp
     alt: Buy4Chai GitHub README with the project tagline, tech stack badges, and quick-start links
     caption: The README. Fork, add your keys, push to Vercel.
-  - src: /img/projects/buy4chai_community.png
+  - src: /img/projects/buy4chai_community.webp
     alt: Reddit and X posts from developers reacting positively to Buy4Chai after its launch
     caption: Developers reacting after the launch, on Reddit and X.
 featured: true

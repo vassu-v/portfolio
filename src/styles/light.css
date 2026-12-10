@@ -1,0 +1,102 @@
+/* Light theme. Owned by the light-theme pass; selectors use html[data-theme="light"] so they win over base/home/pages rules regardless of load order.
+   Model: a cool toned page (--page) with clearly whiter surfaces on top of it (--bg: pills, cards, chips, buttons),
+   ink-dark text, real borders, and a deep saturated green. Dark mode is untouched. */
+
+/* ---------- tokens ---------- */
+html[data-theme="light"]{
+  --page:#e5e8ec;            /* page background: cool grey, kills the glare */
+  --bg:#fcfdfd;              /* raised surfaces: pills, chips, buttons, inputs, inner cards */
+  --bg2:#eef1f4;             /* hover / inset inside surfaces */
+  --bg3:#dce1e7;
+  --text:#0c1116;            /* ink */
+  --text2:#38414b;           /* secondary: AAA on page and cards */
+  --text3:#59636e;           /* meta: AA on page and cards */
+  --line:rgba(16,26,38,.12);
+  --line2:rgba(16,26,38,.21);
+  --sh:rgba(16,26,38,.2);
+  --glass:rgba(252,253,253,.9);
+  --green:#0b7330;           /* deep, saturated: 4.9:1 on the page, 5.8:1 on cards */
+  --green-ink:#ffffff;
+  --g0:#dfe4e9;--g1:#9fd9ad;--g2:#45b464;--g3:#178a3c;--g4:#0a5a25;
+  --prose:#1b232c;
+  color-scheme:light;
+}
+
+/* ---------- page vs surface ---------- */
+html[data-theme="light"] body{background:var(--page)}
+html[data-theme="light"] .intro:not(.clear){background:var(--page)}
+html[data-theme="light"] .crt-grid{background:linear-gradient(90deg,var(--page) 4px,transparent 4px) 0 0/var(--c) var(--c),linear-gradient(var(--page) 4px,transparent 4px) 0 0/var(--c) var(--c)}
+@media (max-width:600px){html[data-theme="light"] header.lifted{background:color-mix(in srgb,var(--page) 78%,transparent)}}
+html[data-theme="light"] .lb{background:color-mix(in srgb,var(--page) 88%,transparent)}
+
+/* CRT field: a touch more present on the toned page; scanlines and vignette in cool ink, still calm */
+html[data-theme="light"] #crt{opacity:1}
+html[data-theme="light"] .crt-fx{background:repeating-linear-gradient(0deg,rgba(16,26,38,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 58%,rgba(16,26,38,.09) 100%)}
+
+/* ---------- header ---------- */
+html[data-theme="light"] .pill{border-color:var(--line2)}
+html[data-theme="light"] header.lifted .pill{box-shadow:0 1px 2px rgba(16,26,38,.06),0 10px 28px -10px var(--sh)}
+html[data-theme="light"] .pill.nav a[aria-current="page"]{background:var(--bg3)}
+
+/* ---------- buttons: surfaces with presence ---------- */
+html[data-theme="light"] .btn:not(.solid),
+html[data-theme="light"] .more-lk{background:var(--bg)}
+html[data-theme="light"] .btn:not(.solid):hover{border-color:var(--text)}
+html[data-theme="light"] .more-lk:hover{background:color-mix(in srgb,var(--green) 8%,var(--bg))}
+
+/* ---------- cards ---------- */
+html[data-theme="light"] .card,
+html[data-theme="light"] .hg,
+html[data-theme="light"] .vg,
+html[data-theme="light"] .sc,
+html[data-theme="light"] .stats,
+html[data-theme="light"] .hire,
+html[data-theme="light"] .extnote,
+html[data-theme="light"] .prose .note{border-color:var(--line2)}
+html[data-theme="light"] .card:hover,
+html[data-theme="light"] .sc:hover{border-color:color-mix(in srgb,var(--text) 38%,transparent)}
+html[data-theme="light"] .tool{border-color:var(--line2)}
+html[data-theme="light"] .tool.act{background:color-mix(in srgb,var(--green) 7%,var(--bg))}
+html[data-theme="light"] .big{background:color-mix(in srgb,var(--green) 4%,var(--bg))}
+html[data-theme="light"] .binfo small{color:var(--text2)}
+html[data-theme="light"] .hg-in{background:var(--bg2)}
+
+/* rows that sit on the page lift to the white surface on hover (dark lifts to bg2 the same way) */
+html[data-theme="light"] .row:hover,
+html[data-theme="light"] .list a:hover,
+html[data-theme="light"] .pr:hover,
+html[data-theme="light"] .projlink:hover,
+html[data-theme="light"] .pn a:hover{background:var(--bg)}
+html[data-theme="light"] .pn a{border-color:var(--line2)}
+
+/* ---------- experience branches: deeper versions of the fixed branch colours ---------- */
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [stroke="#a371f7"]{stroke:#7a3fd6}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [stroke="#f778ba"]{stroke:#c03a86}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [stroke="#58a6ff"]{stroke:#0a62c9}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [stroke="#e3b341"]{stroke:#9a6100}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [stroke="#39d353"]{stroke:#0b7330}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [fill="#a371f7"]{fill:#7a3fd6}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [fill="#f778ba"]{fill:#c03a86}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [fill="#58a6ff"]{fill:#0a62c9}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [fill="#e3b341"]{fill:#9a6100}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [fill="#39d353"]{fill:#0b7330}
+html[data-theme="light"] .hg-in .sw[style*="#a371f7"]{background:#7a3fd6!important}
+html[data-theme="light"] .hg-in .sw[style*="#f778ba"]{background:#c03a86!important}
+html[data-theme="light"] .hg-in .sw[style*="#58a6ff"]{background:#0a62c9!important}
+html[data-theme="light"] .hg-in .sw[style*="#e3b341"]{background:#9a6100!important}
+html[data-theme="light"] .hg-in .sw[style*="#39d353"]{background:#0b7330!important}
+
+/* ---------- blog / projects ---------- */
+html[data-theme="light"] .search,
+html[data-theme="light"] .seg,
+html[data-theme="light"] .mtoc{border-color:var(--line2)}
+html[data-theme="light"] .search:focus-within{border-color:var(--text2)}
+html[data-theme="light"] .hero img,
+html[data-theme="light"] .fig img,
+html[data-theme="light"] .hero.tall,
+html[data-theme="light"] .pr .th,
+html[data-theme="light"] .shot{border-color:var(--line2)}
+html[data-theme="light"] .px{opacity:.9}
+html[data-theme="light"] .prose code{background:var(--bg);border-color:var(--line2)}
+html[data-theme="light"] .prose .code pre{background:var(--bg)!important;border-color:var(--line2)}
+html[data-theme="light"] .pr mark{background:color-mix(in srgb,var(--green) 18%,transparent)}

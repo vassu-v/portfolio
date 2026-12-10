@@ -1,7 +1,7 @@
 ---
 title: Frameonate
 tagline: Feedback on the frame, not in the inbox.
-status: wip
+status: validating
 year: 2026
 period: Nov 2026
 stack: [TypeScript, React, Hono, Cloudflare Workers]
@@ -9,7 +9,7 @@ topics: [Video, Developer tools]
 links:
   live: https://frameonate.truckcoding.workers.dev
 featured: false
-order: 6
+order: 5
 ---
 
 Frame-accurate video review for editors and their clients. An editor uploads a cut and creates share links. A reviewer opens a link, types the 9-character code, and watches and annotates, with no account.

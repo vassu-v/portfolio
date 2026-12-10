@@ -12,8 +12,9 @@ stats:
   - { value: 1st, label: Hardware project I built }
   - { value: 2 mo, label: Built alongside school }
   - { value: 2 KB, label: Of RAM to work with }
-featured: true
-order: 5
+featured: false
+order: 3
+status: shipped
 ---
 
 ## The problem

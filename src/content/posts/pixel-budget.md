@@ -4,7 +4,7 @@ subtitle: My portfolio's first 3D room took 95 ms to draw one frame on my own la
 date: 2026-10-17
 category: Building
 tags: [three.js, performance, webgl, portfolio]
-hero: /img/blog/pixel-budget.jpg
+hero: /img/blog/pixel-budget.webp
 heroAlt: The 3D room from the old portfolio, a desk with a laptop, keyboard, lamp and phone under a corkboard of roles and photos
 featured: false
 keywords: [three.js performance integrated graphics, react three fiber slow on laptop, reduce draw calls three.js, pixel budget device pixel ratio, 3D portfolio performance, webgl quality tiers for weak devices, render on demand three.js]

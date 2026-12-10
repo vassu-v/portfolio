@@ -38,6 +38,8 @@ const bodyAttrs: Record<string, string> = { 'data-page': page, ...(softCrt ? { '
   <slot name="after" />
   <script>
     import { initPageShell } from '../lib/pages/shell'
+    import { initHire } from '../lib/hire'
     initPageShell()
+    initHire()
   </script>
 </Base>
