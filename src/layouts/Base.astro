@@ -30,7 +30,7 @@ interface Props {
   /** og:title when it should differ from the short tab title */
   ogTitle?: string
   description: string
-  /** canonical + Open Graph tags (blog/projects). The home page has none, like the old site. */
+  /** canonical + Open Graph tags: the link-preview card when the URL is shared (home, blog, projects) */
   og?: OpenGraph
   /** 'grid' on the home page, 'field' on blog/projects */
   crt: 'grid' | 'field'

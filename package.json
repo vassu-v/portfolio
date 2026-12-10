@@ -13,6 +13,7 @@
     "build:resume": "node scripts/build-resume.mjs",
     "images": "node scripts/optimize-images.mjs",
     "portrait": "node scripts/cut-portrait.mjs",
+    "og": "node scripts/og.mjs",
     "thumbs": "node scripts/thumbs.mjs"
   },
   "dependencies": {
