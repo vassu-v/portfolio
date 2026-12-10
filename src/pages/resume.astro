@@ -33,11 +33,12 @@ const PICKS: { slug: string; what: string; points: string[] }[] = [
     'National Top 1,000 of 26,000+ at India Innovates 2026, as sole technical lead of a 5-person team.',
   ] },
   { slug: 'lifi-network', what: 'Off-grid IR mesh on solar street lamps', points: [
-    'ESP8266 + IR nodes relay priority messages lamp to lamp with no grid or towers; stable multi-hop.',
+    'ESP8266 + IR nodes relay priority messages lamp to lamp with no grid or towers.',
+    '2 m+ IR range per hop; 6–7 nodes stable in live testing with hop-based routing.',
   ] },
   { slug: 'planning-research', what: 'Where AI agents’ planning breaks', points: [
     'Forcing agents to commit to an object before acting exposes brittle reasoning that high success rates hide.',
-    'Published as a preprint on Zenodo, January 2026; code under MIT.',
+    'Zenodo preprint, January 2026: 140+ views and 77 downloads in its first month.',
   ] },
   { slug: 'shoav', what: 'A bodyguard for web agents', points: [
     'MCP server: a real browser for AI agents, guarded against clickjacking, dark patterns and prompt injection.',
@@ -58,8 +59,11 @@ const EXPERIENCE: { org: string; role: string; when: string; points: string[] }[
     'First Youth Partner. Own the Antigravity Workflow, 4MQ’s content knowledge system; rewrote L3 chapters.',
     'Consultant, May – Aug 2026: cut tool sprawl in the content stack; advised on papers, pitch and site.',
   ] },
+  { org: 'AMPED Builder Convergence', role: 'Host & Initiator', when: 'Apr 2026 – Present', points: [
+    'Co-founding a national hackathon and project expo; designing submission workflows and judge sourcing.',
+  ] },
   { org: 'Bits&Bytes', role: 'Kolkata Fork Lead', when: 'Apr 2026 – Present', points: [
-    'Leading the Kolkata fork of a teen-led builder community that runs hackathons and ships real projects.',
+    'Grew the Kolkata fork of a teen-led builder community to 50+ members; core team and event pipeline.',
   ] },
   { org: 'Freelance', role: 'UI and landing pages', when: 'Mar 2026 – Present', points: [
     'Landing pages and UI systems built for lead conversion, on maintenance-based pricing.',
@@ -75,7 +79,7 @@ const EXPERIENCE: { org: string; role: string; when: string; points: string[] }[
 const AWARDS: [string, string][] = [
   ['India Innovates 2026', 'Top 1,000 of 26,000+'],
   ['Quantum Qubit ’25', '3rd place'],
-  ['ThinkStartup Youth Ideathon', 'National Top 500'],
+  ['ThinkStartup Youth Ideathon', 'Top 500 of 10,000+'],
   ['CBSE Regional Science Exhibition', '2025–26'],
   ['Google Cloud Arcade', 'Challenge Winner'],
   ['BCC&I National Online Quiz', 'Silver Medal'],
@@ -83,9 +87,10 @@ const AWARDS: [string, string][] = [
 
 const SKILLS: [string, string][] = [
   ['Languages', 'JavaScript, TypeScript, Python, C'],
-  ['Web', 'React, Node, FastAPI, Three.js, Razorpay / UPI'],
+  ['Web', 'React, Node, FastAPI, Three.js'],
   ['AI', 'LLM agents, MCP, Claude Code, Gemini'],
   ['Hardware', 'Arduino, ESP8266, IR mesh'],
+  ['Interests', 'Agent reasoning, disaster communication, behavioural economics'],
 ]
 ---
 <Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta, a builder from Kolkata: AI agents, web apps and embedded hardware."
@@ -102,15 +107,6 @@ const SKILLS: [string, string][] = [
       <p class="s-contact">{CONTACT.map(([href, text], i) => <>{i > 0 && <span class="dot" aria-hidden="true"> · </span>}<a href={href}>{text}</a></>)}</p>
     </div>
 
-    <section>
-      <h2>Projects</h2>
-      {projects.map(p => (
-        <div class="s-item">
-          <div class="s-row"><h3><b>{p.title}</b><span class="s-what">{p.what}</span></h3><span class="s-links">{p.links.map((u, i) => <>{i > 0 && <span class="dot" aria-hidden="true"> · </span>}<a href={u}>{bare(u)}</a></>)}</span></div>
-          <ul>{p.points.map(t => <li>{t}</li>)}</ul>
-        </div>
-      ))}
-    </section>
 
     <section>
       <h2>Experience</h2>
@@ -122,18 +118,26 @@ const SKILLS: [string, string][] = [
       ))}
     </section>
 
+    <section>
+      <h2>Projects</h2>
+      {projects.map(p => (
+        <div class="s-item">
+          <div class="s-row"><h3><b>{p.title}</b><span class="s-what">{p.what}</span></h3><span class="s-links">{p.links.map((u, i) => <>{i > 0 && <span class="dot" aria-hidden="true"> · </span>}<a href={u}>{bare(u)}</a></>)}</span></div>
+          <ul>{p.points.map(t => <li>{t}</li>)}</ul>
+        </div>
+      ))}
+    </section>
+
     <section class="s-split">
       <div>
         <h2>Awards</h2>
-        <ul class="s-awards">{AWARDS.map(([k, v]) => <li><b>{k}</b> <span>{v}</span></li>)}</ul>
-        <p class="s-paper">Preprint, Zenodo 2026: <a href="https://zenodo.org/records/18196407"><i>Object Commitment as a Diagnostic Pressure Point in Grounded Planning</i></a></p>
+        <ul class="s-awards">{AWARDS.map(([k, v]) => <li><b>{k}</b> <span>{v}</span></li>)}
+          <li><b><a href="https://zenodo.org/records/18196407" title="Object Commitment as a Diagnostic Pressure Point in Grounded Planning">Zenodo preprint, planning research</a></b> <span>Jan 2026</span></li></ul>
       </div>
       <div>
         <h2>Skills</h2>
         <dl class="s-skills">{SKILLS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
       </div>
     </section>
-
-    <p class="s-quote">“It is rare to encounter a mind as structurally rigorous and mission-driven as Shoryavardhaan’s.” <span class="by">Dr Richard Y Kim, Founder, 4MQ.org</span></p>
   </article>
 </Page>

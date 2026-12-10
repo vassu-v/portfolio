@@ -19,8 +19,8 @@
 .dot{margin:0 1pt;color:#9a9a9a}
 
 /* sections */
-.sheet section{margin-top:12pt}
-.sheet h2{font-size:10.5pt;font-weight:600;color:var(--acc);letter-spacing:-.005em;padding-bottom:3pt;margin-bottom:6pt;border-bottom:1px solid var(--rule)}
+.sheet section{margin-top:11pt}
+.sheet h2{font-size:10.5pt;font-weight:600;color:var(--ink);letter-spacing:-.005em;padding-bottom:3pt;margin-bottom:6pt;border-bottom:1px solid #9a9a9a}
 .s-item+.s-item{margin-top:6pt}
 .s-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10pt}
 .s-row h3{font-size:10.5pt;font-weight:400}
@@ -35,7 +35,7 @@
 .s-links a{color:var(--ink);border-bottom:.5pt solid var(--rule)}
 
 /* awards + skills side by side */
-.s-split{display:grid;grid-template-columns:1.2fr 1fr;gap:0 8mm}
+.s-split{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
 .s-awards li{display:flex;justify-content:space-between;gap:8pt;white-space:nowrap}
 .s-awards li+li{margin-top:1pt}
 .s-awards b{font-weight:500}
