@@ -4,6 +4,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { slugify, fmtDate, clip } from './text'
 import { imgSize, type Size } from './img-size'
+import { mediaUrl } from './media'
+import type { WorkItem, WorkLinkKind } from './home/work-item'
 import type { SiteFrontmatter, TocItem } from './markdown/rehype-site'
 
 const SHOW_DRAFTS = !!(import.meta.env.SHOW_DRAFTS || process.env.SHOW_DRAFTS)
@@ -75,6 +77,8 @@ export interface Project {
   images: ProjectImage[]
   featured: boolean
   order: number
+  /** shown on the home Work list (see content.config.ts) */
+  home: { order: number; side: string; links?: LinkKind[] } | null
   draft: boolean
   description: string
   html: string
@@ -84,7 +88,7 @@ export interface Project {
 
 function toPost(e: PostEntry): Post {
   const d = e.data, m = siteMeta(e)
-  const external = d.external
+  const external = d.external, hero = mediaUrl('posts', e.id, d.hero)
   return {
     entry: e, slug: e.id, url: `/blog/${e.id}/`,
     title: d.title, subtitle: d.subtitle,
@@ -92,7 +96,7 @@ function toPost(e: PostEntry): Post {
     date: d.date, precision: d.datePrecision, dateLabel: fmtDate(d.date, d.datePrecision),
     updated: d.updated ?? null,
     category: d.category, tags: d.tags,
-    hero: d.hero, heroAlt: d.heroAlt, heroCaption: d.heroCaption, heroSize: imgSize(d.hero),
+    hero, heroAlt: d.heroAlt, heroCaption: d.heroCaption, heroSize: imgSize(hero),
     draft: d.draft, featured: d.featured,
     external, platform: d.platform || (external ? new URL(external).hostname.replace(/^www\./, '') : null),
     project: d.project, keywords: d.keywords,
@@ -111,7 +115,8 @@ function toProject(e: ProjectEntry): Project {
     title: d.title, tagline: d.tagline, question: d.question,
     year: d.year, period: d.period, role: d.role, status: d.status, license: d.license,
     stack: d.stack, topics: d.topics, links, stats: d.stats,
-    images: d.images.map(im => { const s = imgSize(im.src); return { ...im, width: s?.w ?? null, height: s?.h ?? null } }),
+    images: d.images.map(im => { const src = mediaUrl('projects', e.id, im.src)!, s = imgSize(src); return { ...im, src, width: s?.w ?? null, height: s?.h ?? null } }),
+    home: d.home,
     featured: d.featured, order: d.order, draft: d.draft,
     description: d.description || d.tagline || clip(m.text),
     html: e.rendered?.html ?? '', toc: m.toc, text: m.text,
@@ -149,6 +154,15 @@ export function tagCounts(posts: Post[]): [string, number][] {
   const m = new Map<string, number>()
   posts.forEach(p => p.tags.forEach(t => m.set(t, (m.get(t) || 0) + 1)))
   return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+}
+
+/** The home Work rows: projects with a `home:` block, by home.order. */
+export async function getHomeWork(): Promise<WorkItem[]> {
+  return (await getProjects()).filter(p => p.home).sort((a, b) => a.home!.order - b.home!.order).map(p => ({
+    name: p.title, slug: p.slug, q: p.question, side: p.home!.side,
+    imgs: p.images.slice(0, 3).map(i => i.src),
+    links: LINKS.filter(([k]) => p.links[k] && (!p.home!.links || p.home!.links.includes(k))).map(([k]) => [k, p.links[k]!] as [WorkLinkKind, string]),
+  }))
 }
 
 export const tagUrl = (t: string) => `/blog/tags/${slugify(t)}/`

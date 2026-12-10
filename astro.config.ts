@@ -5,6 +5,7 @@ import { remarkDefinitionList, defListHastHandlers } from 'remark-definition-lis
 import { remarkContainers } from './src/lib/markdown/remark-containers'
 import { rehypeSite } from './src/lib/markdown/rehype-site'
 import { githubCache } from './src/integrations/github-cache'
+import { contentMedia } from './src/integrations/content-media'
 import { SITE } from './src/data/site'
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -14,7 +15,7 @@ export default defineConfig({
   build: { format: 'directory' },
   server: { port: 4321, host: 'localhost' },
   devToolbar: { enabled: false },
-  integrations: [sitemap(), githubCache()],
+  integrations: [contentMedia(), sitemap(), githubCache()],
   markdown: {
     // Same output as the old markdown-it setup: no smart quotes, GFM tables/footnotes,
     // `::: pull` / `::: note` containers, definition lists, heading anchors, figures, wrapped code.

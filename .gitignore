@@ -30,6 +30,8 @@ dist-ssr
 
 # Astro
 .astro/
+# web copies of content images, made at dev/build start (src/lib/media.ts)
+public/media/
 # screenshot diffs from scripts/compare.mjs
 .compare/
 dev.log

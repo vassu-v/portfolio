@@ -1,12 +1,12 @@
-// Machine mode: the same site as plain text lines. Projects come from WORK, writing from the posts
-// collection (serialised into #machine[data-posts] at build time); uptime is live.
+// Machine mode: the same site as plain text lines. Projects (the home Work rows) and the newest posts
+// are serialised into #machine[data-work] / [data-posts] at build time; uptime is live.
 import { BIRTH, EMAIL } from '../../../data/site'
-import { WORK } from '../../../data/work'
+import type { WorkItem } from '../work-item'
 
 /** [label "Mon YYYY", title, slug] */
 export type MachinePost = [string, string, string]
 
-export function machineText(posts: MachinePost[]): string[] {
+export function machineText(posts: MachinePost[], WORK: WorkItem[]): string[] {
   const PAD = matchMedia('(max-width:600px)').matches ? 12 : 18
   const d = Math.floor((Date.now() - +BIRTH) / 864e5).toLocaleString('en-IN')
   return [
@@ -34,5 +34,6 @@ export function machineText(posts: MachinePost[]): string[] {
 /** Fill #machine with staggered lines. */
 export function renderMachine(el: HTMLElement): void {
   const posts = JSON.parse(el.dataset.posts || '[]') as MachinePost[]
-  el.innerHTML = machineText(posts).map((l, i) => `<span class="ln" style="animation-delay:${Math.min(i, 40) * 22}ms">${l || '&nbsp;'}</span>`).join('')
+  const work = JSON.parse(el.dataset.work || '[]') as WorkItem[]
+  el.innerHTML = machineText(posts, work).map((l, i) => `<span class="ln" style="animation-delay:${Math.min(i, 40) * 22}ms">${l || '&nbsp;'}</span>`).join('')
 }

@@ -1,15 +1,16 @@
 // Home Work rows: a row click opens its case study (or its first link), and on fine pointers a fan
 // of up to three screenshots trails the cursor while a row is hovered. Owner: home-lower.
-import { WORK, WORK_IMG_BASE } from '../../../data/work'
+import type { WorkItem } from '../work-item'
 import { on } from '../../events'
 
 export function initWork(): void {
-  const rows = document.querySelectorAll<HTMLElement>('#rows .row')
+  const list = document.getElementById('rows')
+  if (!list) return
+  const WORK = JSON.parse(list.dataset.work || '[]') as WorkItem[]
+  const rows = list.querySelectorAll<HTMLElement>('.row')
   rows.forEach(r => r.addEventListener('click', e => {
     if ((e.target as Element).closest('a')) return
-    const p = WORK[+r.dataset.p!]
-    if (p.slug) location.href = `/projects/${p.slug}/`
-    else window.open(p.links[0][1], '_blank')
+    location.href = `/projects/${WORK[+r.dataset.p!]!.slug}/`
   }))
 
   const fan = document.getElementById('fan')
@@ -29,9 +30,9 @@ export function initWork(): void {
     ;[...fan.children].forEach(im => { (im as HTMLElement).style.transform = 'scale(.7)' })
   }
   const show = (i: number) => {
-    const p = WORK[i]
+    const p = WORK[i]!
     if (!p.imgs.length) return hide()
-    fan.innerHTML = p.imgs.slice(0, 3).map(s => `<img src="${WORK_IMG_BASE}${s}" alt="">`).join('')
+    fan.innerHTML = p.imgs.slice(0, 3).map(s => `<img src="${s}" alt="">`).join('')
     const n = fan.children.length
     requestAnimationFrame(() => {
       fan.classList.add('on')

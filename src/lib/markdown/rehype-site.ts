@@ -15,6 +15,7 @@ import { visit, SKIP } from 'unist-util-visit'
 import { h } from 'hastscript'
 import { slugify } from '../text'
 import { imgSize } from '../img-size'
+import { mediaUrl, ownerOf } from '../media'
 import { SITE } from '../../data/site'
 
 export interface TocItem { id: string; text: string; level: 2 | 3 }
@@ -71,7 +72,8 @@ export const rehypeSite: Plugin<[], Root> = () => (tree, file) => {
     }
 
     if (node.tagName === 'img') {
-      const src = String(node.properties.src ?? '')
+      const own = ownerOf(file.path), raw = String(node.properties.src ?? '')
+      const src = own ? mediaUrl(own.kind, own.slug, decodeURI(raw))! : raw
       const s = imgSize(src)
       const { alt } = node.properties
       node.properties = { src, alt: alt ?? '', ...(s ? { width: s.w, height: s.h } : {}), loading: 'lazy', decoding: 'async' }

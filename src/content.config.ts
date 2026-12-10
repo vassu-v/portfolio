@@ -1,6 +1,6 @@
-// Content collections: the blog (src/content/posts) and the case studies (src/content/projects).
-// Schemas mirror every frontmatter field the old scripts/build-content.mjs read.
-// A file named `_something.md` is ignored. A `slug:` field overrides the file name.
+// Content collections: one folder per item. content/posts/<slug>/post.md and
+// content/projects/<slug>/project.md, with that item's images in the same folder (see lib/media.ts).
+// The folder name is the URL slug. A folder named `_something` is ignored.
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
@@ -13,9 +13,11 @@ const isoDate = z.preprocess(
   z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
 )
 const str = z.preprocess(v => (v == null ? v : String(v)), z.string())
+/** content/posts/<slug>/post.md -> "<slug>" */
+const folderId = ({ entry }: { entry: string }): string => entry.split('/')[0]!
 
 const posts = defineCollection({
-  loader: glob({ base: './src/content/posts', pattern: '**/[^_]*.md' }),
+  loader: glob({ base: './content/posts', pattern: '[^_]*/post.md', generateId: folderId }),
   schema: z.object({
     title: str,
     subtitle: str.default(''),
@@ -47,7 +49,7 @@ const posts = defineCollection({
 })
 
 const projects = defineCollection({
-  loader: glob({ base: './src/content/projects', pattern: '**/[^_]*.md' }),
+  loader: glob({ base: './content/projects', pattern: '[^_]*/project.md', generateId: folderId }),
   schema: z.object({
     title: str,
     tagline: str.default(''),
@@ -67,6 +69,13 @@ const projects = defineCollection({
     order: z.number().default(99),
     draft: z.boolean().default(false),
     description: str.optional(),
+    /** on the home page's Work list: position (1 = first), the small grey side note, and which
+     *  links to show there (default: all of `links`). The hover fan shows the first three `images`. */
+    home: z.object({
+      order: z.number().int().positive(),
+      side: str.default(''),
+      links: z.array(z.enum(['live', 'source', 'paper'])).optional(),
+    }).nullable().default(null),
   }),
 })
 

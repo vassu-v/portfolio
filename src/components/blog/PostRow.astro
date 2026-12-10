@@ -3,14 +3,14 @@
 // plus the phone thumbnail. data-* attributes feed the index filters and the hover peek.
 import Icon from '../icons/Icon.astro'
 import { slugify, type Post } from '../../lib/content'
-import { existsSync } from 'node:fs'
+import { thumbUrl } from '../../lib/media'
 
 interface Props { post: Post }
 const { post: p } = Astro.props
 const search = [p.title, p.subtitle, p.category, ...p.tags, ...p.keywords].join(' ').toLowerCase()
 const hs = p.heroSize
-// phone thumbnail: the 144px copy from `npm run thumbs` when there is one, else the full image
-const th = p.hero?.startsWith('/img/blog/') && existsSync('public' + p.hero.replace('/img/blog/', '/img/blog/th/')) ? p.hero.replace('/img/blog/', '/img/blog/th/') : p.hero
+// phone thumbnail: the 144px square copy lib/media.ts makes next to every content image
+const th = thumbUrl(p.hero)
 ---
 <li><a class="pr" href={p.url} data-cur="read" data-cat={slugify(p.category)} data-tags={p.tags.map(slugify).join(' ')} data-slug={p.slug} data-s={search} data-hero={p.hero ?? undefined} data-ar={p.hero && hs ? (hs.w / hs.h).toFixed(3) : undefined}>
     <span class="d">{p.dateLabel}</span>

@@ -23,7 +23,7 @@ export const HIGHLIGHTS: Highlight[] = [
     k: 'india-innovates', meta: 'India Innovates · Mar 2026', title: 'National semi-finalist',
     desc: 'SarkarSathi, an AI co-pilot for municipal accountability. Sole technical lead on a 5-person remote team, built during board exams. Showcased nationally and covered by the press.',
     stat: 'Top 1,000 of 26,000+', span: 2, href: '/projects/sarkarsathi/',
-    img: { src: '/img/projects/sarkarsathi_cm.webp', alt: 'Officials watching a SarkarSathi demo at India Innovates 2026' },
+    img: { src: '/media/projects/sarkarsathi/sarkarsathi_cm.webp', alt: 'Officials watching a SarkarSathi demo at India Innovates 2026' },
   },
   {
     k: 'qubit', meta: "Quantum Qubit '25 · Aug 2025", title: '3rd place, E-Bot Genesis',
@@ -34,7 +34,7 @@ export const HIGHLIGHTS: Highlight[] = [
     k: 'paper', meta: 'Zenodo · Jan 2026', title: 'Published research preprint',
     desc: 'Object commitment as a diagnostic pressure point in grounded planning: where high success rates hide brittle reasoning.',
     href: 'https://zenodo.org/records/18196407',
-    img: { src: '/img/projects/preprint.webp', alt: 'Title page of the research preprint' },
+    img: { src: '/media/projects/planning-research/preprint.webp', alt: 'Title page of the research preprint' },
   },
   {
     k: 'rec', meta: 'Recommendation · Feb 2026', title: '', desc: '', span: 2,
