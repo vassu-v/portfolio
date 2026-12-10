@@ -20,3 +20,8 @@ initVGraph()
 initWork()
 initHomeShell()
 initHire()
+
+// Looping decorations (Stack visuals, the live dot, the HEAD dot) pause while their section is off
+// screen, so a phone isn't animating things nobody can see (.idle in home.css).
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)))
+document.querySelectorAll('.c-stack,#now,#hg,#vg').forEach(el => io.observe(el))

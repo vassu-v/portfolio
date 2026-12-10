@@ -157,7 +157,7 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .sel .box{position:absolute;inset:0;border:1.5px dashed currentColor;animation:sel 3.51s var(--ease) infinite;transform-origin:0 0;transform:scale(.6)}
 .sel .cu{position:absolute;left:18px;top:10px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid currentColor;transform:rotate(-30deg);animation:curm 3.51s var(--ease) infinite}
 @keyframes sel{0%,10%{transform:scale(0)}50%,90%{transform:scale(1)}}
-@keyframes curm{0%,10%{left:-4px;top:-4px}50%,90%{left:30px;top:18px}}
+@keyframes curm{0%,10%{transform:translate(-22px,-14px) rotate(-30deg)}50%,90%{transform:translate(12px,8px) rotate(-30deg)}}
 .typing{display:flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;animation:ty 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes ty{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
@@ -206,6 +206,8 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 #hgsvg .ago{font:400 11.5px var(--sans);fill:var(--text3)}
 #hgsvg .cm{transition:opacity .3s}
 @keyframes headp{50%{opacity:.4}}
+/* lib/home/main.ts adds .idle to looping sections that are off screen */
+.idle,.idle *,.idle ::after{animation-play-state:paused!important}
 .hg-scroll{position:relative}
 .headdot{position:absolute;border-radius:50%;background:var(--green);pointer-events:none;animation:headp 2s infinite}
 #hgsvg .headlbl{font:500 11px var(--mono);fill:var(--text3)}

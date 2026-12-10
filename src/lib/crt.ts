@@ -14,7 +14,7 @@ export function initGridCrt(reduce: boolean): void {
   const grid = document.querySelector<HTMLElement>('.crt-grid')
   const cx = cv?.getContext('2d')
   if (!cv || !grid || !cx) return
-  let C = 36, cols = 0, rows = 0, img: ImageData | null = null, cmx = -1e4, cmy = -1e4, last = 0, vis = !document.hidden, raf = 0
+  let C = 36, cols = 0, rows = 0, img: ImageData | null = null, cmx = -1e4, cmy = -1e4, vis = !document.hidden, raf = 0
   const seed = seedField()
   const size = () => {
     C = innerWidth < 600 ? 26 : 36; cols = Math.ceil(innerWidth / C); rows = Math.ceil(innerHeight / C)
@@ -38,13 +38,16 @@ export function initGridCrt(reduce: boolean): void {
     }
     cx!.putImageData(img, 0, 0)
   }
+  // ~8 fps: wake up once per frame we actually draw (a timer, then a rAF to paint), instead of a
+  // rAF every display frame that mostly does nothing; phones keep the main thread idle between draws
+  let timer = 0
   function frame(now: number) {
     raf = 0
     if (!vis) return
-    if (now - last >= 125) { last = now; draw(now) }
-    if (!reduce) raf = requestAnimationFrame(frame)
+    draw(now)
+    if (!reduce) timer = window.setTimeout(() => { timer = 0; raf = requestAnimationFrame(frame) }, 125)
   }
-  const start = () => { if (!raf && vis) raf = requestAnimationFrame(frame) }
+  const start = () => { if (!raf && !timer && vis) raf = requestAnimationFrame(frame) }
   addEventListener('resize', size); size()
   document.addEventListener('visibilitychange', () => { vis = !document.hidden; start() })
   addEventListener('pointermove', e => { cmx = e.clientX; cmy = e.clientY; if (reduce) draw(performance.now()) }, { passive: true })
@@ -57,7 +60,7 @@ export function initFieldCrt(reduce: boolean): void {
   const cx = cv?.getContext('2d')
   if (!cv || !cx) return
   const d = document.documentElement, soft = document.body.dataset.crt === 'soft'
-  let W = 0, H = 0, cols = 0, rows = 0, CELL = 36, cmx = -1e4, cmy = -1e4, last = 0, vis = !document.hidden, drawn = false
+  let W = 0, H = 0, cols = 0, rows = 0, CELL = 36, cmx = -1e4, cmy = -1e4, vis = !document.hidden, drawn = false
   const size = () => {
     const dpr = Math.min(2, devicePixelRatio || 1); CELL = innerWidth < 600 ? 26 : 36; W = innerWidth; H = innerHeight
     cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); drawn = false
@@ -67,12 +70,14 @@ export function initFieldCrt(reduce: boolean): void {
   const seed = seedField()
   // reading pages: the field sits behind the title and dims away once you're reading
   const fade = () => (soft ? clamp(1 - scrollY / (innerHeight * .75), .0, 1) : 1)
+  // ~20 fps on a timer (see initGridCrt); hidden tabs just skip the draw
+  const next = () => setTimeout(() => requestAnimationFrame(frame), 50)
   function frame(now: number) {
-    requestAnimationFrame(frame)
-    if (!vis || (reduce && drawn) || now - last < 50) return
+    next()
+    if (!vis || (reduce && drawn)) return
     const k = fade(); cv!.style.opacity = soft ? String(k * (d.dataset.theme === 'light' ? .55 : .9)) : ''
-    if (soft && k <= .01) { if (drawn) { cx!.clearRect(0, 0, W, H); drawn = false } last = now; return }
-    last = now; drawn = true
+    if (soft && k <= .01) { if (drawn) { cx!.clearRect(0, 0, W, H); drawn = false } return }
+    drawn = true
     const t = now / 1000, light = d.dataset.theme === 'light'
     cx!.clearRect(0, 0, W, H)
     const g = light ? '11,115,48' : '57,211,83', maxA = light ? .2 : .22, sc = scrollY * .008
