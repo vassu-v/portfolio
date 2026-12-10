@@ -1,4 +1,4 @@
-// Runs syncMedia() before dev and build (paths and naming: src/lib/media.ts), so images dropped into
+// Checks the content, then runs syncMedia(), before dev and build (paths and naming: src/lib/media.ts), so images dropped into
 // a post's or project's folder are on the site without any extra command. In dev it also watches
 // content/ and re-syncs when an image is added or changed.
 import type { AstroIntegration } from 'astro'
@@ -6,6 +6,8 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync, watch } from 'nod
 import { join, parse } from 'node:path'
 import sharp from 'sharp'
 import { CONTENT_DIR, IMAGE_EXT, MEDIA_DIR, type Kind } from '../lib/media'
+// plain JS so it also runs on its own: npm run check:content
+import { checkContent } from '../../scripts/content-check.mjs'
 
 const MAX_W = 1600
 
@@ -46,6 +48,11 @@ export function contentMedia(): AstroIntegration {
     name: 'content-media',
     hooks: {
       'astro:config:setup': async ({ command, logger }) => {
+        // the content rules (scripts/content-check.mjs): errors stop a build, dev only reports them
+        const { errors, warnings } = checkContent()
+        warnings.forEach(w => logger.warn(w))
+        errors.forEach(e => logger.error(e))
+        if (errors.length && command === 'build') throw new Error(`${errors.length} content error(s), see above. Fix them (or run npm run check:content).`)
         const n = await syncMedia(m => logger.debug(m))
         logger.info(`${n} image(s) converted into public/media`)
         if (command !== 'dev') return

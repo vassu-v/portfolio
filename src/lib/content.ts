@@ -8,7 +8,8 @@ import { mediaUrl } from './media'
 import type { WorkItem, WorkLinkKind } from './home/work-item'
 import type { SiteFrontmatter, TocItem } from './markdown/rehype-site'
 
-const SHOW_DRAFTS = !!(import.meta.env.SHOW_DRAFTS || process.env.SHOW_DRAFTS)
+// drafts show in `npm run dev` (and with SHOW_DRAFTS=1), never in a production build
+const SHOW_DRAFTS = !!(import.meta.env.DEV || import.meta.env.SHOW_DRAFTS || process.env.SHOW_DRAFTS)
 
 export type PostEntry = CollectionEntry<'posts'>
 export type ProjectEntry = CollectionEntry<'projects'>

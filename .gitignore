@@ -35,3 +35,5 @@ public/media/
 # screenshot diffs from scripts/compare.mjs
 .compare/
 dev.log
+# private banned terms for scripts/content-check.mjs (one per line)
+content/.banned

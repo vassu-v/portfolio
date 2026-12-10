@@ -1,0 +1,9 @@
+// Cloudflare preview (Workers static assets). Deploys dist/ after `npm run build`.
+// Build on push: Cloudflare dashboard > Workers & Pages > shoryavardhaan-redesign > Settings > Build,
+// connect github.com/vassu-v/portfolio, branch astro-migration,
+// build command `npm run build`, deploy command `npx wrangler deploy`.
+{
+  "name": "shoryavardhaan-redesign",
+  "compatibility_date": "2026-11-04",
+  "assets": { "directory": "./dist" }
+}
