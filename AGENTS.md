@@ -7,5 +7,5 @@ commit that touches `content/`, run `npm run check:content` and fix every error 
 hand-edit `public/media/` (generated) and never hand-write a list of projects or posts anywhere: the
 pages read the content folders.
 
-Never push to or merge into `main`. Never push without the owner's explicit go-ahead. No co-author
+`main` is the live site (Vercel). Never push without the owner's explicit go-ahead. No co-author
 trailers in commits.

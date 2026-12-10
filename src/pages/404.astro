@@ -1,0 +1,14 @@
+---
+// 404: a plain page in the site's shell, with the ways back.
+import Page from '../layouts/Page.astro'
+import { AUTHOR } from '../data/site'
+---
+<Page title={`Not found · ${AUTHOR}`} description="This page doesn't exist." path="/404/" page="blog-list">
+  <meta slot="head" name="robots" content="noindex">
+  <div class="wrap">
+    <section class="ph">
+      <h1 class="rv">Nothing here.</h1>
+      <p class="sub rv">The page moved or never existed. Try <a href="/">the home page</a>, <a href="/projects/">projects</a> or <a href="/blog/">writing</a>.</p>
+    </section>
+  </div>
+</Page>
