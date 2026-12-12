@@ -12,5 +12,5 @@ export const TOOLS: Record<ToolKey, Tool> = {
 /** [data-t, label] in display order */
 export const CHIPS: [string, string][] = [
   ['javascript', 'javascript'], ['react', 'react'], ['python', 'python'], ['node', 'node'], ['three.js', 'three.js'], ['vercel', 'vercel'],
-  ['razorpay', 'razorpay / upi'], ['arduino', 'arduino'], ['embedded', 'embedded c'], ['llm', 'llm agents'], ['claude', 'claude code'], ['git', 'git'],
+  ['arduino', 'arduino'], ['embedded', 'embedded c'], ['llm', 'llm agents'], ['claude', 'claude code'],
 ]
