@@ -4,7 +4,9 @@ export const AUTHOR = 'Shoryavardhaan'
 /** the short name used in browser-tab titles, so they stay readable instead of getting cut */
 export const SHORT = 'Shorya'
 export const EMAIL = 'hello@shoryavardhaan.com'
-export const CAL = 'https://cal.com/shoryavardhaan/30min?overlayCalendar=true'
+/** The cal.com profile with every meeting type; CAL_30 is the 30-minute one (only where a button says 30 min). */
+export const CAL = 'https://cal.com/shoryavardhaan'
+export const CAL_30 = 'https://cal.com/shoryavardhaan/30min?overlayCalendar=true'
 export const GITHUB_USER = 'vassu-v'
 /** Birth moment, used by the days counter, the age in the bio and machine mode's uptime. */
 export const BIRTH = new Date('2009-09-02T00:00:00+05:30')

@@ -83,7 +83,7 @@ export async function getDossier(): Promise<Dossier> {
     person: {
       name: FULL_NAME, goesBy: SHORT, alsoWritten: AUTHOR, role: 'Student developer (builder): AI agents, web apps, embedded hardware',
       based: 'Kolkata, West Bengal, India', age, buildingSince: 'age 14', yearsBuilding: Math.max(1, age - 14),
-      status: 'Open for freelance work (landing pages, web apps, AI tools, hardware prototypes)',
+      status: 'Open for roles and freelance work (AI systems, internal tools, UI, web apps, hardware prototypes)',
       email: EMAIL, bookACall: CAL, site: SITE + '/', github: `https://github.com/${GITHUB_USER}`, profiles: SAME_AS,
     },
     hero: plain(about.hero),
