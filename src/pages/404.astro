@@ -1,7 +1,8 @@
 ---
-// 404: a giant "4 ◯ 4" where the 0 is the site's green orb. The ↗ on it turns to watch the cursor
-// (it wanders on its own on touch screens); clicking the orb rolls you home with the orb transition
-// (lib/orb.ts, it's a link with an .arw). Under it: the address that missed, and a search over every
+// 404: a giant "4 ◯ 4" where the 0 is the site's green orb (the 4s light up green on hover). The ↗
+// is drawn on the ball's surface (a canvas, projected onto the sphere so it bends over the curve)
+// and turns to watch the cursor; it wanders on its own on touch screens. Clicking the orb rolls you
+// home with the orb transition (lib/orb.ts; the link holds an invisible .arw for it to start from). Under it: the address that missed, and a search over every
 // page, post and project, already filled in from that address, showing the three closest matches.
 import Page from '../layouts/Page.astro'
 import Icon from '../components/icons/Icon.astro'
@@ -24,12 +25,13 @@ const ITEMS: Item[] = [
   <meta slot="head" name="robots" content="noindex">
   <div class="wrap nf">
     <h1 class="nf-big" aria-label="404">
-      <span aria-hidden="true">4</span>
+      <span class="f" aria-hidden="true">4</span>
       <a class="nf-orb" id="nfOrb" href="/" aria-label="Back home" data-cur="take me home">
         <span class="nf-hl"></span>
-        <span class="nf-face" id="nfFace"><Icon name="arw" /></span>
+        <canvas class="nf-cv" id="nfCv" aria-hidden="true"></canvas>
+        <span class="nf-face"><Icon name="arw" /></span>
       </a>
-      <span aria-hidden="true">4</span>
+      <span class="f" aria-hidden="true">4</span>
     </h1>
     <p class="nf-req"><span class="g">GET</span> <span id="nfPath">/this-page</span> <span class="c">→</span> <b>404</b></p>
     <p class="nf-h">This link pointed nowhere.</p>
@@ -80,39 +82,102 @@ const ITEMS: Item[] = [
   }
   const arrow = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
   const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+  // keyed: rows that stay don't move, new ones ease in, and the list's height glides to fit
+  const rows = new Map<string, HTMLLIElement>()
+  const row = ([u, t, k, ab]: Item) => {
+    const li = document.createElement('li')
+    li.innerHTML = `<a href="${esc(u)}" data-cur="go"><span class="k">${esc(k)}</span><span class="t">${esc(t)}${ab ? `<span class="a">${esc(ab)}</span>` : ''}</span>${arrow}</a>`
+    return li
+  }
+  let first = true
   const render = () => {
     const query = q.value
     let top = ITEMS.map(it => [score(query, it), it] as const).filter(([s]) => s > .5).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, it]) => it)
     if (!top.length) top = ITEMS.slice(0, 3) // nothing close: the main ways back
-    list.innerHTML = top.map(([u, t, k, a]) =>
-      `<li><a href="${esc(u)}" data-cur="go"><span class="k">${esc(k)}</span><span class="t">${esc(t)}${a ? `<span class="a">${esc(a)}</span>` : ''}</span>${arrow}</a></li>`).join('')
+    const h0 = list.offsetHeight
+    const keep = new Set(top.map(it => it[0]))
+    rows.forEach((li, u) => { if (!keep.has(u)) { li.remove(); rows.delete(u) } })
+    top.forEach((it, i) => {
+      let li = rows.get(it[0])
+      const fresh = !li
+      if (!li) { li = row(it); rows.set(it[0], li) }
+      if (list.children[i] !== li) list.insertBefore(li, list.children[i] ?? null)
+      if (fresh && !first && !reduce) li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })
+    })
+    const h1 = list.offsetHeight
+    if (!first && !reduce && h0 !== h1) list.animate({ height: [`${h0}px`, `${h1}px`] }, { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' })
+    first = false
   }
+  const reduce = prefersReducedMotion()
   q.value = norm(path.replace(/\/(blog|projects)\//, '/'))
   render()
   q.addEventListener('input', render)
 
-  // ---- the orb's arrow watches the cursor ----
-  const orb = document.getElementById('nfOrb')!, face = document.getElementById('nfFace')!
-  const reduce = prefersReducedMotion()
-  let tx = 0, ty = 0, ax = 0, ay = 0, idle = !matchMedia('(hover:hover) and (pointer:fine)').matches
+  // ---- the ↗ on the orb, drawn onto the sphere, watching the cursor ----
+  // The arrow's strokes are points on the ball (orthographic projection). Facing the cursor means
+  // rolling the ball so the arrow moves from the front toward that side: it bends over the curve and
+  // thins and fades toward the rim, like paint on a turning ball.
+  const orb = document.getElementById('nfOrb')!, cv = document.getElementById('nfCv') as HTMLCanvasElement
+  const ctx = cv.getContext('2d')!
+  // the ↗ from the icon (24-unit box, centre 12,12), as two strokes
+  const STROKES: [number, number][][] = [[[7, 17], [17, 7]], [[8, 7], [17, 7], [17, 16]]]
+  const SPAN = .085 // radians per icon unit: the arrow covers about 50° of the ball
+  let tx = 0, ty = 0, ax = 0, ay = -1, idle = !matchMedia('(hover:hover) and (pointer:fine)').matches
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return
     idle = false
     const r = orb.getBoundingClientRect()
     tx = e.clientX - (r.left + r.width / 2); ty = e.clientY - (r.top + r.height / 2)
   }, { passive: true })
-  const R = () => orb.offsetWidth / 2
-  const loop = (now: number) => {
-    if (idle) { tx = Math.cos(now / 1700) * 300; ty = Math.sin(now / 1300) * 160 }
-    ax += (tx - ax) * .12; ay += (ty - ay) * .12
-    const d = Math.hypot(ax, ay), ang = Math.atan2(ay, ax) * 180 / Math.PI
-    // slide toward the cursor over the curve, foreshortening as it nears the edge
-    const k = Math.min(d / 600, 1), off = R() * .38 * k, tilt = 50 * k
-    const ux = d ? ax / d : 0, uy = d ? ay / d : 0
-    face.style.transform = `translate(${ux * off}px,${uy * off}px) rotate3d(${-uy},${ux},0,${tilt}deg) rotate(${ang + 45}deg)`
-    if (!reduce) requestAnimationFrame(loop)
+  const size = () => {
+    const d = orb.offsetWidth, dpr = Math.min(devicePixelRatio || 1, 2)
+    cv.width = cv.height = Math.round(d * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   }
-  if (reduce) { face.style.transform = 'none' } else requestAnimationFrame(loop)
+  size(); addEventListener('resize', size)
+  const draw = () => {
+    const d = orb.offsetWidth, R = d / 2
+    ctx.clearRect(0, 0, d, d)
+    const dist = Math.hypot(ax, ay), phi = Math.atan2(ay, ax)
+    const theta = Math.min(dist / 500, 1) * .95 // how far round the ball it has rolled
+    const rot = phi + Math.PI / 4 // turn the ↗ (which points at -45°) to point at the cursor
+    const cr = Math.cos(rot), sr = Math.sin(rot)
+    const ct = Math.cos(theta), st = Math.sin(theta), cp = Math.cos(phi), sp = Math.sin(phi)
+    // Rodrigues rotation about k = (-sin φ, cos φ, 0) by θ
+    const kx = -sp, ky = cp
+    const turn = (x: number, y: number, z: number): [number, number, number] => {
+      const dot = kx * x + ky * y
+      const cx = ky * z, cy = -kx * z, cz = kx * y - ky * x
+      return [x * ct + cx * st + kx * dot * (1 - ct), y * ct + cy * st + ky * dot * (1 - ct), z * ct + cz * st]
+    }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+    ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = R * .06; ctx.shadowOffsetY = R * .03
+    for (const st0 of STROKES) {
+      for (let s = 0; s < st0.length - 1; s++) {
+        const [x0, y0] = st0[s]!, [x1, y1] = st0[s + 1]!
+        const N = 14
+        let prev: [number, number, number] | null = null
+        for (let i = 0; i <= N; i++) {
+          const ux = (x0 + (x1 - x0) * i / N - 12) * SPAN, uy = (y0 + (y1 - y0) * i / N - 12) * SPAN
+          const a = ux * cr - uy * sr, b = ux * sr + uy * cr // in-plane turn
+          const p = turn(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b))
+          if (prev && p[2] > 0 && prev[2] > 0) {
+            const z = (p[2] + prev[2]) / 2
+            ctx.strokeStyle = `rgba(255,255,255,${Math.min(1, z * 2.4)})`
+            ctx.lineWidth = R * .075 * (.3 + .7 * z)
+            ctx.beginPath(); ctx.moveTo(R + prev[0] * R, R + prev[1] * R); ctx.lineTo(R + p[0] * R, R + p[1] * R); ctx.stroke()
+          }
+          prev = p
+        }
+      }
+    }
+  }
+  const loop = (now: number) => {
+    if (idle) { tx = Math.cos(now / 1700) * 380; ty = Math.sin(now / 1300) * 220 }
+    ax += (tx - ax) * .1; ay += (ty - ay) * .1
+    draw()
+    requestAnimationFrame(loop)
+  }
+  if (reduce) draw(); else requestAnimationFrame(loop)
 </script>
 
 <style>
@@ -123,8 +188,12 @@ const ITEMS: Item[] = [
     box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset -12px -16px 30px rgba(0,0,0,.22);transition:scale .5s var(--ease)}
   .nf-orb:hover{scale:1.04}
   .nf-hl{position:absolute;left:20%;top:13%;width:34%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);transform:rotate(-24deg);pointer-events:none}
-  .nf-face{position:absolute;left:50%;top:50%;width:.26em;height:.26em;margin:-.13em 0 0 -.13em;color:#fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));will-change:transform}
-  .nf-face :global(.arw){display:block;width:100%;height:100%;transition:none;transform:none!important}
+  .nf-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  /* invisible: only where the orb transition starts from */
+  .nf-face{position:absolute;left:50%;top:50%;width:.3em;height:.3em;margin:-.15em 0 0 -.15em;opacity:0}
+  .nf-face :global(.arw){display:block;width:100%;height:100%}
+  .nf-big .f{transition:color .6s ease,text-shadow .6s ease}
+  .nf-big:hover .f{color:color-mix(in srgb,var(--green) 75%,transparent);text-shadow:0 0 .18em color-mix(in srgb,var(--green) 55%,transparent);transition-duration:.35s}
   .nf-req{margin-top:40px;font-family:var(--mono);font-size:14px;color:var(--text2);overflow-wrap:anywhere}
   .nf-req b{color:var(--text);font-weight:500}
   .nf-req .g{color:var(--green)}.nf-req .c{color:var(--text3)}
