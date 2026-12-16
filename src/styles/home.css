@@ -195,6 +195,7 @@ footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);disp
 .site-ft .fl{display:flex;gap:18px}
 .site-ft a{color:var(--text2);transition:color .2s}
 .site-ft a:hover{color:var(--green)}
+.site-ft .pv{flex-basis:100%;margin-top:6px;font-size:12.5px}
 
 /* ---------- experience: relative git graph ---------- */
 .hg{border:1px solid var(--line2);border-radius:16px;background:var(--glass);padding:14px 18px}

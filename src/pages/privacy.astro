@@ -1,0 +1,26 @@
+---
+// /privacy/: what the site measures and how (Microsoft Clarity, Cloudflare Web Analytics). Linked from
+// the footer on every page. Keep it in step with the Clarity tag in layouts/Base.astro.
+import Page from '../layouts/Page.astro'
+import { AUTHOR, EMAIL } from '../data/site'
+---
+<Page title={`Privacy · ${AUTHOR}`} description="How shoryavardhaan.com measures visits: Microsoft Clarity (heatmaps, session recordings) and Cloudflare Web Analytics. No ads, nothing sold." path="/privacy/" page="blog-list">
+  <div class="wrap pvp">
+    <h1>Privacy</h1>
+    <div class="prose">
+      <p>This is a personal site. There are no ads and no accounts, and nothing about you is sold. I use two tools to see how people use it, so I can make it better.</p>
+      <h2>Microsoft Clarity</h2>
+      <p><a href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Clarity</a> records how visitors move through the site: clicks, scrolling and pointer movement. It turns that into heatmaps and session recordings. It only starts once you first scroll, move the pointer, tap or press a key, and it masks sensitive text by default. It sets cookies to tell visits apart. Microsoft's own privacy statement covers how Clarity handles the data.</p>
+      <h2>Cloudflare Web Analytics</h2>
+      <p>The site is hosted on Cloudflare, which counts page views and load times with <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Web Analytics</a>. It doesn't use cookies.</p>
+      <h2>Opting out</h2>
+      <p>Any content blocker stops both, and the whole site still works without them. If you'd like a recording of your visit removed, or have a question, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .pvp{max-width:728px;padding-top:120px}
+  .pvp h1{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin-bottom:28px}
+  @media (max-width:600px){.pvp{padding-top:96px}.pvp h1{font-size:32px}}
+</style>

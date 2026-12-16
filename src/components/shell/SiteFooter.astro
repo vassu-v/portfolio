@@ -1,6 +1,6 @@
 ---
 // The footer on every page: place + live clock (#clk, lib/clock.ts), copyright, and the links for
-// machines (the agents page, llms.txt, RSS). `wrap` = the blog/projects page width.
+// machines (the agents page, llms.txt, RSS), and the analytics note linking to /privacy/. `wrap` = the blog/projects page width.
 import { FULL_NAME } from '../../lib/seo'
 interface Props { wrap?: boolean }
 const { wrap = false } = Astro.props
@@ -9,4 +9,5 @@ const year = new Date().getFullYear()
 <footer class:list={['site-ft', { wrap }]}>
   <span>© {year} {FULL_NAME} · Kolkata, <span id="clk"></span></span>
   <span class="fl"><a href="/agents/" data-cur="for agents">For agents</a><a href="/llms.txt" data-cur="open">llms.txt</a><a href="/blog/feed.xml" data-cur="rss">RSS</a></span>
+  <p class="pv">This site uses Microsoft Clarity and Cloudflare Web Analytics to see how visitors use it, including heatmaps and session recordings. <a href="/privacy/" data-cur="read">Privacy</a></p>
 </footer>

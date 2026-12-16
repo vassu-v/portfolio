@@ -50,7 +50,8 @@ interface Props {
 const { title, ogTitle, description, og, crt, mode = false, bodyAttrs = {}, feed = false, schema = [] } = Astro.props
 const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 /** Microsoft Clarity project (heatmaps, session recordings). Production builds only, never dev or NOINDEX previews.
- *  The tag loads async, after the page's own resources. */
+ *  The tag loads only on the visitor's first scroll, pointer move, tap or keypress, so it never weighs on the
+ *  first load (visits with no interaction at all aren't recorded). Disclosed in the footer and on /privacy/. */
 const CLARITY = import.meta.env.PROD && !NOINDEX ? 'ztuov2qjpv' : null
 ---
 <!DOCTYPE html>
@@ -86,7 +87,7 @@ const CLARITY = import.meta.env.PROD && !NOINDEX ? 'ztuov2qjpv' : null
 <script is:inline set:html={themeBootstrap(mode)} />
 <Font cssVariable="--font-geist" preload={[{ subset: 'latin' }]} />
 <Font cssVariable="--font-geist-mono" />
-{CLARITY && <script is:inline define:vars={{ id: CLARITY }}>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);</script>}
+{CLARITY && <script is:inline define:vars={{ id: CLARITY }}>(function(){var ev=['pointerdown','pointermove','keydown','scroll','touchstart'],go=function(){ev.forEach(function(e){removeEventListener(e,go,true)});(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id)};ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})})})();</script>}
 <slot name="head" />
 </head>
 <body {...bodyAttrs}>
