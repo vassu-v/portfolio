@@ -191,11 +191,6 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .list .dt{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text3)}
 .list a:hover .dt{color:var(--text2)}
 @media (max-width:600px){.list a{grid-template-columns:1fr}}
-footer{margin:80px 0 40px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--text3)}
-.site-ft .fl{display:flex;gap:18px}
-.site-ft a{color:var(--text2);transition:color .2s}
-.site-ft a:hover{color:var(--green)}
-.site-ft .pv{flex-basis:100%;margin-top:6px;font-size:12.5px}
 
 /* ---------- experience: relative git graph ---------- */
 .hg{border:1px solid var(--line2);border-radius:16px;background:var(--glass);padding:14px 18px}
@@ -385,3 +380,28 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 .about p:first-child{color:var(--text);font-size:17.5px;line-height:1.6;letter-spacing:-.01em}
 .about a{color:var(--text);border-bottom:1px solid var(--line2);transition:border-color .2s,color .2s}
 .about a:hover{border-color:var(--green);color:var(--green)}
+/* About: a sticky vertical column of AI logos on the left pushes the text right; GitHub/Instagram boxes sit in the
+   bottom-right corner. AI logos are bare at rest, hover draws the oval and shows the arrow (its room is kept, so
+   nothing moves). Boxes show only the logo; the name rises above the box on hover, so nothing shifts either. */
+.ab{display:grid;grid-template-columns:auto minmax(0,660px) 1fr;column-gap:36px}
+.ask{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:2px}
+.ask-h{font-size:13px;color:var(--text3);margin:0 0 6px 4px}
+.ask-i{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 9px 0 11px;border-radius:999px;border:1px solid transparent;color:var(--text2);transition:border-color .25s,background .25s,color .25s}
+.ask-i .lg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.ask-i .arw{width:13px;height:13px;opacity:0;transition:opacity .25s,transform .41s var(--ease)}
+.ask-i:hover,.ask-i:focus-visible{border-color:var(--green);color:var(--text);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.ask-i:hover .arw,.ask-i:focus-visible .arw{opacity:1;transform:translate(1px,-1px)}
+.find{grid-column:3;align-self:end;justify-self:end;display:flex;gap:10px;padding-bottom:12px}
+.fbox{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--text2);transition:border-color .25s,color .25s,background .25s}
+.fbox svg{width:26px;height:26px;fill:currentColor}
+.fname{position:absolute;bottom:calc(100% + 8px);left:50%;display:inline-flex;align-items:center;gap:3px;padding:4px 9px 4px 10px;border-radius:999px;background:var(--text);color:var(--bg);font-size:12.5px;font-weight:500;white-space:nowrap;opacity:0;transform:translate(-50%,4px);pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
+.fname .arw{width:12px;height:12px}
+.fbox:hover,.fbox:focus-visible{border-color:var(--green);color:var(--text);background:color-mix(in srgb,var(--green) 8%,var(--bg))}
+.fbox:hover .fname,.fbox:focus-visible .fname{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){
+  .ab{grid-template-columns:1fr}
+  .ask{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .ask-h{margin:0 6px 0 0}
+  .ask-i .arw{opacity:.55}
+  .find{grid-column:1;justify-self:start;margin-top:10px;padding-bottom:0}
+}
