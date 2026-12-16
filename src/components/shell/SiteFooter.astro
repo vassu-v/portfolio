@@ -1,13 +1,37 @@
 ---
-// The footer on every page: place + live clock (#clk, lib/clock.ts), copyright, and the links for
-// machines (the agents page, llms.txt, RSS), and the analytics note linking to /privacy/. `wrap` = the blog/projects page width.
+// The footer on every page: who I am + how to reach me (email with Copy, live Kolkata time and what
+// I'm probably doing, filled by lib/clock.ts), then three link columns, then a slim bar with © and
+// the analytics note linking to /privacy/, and the name set huge and cut off by the page edge
+// (each letter turns green under the cursor). `wrap` = the blog/projects page width.
 import { FULL_NAME } from '../../lib/seo'
+import { EMAIL, CAL } from '../../data/site'
 interface Props { wrap?: boolean }
 const { wrap = false } = Astro.props
 const year = new Date().getFullYear()
+type Lk = [text: string, href: string, external?: boolean]
+const cols: [string, Lk[]][] = [
+  ['Site', [['Projects', '/projects/'], ['Writing', '/blog/'], ['Résumé', '/resume/'], ['Book a call', CAL, true]]],
+  ['Elsewhere', [['GitHub', 'https://github.com/vassu-v', true], ['LinkedIn', 'https://www.linkedin.com/in/shoryavardhaan', true], ['X', 'https://x.com/shoryavardhaan', true], ['Instagram', 'https://www.instagram.com/let_shorya.be/', true]]],
+  ['For machines', [['For agents', '/agents/'], ['llms.txt', '/llms.txt'], ['RSS', '/blog/feed.xml']]],
+]
 ---
 <footer class:list={['site-ft', { wrap }]}>
-  <span>© {year} {FULL_NAME} · Kolkata, <span id="clk"></span></span>
-  <span class="fl"><a href="/agents/" data-cur="for agents">For agents</a><a href="/llms.txt" data-cur="open">llms.txt</a><a href="/blog/feed.xml" data-cur="rss">RSS</a></span>
-  <p class="pv">This site uses Microsoft Clarity and Cloudflare Web Analytics to see how visitors use it, including heatmaps and session recordings. <a href="/privacy/" data-cur="read">Privacy</a></p>
+  <div class="ft-top">
+    <div class="ft-me">
+      <p class="ft-name">{FULL_NAME}</p>
+      <p class="ft-line">Open for roles and freelance work</p>
+      <p class="ft-mail"><a href={`mailto:${EMAIL}`} data-cur="write">{EMAIL}</a><button class="ft-cp" type="button" data-ftcopy aria-label="Copy email address">Copy</button></p>
+      <p class="ft-now"><span id="clk"></span> in Kolkata<span id="clkst"></span><span id="clkdf"></span></p>
+    </div>
+    <nav class="ft-cols" aria-label="Footer">
+      {cols.map(([h, links]) => (
+        <div><p class="ft-ch">{h}</p><ul>{links.map(([t, href, ext]) => <li><a href={href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} data-cur={t.toLowerCase()}>{t}{ext && <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>}</a></li>)}</ul></div>
+      ))}
+    </nav>
+  </div>
+  <div class="ft-bar">
+    <span>© {year}</span>
+    <p>This site uses Microsoft Clarity and Cloudflare Web Analytics to see how visitors use it, including heatmaps and session recordings. <a href="/privacy/" data-cur="read">Privacy</a></p>
+  </div>
+  <div class="ft-word" aria-hidden="true">{[...'shorya'].map(c => <span>{c}</span>)}</div>
 </footer>

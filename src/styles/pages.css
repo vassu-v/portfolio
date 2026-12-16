@@ -66,11 +66,6 @@ a.chip:hover,button.chip:hover{color:var(--green);border-color:var(--green)}
 .empty button{color:var(--text);border-bottom:1px solid var(--green);margin-left:4px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:170;background:var(--text);color:var(--bg);padding:7px 12px;border-radius:8px;font-size:13px;transition:all .47s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-footer.wrap{margin:96px auto 40px;padding:16px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--text3);width:calc(100% - 48px);max-width:1012px}
-footer .fl{display:flex;gap:18px}
-footer a{color:var(--text2);transition:color .2s}
-footer a:hover{color:var(--green)}
-footer .pv{flex-basis:100%;margin-top:6px;font-size:12.5px}
 
 /* ---------- page heads ---------- */
 .ph{padding:52px 0 6px}
@@ -371,7 +366,6 @@ footer .pv{flex-basis:100%;margin-top:6px;font-size:12.5px}
 @media (max-width:600px){
   .wrap{padding:0 18px}
   .post{padding:0 18px}
-  footer.wrap{width:calc(100% - 36px);margin-top:72px}
   .ph{padding-top:30px}
   .ph .sub{font-size:16.5px}
   .ctl{flex-direction:column;align-items:stretch;margin-top:26px}

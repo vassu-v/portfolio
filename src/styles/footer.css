@@ -1,0 +1,37 @@
+/* The site footer (components/shell/SiteFooter.astro), shared by home and the blog/projects pages. */
+.site-ft{position:relative;z-index:1;margin:88px 0 0;padding-top:32px;border-top:1px solid var(--line);color:var(--text3);font-size:14px}
+.site-ft.wrap{margin:96px auto 0;padding:32px 0 0;width:calc(100% - 48px);max-width:1012px}
+.site-ft p{margin:0}
+.ft-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+.ft-name{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.ft-line{margin-top:4px!important;color:var(--text2)}
+.ft-mail{margin-top:16px!important;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ft-mail a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:text-decoration-color .25s}
+.ft-mail a:hover{text-decoration-color:var(--green)}
+.ft-cp{font:inherit;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--text2);cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.ft-cp:hover{border-color:var(--green);color:var(--green)}
+.ft-cp.done{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.ft-now{margin-top:8px!important;font-size:13px}
+#clk{font-variant-numeric:tabular-nums;color:var(--text2)}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ft-ch{font-size:13px;color:var(--text3);margin-bottom:10px!important}
+.ft-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ft-cols a{display:inline-flex;align-items:center;gap:3px;color:var(--text2);transition:color .2s}
+.ft-cols a:hover{color:var(--text)}
+.ft-cols .arw{width:11px;height:11px;opacity:.45;transition:opacity .2s,transform .41s var(--ease),color .2s}
+.ft-cols a:hover .arw{opacity:1;color:var(--green);transform:translate(2px,-2px)}
+.ft-bar{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;font-size:12px;line-height:1.5}
+.ft-bar span{white-space:nowrap}
+.ft-bar a{color:var(--text2);transition:color .2s}
+.ft-bar a:hover{color:var(--green)}
+/* the name, huge, cut off by the bottom of the page */
+.ft-word{margin-top:28px;height:.56em;overflow:hidden;font-size:clamp(110px,23vw,300px);font-weight:700;letter-spacing:-.065em;line-height:.8;white-space:nowrap;user-select:none;color:color-mix(in srgb,var(--text) 7%,transparent)}
+.ft-word span{transition:color .6s ease}
+.ft-word span:hover{color:var(--green);transition-duration:.15s}
+@media (max-width:760px){
+  .site-ft,.site-ft.wrap{margin-top:64px;padding-top:28px}
+  .site-ft.wrap{width:calc(100% - 36px)}
+  .ft-top{grid-template-columns:1fr;gap:28px}
+  .ft-cols{gap:12px}
+  .ft-bar{flex-direction:column;gap:4px;margin-top:28px}
+}
