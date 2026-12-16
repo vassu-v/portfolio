@@ -16,8 +16,9 @@ const SPAN = 3700, OUT = 1700, IN = 700
 const BALL = 132, ARW = 60
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
 
-/** Inline <head> script: start covered when we arrived through the orb (with a 2.5 s safety). */
-export const ORB_BOOT = `try{if(sessionStorage.getItem('${KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('orb-in');setTimeout(function(){document.documentElement.classList.remove('orb-in')},2500)}sessionStorage.removeItem('${KEY}')}catch(e){}`
+/** Inline <head> script: start covered when we arrived through the orb (with a 2.5 s safety), and
+ *  skip the plain page transition (base.css) on both sides of an orb navigation. */
+export const ORB_BOOT = `addEventListener('pagereveal',function(e){if(e.viewTransition&&document.documentElement.classList.contains('orb-in'))e.viewTransition.skipTransition()});addEventListener('pageswap',function(e){if(e.viewTransition&&document.querySelector('.orb3,.orb'))e.viewTransition.skipTransition()});try{if(sessionStorage.getItem('${KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('orb-in');setTimeout(function(){document.documentElement.classList.remove('orb-in')},2500)}sessionStorage.removeItem('${KEY}')}catch(e){}`
 
 interface Orb { root: HTMLElement; ball: HTMLElement; hl: HTMLElement; arrow: HTMLElement; dec: HTMLElement }
 function make(): Orb {
