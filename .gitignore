@@ -37,3 +37,6 @@ public/media/
 dev.log
 # private banned terms for scripts/content-check.mjs (one per line)
 content/.banned
+
+# wrangler local dev state
+.wrangler/
