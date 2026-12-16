@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
 import { remarkDefinitionList, defListHastHandlers } from 'remark-definition-list'
@@ -15,6 +15,12 @@ export default defineConfig({
   build: { format: 'directory' },
   server: { port: 4321, host: 'localhost' },
   devToolbar: { enabled: false },
+  // Geist, downloaded at build time and served from this site (no render-blocking Google Fonts CSS),
+  // with size-matched fallbacks so the font swap doesn't shift the layout.
+  fonts: [
+    { provider: fontProviders.google(), name: 'Geist', cssVariable: '--font-geist', weights: ['400 700'], styles: ['normal'], subsets: ['latin'], fallbacks: ['system-ui', 'sans-serif'] },
+    { provider: fontProviders.google(), name: 'Geist Mono', cssVariable: '--font-geist-mono', weights: ['400 500'], styles: ['normal'], subsets: ['latin'], fallbacks: ['ui-monospace', 'monospace'] },
+  ],
   integrations: [contentMedia(), sitemap({ filter: page => !page.includes('/resume/') }), githubCache()],
   markdown: {
     // Same output as the old markdown-it setup: no smart quotes, GFM tables/footnotes,

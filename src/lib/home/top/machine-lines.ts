@@ -38,7 +38,7 @@ export function machineLines(d: Dossier, site: string): string[] {
       `  ${e(x.desc)}`, '',
     ]),
     h('## highlights'),
-    ...d.highlights.flatMap(x => [`<span class="k">${e(x.title || x.meta)}</span>  ${c(x.meta)}`, `  ${e(x.text)}${x.stat ? '  ' + `<span class="g">${e(x.stat)}</span>` : ''}${x.url ? '  ' + a(rel(x.url, site), 'more', 'read') : ''}`]), '',
+    ...d.highlights.flatMap(x => [`<span class="k">${e(x.title || x.meta)}</span>  ${c(x.meta)}`, `  ${e(x.text)}${x.stat ? '  ' + `<span class="g">${e(x.stat)}</span>` : ''}${x.url ? '  ' + a(rel(x.url, site), rel(x.url, site).replace(/^https?:\/\//, '').replace(/\/$/, '') || '/', 'read') : ''}`]), '',
     h(`## writing (${d.posts.length})`),
     ...d.posts.flatMap(x => [`${c(x.dateLabel.padEnd(12, ' '))}${a(rel(x.url, site), x.title, 'read')}  ${c(x.external ? `on ${x.platform}` : `${x.readMinutes} min`)}`, `${' '.repeat(12)}${e(x.subtitle)}`]), '',
     h('## stack'),

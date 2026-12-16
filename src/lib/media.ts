@@ -22,6 +22,8 @@ export function mediaUrl(kind: Kind, slug: string, ref: string | null | undefine
 
 /** The small square copy of a /media/ image (post-list thumbnails); other paths unchanged. */
 export const thumbUrl = (url: string | null): string | null => url?.startsWith('/media/') ? url.replace(/\.webp$/, '.th.webp') : url
+/** The 400px-wide copy of a /media/ image (content-media writes it next to the full one). */
+export const smallUrl = (url: string | null): string | null => url?.startsWith('/media/') ? url.replace(/\.webp$/, '.sm.webp') : url
 
 /** content/<kind>/<slug>/... -> { kind, slug }, for resolving images inside a Markdown body. */
 export function ownerOf(file: string | undefined): { kind: Kind; slug: string } | null {

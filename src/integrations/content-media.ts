@@ -25,16 +25,18 @@ export async function syncMedia(log: (m: string) => void = () => {}): Promise<nu
       const rel = src.slice(base.length + 1).replace(/\\/g, '/')
       const { dir, name } = parse(rel)
       const outDir = join(MEDIA_DIR, kind, dir)
-      const out = join(outDir, name + '.webp'), th = join(outDir, name + '.th.webp')
-      want.add(out); want.add(th)
+      const out = join(outDir, name + '.webp'), th = join(outDir, name + '.th.webp'), sm = join(outDir, name + '.sm.webp')
+      want.add(out); want.add(th); want.add(sm)
       const t = statSync(src).mtimeMs
-      if (existsSync(out) && existsSync(th) && statSync(out).mtimeMs >= t && statSync(th).mtimeMs >= t) continue
+      if (existsSync(out) && existsSync(th) && statSync(out).mtimeMs >= t && statSync(th).mtimeMs >= t && existsSync(sm) && statSync(sm).mtimeMs >= t) continue
       mkdirSync(outDir, { recursive: true })
       const animated = /\.gif$/i.test(src)
       const meta = await sharp(src, { animated }).metadata()
       await sharp(src, { animated }).resize({ width: Math.min(meta.width ?? MAX_W, MAX_W), withoutEnlargement: true })
         .webp({ quality: 80, effort: 5, alphaQuality: 90 }).toFile(out)
       await sharp(src).resize(144, 144, { fit: 'cover' }).webp({ quality: 78 }).toFile(th)
+      // small copy (400px wide) for images shown small, like the home Highlights cards
+      await sharp(src).resize({ width: 400, withoutEnlargement: true }).webp({ quality: 78 }).toFile(sm)
       n++
       log(`media: ${kind}/${rel}`)
     }

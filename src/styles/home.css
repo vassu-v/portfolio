@@ -83,7 +83,7 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .card{background:var(--glass);border:1px solid var(--line2);border-radius:16px;padding:16px;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);transition:border-color .3s}
 .card:hover{border-color:color-mix(in srgb,var(--text) 30%,transparent)}
-.card h3{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .live{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green)}
 /* pulse as a scaled ring (transform + opacity run on the compositor; an animated box-shadow repaints every frame) */
 .live::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:0;animation:live 2.2s infinite}

@@ -7,6 +7,7 @@
 // Same look as the site: near-black, Geist, one green accent, the cut-out portrait over the real
 // commit map. Re-run after `npm run build` to refresh the map.
 import { chromium } from 'playwright-core'
+import sharp from 'sharp'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -61,6 +62,7 @@ const b = await chromium.launch({ executablePath: CHROME })
 const pg = await b.newPage({ viewport: { width: 1200, height: 630 } })
 await pg.setContent(html, { waitUntil: 'networkidle' })
 await pg.evaluate(() => document.fonts.ready)
-await pg.screenshot({ path: resolve(ROOT, 'public/og-image.png') })
+// palette PNG: about a third of the raw screenshot's size, same look
+await sharp(await pg.screenshot()).png({ compressionLevel: 9, palette: true, quality: 92, effort: 10 }).toFile(resolve(ROOT, 'public/og-image.png'))
 await b.close()
 console.log('og: public/og-image.png')

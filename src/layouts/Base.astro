@@ -5,6 +5,7 @@
 //
 // Slots:  default -> everything after the cursor (header, main, footer, overlays)
 //         head    -> extra <head> tags
+import { Font } from 'astro:assets'
 import '../styles/base.css'
 import '../styles/light.css'
 import Cursor from '../components/shell/Cursor.astro'
@@ -24,6 +25,8 @@ export interface OpenGraph {
   published?: string | null
   modified?: string | null
   tags?: string[]
+  /** leave out canonical + og:url (the 404 page is served at any missing path) */
+  noCanonical?: boolean
 }
 
 interface Props {
@@ -57,12 +60,12 @@ const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 <meta name="author" content={FULL_NAME}>
 {NOINDEX && <meta name="robots" content="noindex, nofollow">}
 {og && <>
-<link rel="canonical" href={SITE + og.path}>
+{!og.noCanonical && <link rel="canonical" href={SITE + og.path}>}
 <meta property="og:site_name" content={AUTHOR}>
 <meta property="og:type" content={og.type ?? 'website'}>
 <meta property="og:title" content={ogTitle ?? title}>
 <meta property="og:description" content={description}>
-<meta property="og:url" content={SITE + og.path}>
+{!og.noCanonical && <meta property="og:url" content={SITE + og.path}>}
 <meta property="og:image" content={ogImage}>
 {og.imageAlt && <meta property="og:image:alt" content={og.imageAlt}>}
 <meta name="twitter:card" content="summary_large_image">
@@ -78,9 +81,8 @@ const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
 <script type="application/ld+json" is:inline set:html={jsonLd(schema)} />
 {feed && <link rel="alternate" type="application/rss+xml" title={`${AUTHOR} · Writing`} href="/blog/feed.xml">}
 <script is:inline set:html={themeBootstrap(mode)} />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<Font cssVariable="--font-geist" preload={[{ subset: 'latin' }]} />
+<Font cssVariable="--font-geist-mono" />
 <slot name="head" />
 </head>
 <body {...bodyAttrs}>

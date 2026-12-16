@@ -116,6 +116,11 @@ function toPost(e: PostEntry): Post {
   }
 }
 
+/** Meta description: a short lead (tagline) alone is too thin for search snippets, so it is
+ *  followed by the opening of the body, clipped to the ~155 characters search engines show. */
+const metaDescription = (lead: string, text: string): string =>
+  !lead ? clip(text, 155) : lead.length >= 110 ? lead : clip(`${/[.!?]$/.test(lead) ? lead : lead + '.'} ${text}`, 155)
+
 function toProject(e: ProjectEntry): Project {
   const d = e.data, m = siteMeta(e)
   const links: Project['links'] = {}
@@ -128,7 +133,7 @@ function toProject(e: ProjectEntry): Project {
     images: d.images.map(im => { const src = mediaUrl('projects', e.id, im.src)!, s = imgSize(src); return { ...im, src, width: s?.w ?? null, height: s?.h ?? null } }),
     home: d.home,
     featured: d.featured, order: d.order, draft: d.draft,
-    description: d.description || d.tagline || clip(m.text),
+    description: d.description || metaDescription(d.tagline, plainTokens(m.text)),
     html: liveTokens(e.rendered?.html ?? ''), toc: m.toc, text: plainTokens(m.text),
   }
 }
