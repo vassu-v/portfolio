@@ -6,6 +6,7 @@ import { initThemeToggle } from '../theme'
 import { initCursor } from '../cursor'
 import { initGridCrt } from '../crt'
 import { startClock } from '../clock'
+import { initOrb } from '../orb'
 
 export const introRunning = () => document.documentElement.classList.contains('intro-on')
 
@@ -18,4 +19,5 @@ export function initHomeShell(): void {
   addEventListener('scroll', () => hdr.classList.toggle('lifted', scrollY > 12), { passive: true })
   startClock()
   initGridCrt(reduce)
+  initOrb(reduce)
 }

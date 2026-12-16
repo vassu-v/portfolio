@@ -3,6 +3,7 @@
 import { applySoftEase, prefersReducedMotion } from '../motion'
 import { initThemeToggle } from '../theme'
 import { startClock } from '../clock'
+import { initOrb } from '../orb'
 import { startReveals } from '../reveal'
 import { initCursor } from '../cursor'
 import { initFieldCrt } from '../crt'
@@ -23,4 +24,5 @@ export function initPageShell(): void {
   initPageScroll(reduce)
   initProse(reduce)
   initLightbox(reduce)
+  initOrb(reduce)
 }

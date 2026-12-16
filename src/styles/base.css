@@ -16,7 +16,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .25s}
 #cur.on{opacity:1}
 #cur .arrow{display:block;width:22px;height:24px;transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-#cur .tag{position:absolute;left:18px;top:20px;padding:3px 9px;border-radius:7px 999px 999px 999px;background:var(--green);color:var(--green-ink);font:600 12px/1.4 var(--sans);white-space:nowrap;transform-origin:0 0}
+#cur .tag{position:absolute;left:18px;top:20px;padding:3px 9px;border-radius:7px 999px 999px 999px;background:var(--green);color:var(--green-ink);font:600 12px/1.4 var(--sans);white-space:nowrap;transform-origin:0 0;transition:transform .55s cubic-bezier(.34,1.45,.5,1),opacity .3s ease}
+/* tucked into the arrow (lib/cursor.ts): shrinks back toward the tip */
+#cur .tag.tuck{transform:translate(-14px,-16px) scale(.1);opacity:0;transition:transform .4s cubic-bezier(.55,0,.4,1),opacity .25s ease .1s}
+@media (prefers-reduced-motion:reduce){#cur .tag,#cur .tag.tuck{transition:opacity .2s}}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 
 /* ---------- CRT scanlines + vignette (the canvas differs per page: see home.css / pages.css) ---------- */
@@ -45,3 +48,32 @@ main,footer{position:relative;z-index:1}
 
 /* text for crawlers and assistive tech only */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* theme icon (components/icons/ThemeIcon.astro): moon in dark, sun in light. One calm ease-in-out:
+   the disc shrinks while the bite slides off, then the rays turn in; reversed, the rays go first. */
+.tm{display:block;width:17px;height:17px;overflow:visible}
+.tm-core,.tm-cut,.tm-rays{transform-origin:12px 12px}
+html .tm-core,html .tm-cut{transition:transform .65s cubic-bezier(.5,0,.2,1)!important}
+html .tm-rays{transition:transform .55s cubic-bezier(.22,1,.36,1) .14s,opacity .4s ease .14s!important}
+[data-theme="dark"] .tm-rays{transform:rotate(-60deg) scale(.4);opacity:0}
+html[data-theme="dark"] .tm-rays{transition:transform .35s cubic-bezier(.4,0,1,1),opacity .25s ease!important}
+[data-theme="light"] .tm-core{transform:scale(.62)}
+[data-theme="light"] .tm-cut{transform:translate(9px,-9px)}
+#theme .tm{view-transition-name:theme-icon}
+::view-transition-old(theme-icon){display:none}
+::view-transition-new(theme-icon){animation:none}
+@media (prefers-reduced-motion:reduce){html .tm-core,html .tm-cut,html .tm-rays,html[data-theme="dark"] .tm-rays{transition:none!important}}
+
+/* link transition (lib/orb.ts): a 3D green orb carrying the ↗, the flat cover a page starts under
+   when reached through it, and the same flat green so the two meet without a seam */
+.orb{position:fixed;inset:0;z-index:150;background:var(--green);pointer-events:none}
+html.orb-in::after{content:'';position:fixed;inset:0;z-index:150;background:var(--green)}
+.orb3{position:fixed;left:0;top:0;width:0;height:0;z-index:151;pointer-events:none;perspective:700px}
+.orb-ball,.orb-arw{position:absolute;left:0;top:0}
+.orb-ball{width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;will-change:transform;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,#fff 60%,var(--green)) 0,var(--green) 24%,var(--green) 60%,color-mix(in srgb,#000 48%,var(--green)) 100%);
+  box-shadow:0 26px 50px -14px rgba(0,0,0,.5),inset -10px -14px 26px rgba(0,0,0,.22)}
+.orb-hl{position:absolute;left:20%;top:13%;width:34%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);transform:rotate(-24deg)}
+.orb-arw{width:60px;height:60px;margin:-30px 0 0 -30px;color:#fff;will-change:transform;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.orb-arw svg,.orb-dec svg{width:100%;height:100%;display:block}
+.orb-dec{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;color:#fff;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.orb-ball{perspective:700px}

@@ -10,7 +10,10 @@ export function initWork(): void {
   const rows = list.querySelectorAll<HTMLElement>('.row')
   rows.forEach(r => r.addEventListener('click', e => {
     if ((e.target as Element).closest('a')) return
-    location.href = `/projects/${WORK[+r.dataset.p!]!.slug}/`
+    // click the row's "Case study" link, so the orb transition (lib/orb.ts) plays from its arrow
+    const cs = r.querySelector<HTMLAnchorElement>('.ln a')
+    if (cs) cs.click()
+    else location.href = `/projects/${WORK[+r.dataset.p!]!.slug}/`
   }))
 
   const fan = document.getElementById('fan')
