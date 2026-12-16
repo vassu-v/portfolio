@@ -1,24 +1,24 @@
 /* Light theme. Owned by the light-theme pass; selectors use html[data-theme="light"] so they win over base/home/pages rules regardless of load order.
-   Model: a cool toned page (--page) with clearly whiter surfaces on top of it (--bg: pills, cards, chips, buttons),
+   Model: a mint-white page (--page) with pure white surfaces on top of it (--bg: pills, cards, chips, buttons),
    ink-dark text, real borders, and a deep saturated green. Dark mode is untouched. */
 
 /* ---------- tokens ---------- */
 html[data-theme="light"]{
-  --page:#e5e8ec;            /* page background: cool grey, kills the glare */
-  --bg:#fcfdfd;              /* raised surfaces: pills, chips, buttons, inputs, inner cards */
-  --bg2:#eef1f4;             /* hover / inset inside surfaces */
-  --bg3:#dce1e7;
-  --text:#0c1116;            /* ink */
-  --text2:#38414b;           /* secondary: AAA on page and cards */
-  --text3:#59636e;           /* meta: AA on page and cards */
-  --line:rgba(16,26,38,.12);
-  --line2:rgba(16,26,38,.21);
-  --sh:rgba(16,26,38,.2);
-  --glass:rgba(252,253,253,.9);
-  --green:#0b7330;           /* deep, saturated: 4.9:1 on the page, 5.8:1 on cards */
+  --page:#eef5ec;            /* page background: white with a mint tint, so the green field reads as green */
+  --bg:#ffffff;              /* raised surfaces: pills, chips, buttons, inputs, inner cards */
+  --bg2:#e9f2e6;             /* hover / inset inside surfaces */
+  --bg3:#d9e8d4;
+  --text:#0b1a0f;            /* ink with a green cast */
+  --text2:#33463a;           /* secondary: AAA on page and cards */
+  --text3:#536459;           /* meta: AA on page and cards (5.5:1+) */
+  --line:rgba(16,70,34,.13);
+  --line2:rgba(16,70,34,.22);
+  --sh:rgba(16,70,34,.18);
+  --glass:rgba(255,255,255,.9);
+  --green:#0a7a32;           /* text-safe green: 4.9:1 on the page, 5.5:1 on cards */
   --green-ink:#ffffff;
-  --g0:#dfe4e9;--g1:#9fd9ad;--g2:#45b464;--g3:#178a3c;--g4:#0a5a25;
-  --prose:#1b232c;
+  --g0:#dde9d9;--g1:#a6e0b2;--g2:#4fc06e;--g3:#1b9645;--g4:#0b6129;
+  --prose:#16261b;
   color-scheme:light;
 }
 
@@ -31,7 +31,7 @@ html[data-theme="light"] .lb{background:color-mix(in srgb,var(--page) 88%,transp
 
 /* CRT field: a touch more present on the toned page; scanlines and vignette in cool ink, still calm */
 html[data-theme="light"] #crt{opacity:1}
-html[data-theme="light"] .crt-fx{background:repeating-linear-gradient(0deg,rgba(16,26,38,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 58%,rgba(16,26,38,.09) 100%)}
+html[data-theme="light"] .crt-fx{background:repeating-linear-gradient(0deg,rgba(16,70,34,.03) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 58%,rgba(16,70,34,.08) 100%)}
 
 /* ---------- header ---------- */
 html[data-theme="light"] .pill{border-color:var(--line2)}
@@ -100,3 +100,10 @@ html[data-theme="light"] .px{opacity:.9}
 html[data-theme="light"] .prose code{background:var(--bg);border-color:var(--line2)}
 html[data-theme="light"] .prose .code pre{background:var(--bg)!important;border-color:var(--line2)}
 html[data-theme="light"] .pr mark{background:color-mix(in srgb,var(--green) 18%,transparent)}
+
+/* ---------- green where it acts: the main button, the human/machine thumb, the CRT field ---------- */
+html[data-theme="light"] .btn.solid{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="light"] .btn.solid:hover{background:#08602a;border-color:#08602a;color:#fff}
+html[data-theme="light"] .hm .thumb{background:var(--green)}
+html[data-theme="light"] .mail .cp{background:var(--green);color:#fff}
+html[data-theme="light"] .pill.hm button.on,html[data-theme="light"] .pill.hm button.on:hover{color:#fff}
