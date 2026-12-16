@@ -60,7 +60,7 @@ docs/minimal-redesign research, teardowns, catalogue, taste board, phone audit, 
 
 ## Git and deploy
 
-- `main` is production: Vercel builds every push to `main` (`npm run build`, output `dist/`) and serves https://shoryavardhaan.vercel.app. The old React site is kept on branch `retired26`.
+- `main` is production: the site's domain is https://shoryavardhaan.com (DNS on Cloudflare), still built and served by Vercel from `main` for now (`npm run build`, output `dist/`). The old React site is kept on branch `retired26`.
 - Identity: `vassu-v` / `shoryavardhaans2@gmail.com`. Never add Claude as co-author. Never push without an explicit go-ahead.
 - A failed content check or type check fails the Vercel build, so a broken push never replaces the live site.
 - `NOINDEX=1` builds a copy that search engines must ignore (for any preview deploy). Never set it on the production build.

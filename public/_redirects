@@ -1,0 +1,4 @@
+/project/:slug/ /projects/:slug/ 301
+/project/:slug /projects/:slug/ 301
+/project/ /projects/ 301
+/project /projects/ 301

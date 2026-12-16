@@ -1,4 +1,4 @@
-# shoryavardhaan.vercel.app
+# shoryavardhaan.com
 
 Personal site of Shoryavardhaan, student developer from Kolkata. Astro + TypeScript (React available for islands).
 

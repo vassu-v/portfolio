@@ -140,7 +140,7 @@ Side column text: Buy4Chai "15★ · 2026" is fine but will go stale; consider "
 The 4MQ line "I suggest what we build, then build it" is verbatim from OLD and is the best sentence in the list; the current IDX desc dropped it.
 
 ### Footer line
-Current: "Shoryavardhaan · Kolkata, [clock]" + "curl shoryavardhaan.vercel.app". Keep both (they are good, specific). Optional third:
+Current: "Shoryavardhaan · Kolkata, [clock]" + "curl shoryavardhaan.com". Keep both (they are good, specific). Optional third:
 - Option A: "Built in Kolkata, on a laptop with no graphics card."  (supported by BLOG pixel-budget)
 - Option B: "Shoryavardhaan · Kolkata · open to freelance UI work"  (see Gaps on availability)
 
