@@ -3,6 +3,7 @@
 // The label tag is out near the top of the page. Further down it tucks into the arrow and springs
 // out only when there's something to say (a label other than "shorya"); it stays tucked while the
 // page is scrolling, and waits a beat before tucking so it doesn't flicker between neighbours.
+// Down the page it never switches to "shorya": with nothing to say it just tucks away.
 import { lerp, clamp } from './motion'
 
 export interface CursorOptions {
@@ -32,15 +33,19 @@ export function initCursor({ clickables = 'a,button', still = false }: CursorOpt
 
   const setLabel = (want: string) => {
     if (want === label) return
-    label = want; tag.textContent = want
+    label = want
+    // down the page, going back to idle just tucks: the tag keeps its last word, never says "shorya"
+    if (want === IDLE && !atTop()) return
+    tag.textContent = want
     if (!tucked()) tag.animate([{ scale: '.7', opacity: .4 }, { scale: '1', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' })
   }
   const update = () => {
     const show = atTop() || (label !== IDLE && !scrolling)
     clearTimeout(tuckT)
+    if (show && tag.textContent !== label) tag.textContent = label // back at the top after a tuck
     if (show) tag.classList.remove('tuck')
     else if (scrolling) tag.classList.add('tuck')
-    else tuckT = window.setTimeout(() => tag.classList.add('tuck'), 450)
+    else tuckT = window.setTimeout(() => tag.classList.add('tuck'), 300)
   }
 
   addEventListener('pointermove', e => {
