@@ -11,86 +11,90 @@ import { AUTHOR, CAL, EMAIL, SITE } from '../data/site'
 import { getProjects } from '../lib/content'
 import '../styles/resume.css'
 
+// ATS rules this page keeps: one column in reading order, standard section names (Summary,
+// Experience, Projects, Awards, Publications, Skills), real text everywhere (no icons, no text in
+// images, no tables), dates as "Mon YYYY – Mon YYYY", links printed as their address, ligatures off,
+// bullets as real "•" characters, and dates kept next to their line so text extraction keeps them paired.
+
 /** "https://www.github.com/vassu-v/x/?a" -> "github.com/vassu-v/x" */
 const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, '').replace(/\/$/, '')
 
-const CONTACT: [href: string, text: string][] = [
+const CONTACT: [href: string | null, text: string][] = [
+  [null, 'Kolkata, India'],
   [`mailto:${EMAIL}`, EMAIL],
   [SITE + '/', bare(SITE)],
   ['https://github.com/vassu-v', 'github.com/vassu-v'],
   ['https://www.linkedin.com/in/shoryavardhaan', 'linkedin.com/in/shoryavardhaan'],
-  [CAL, 'cal.com/shoryavardhaan'],
+  [CAL, bare(CAL)],
 ]
 
-// name, one line on what it is, 1–2 bullets (problem -> result). Links come from the case study.
-const PICKS: { slug: string; what: string; points: string[] }[] = [
-  { slug: 'buy4chai', what: 'Supporter page for Indian devs', points: [
-    'Stripe is invite-only in India. Buy4Chai runs on Razorpay and UPI, no platform fee, live in ten minutes.',
-    '15 GitHub stars, 10 forks, MIT licensed.',
+const SUMMARY = 'Developer shipping AI agents, full-stack web apps and embedded hardware: open-source products, a published AI-planning preprint, and sole technical lead of a National Top 1,000 (of 26,000+) civic AI build. Youth Partner (equity) at 4MQ. Open to roles and freelance work in AI systems, internal tools and web apps.'
+
+const EXPERIENCE: { org: string; role: string; when: string; points: string[] }[] = [
+  { org: '4MQ.org', role: 'Youth Partner (equity); Consultant; Guest Fellow', when: 'Jan 2026 – Present', points: [
+    'Own the Antigravity Workflow, the AI knowledge system behind how 4MQ researches and writes course content.',
+    'Rewrote Level 3 chapters; co-authored the 4 Pillars of Capital Deployment framework with the founder.',
+    'As consultant (May – Aug 2026), consolidated the content tool stack; advised on papers, investor pitch and site.',
   ] },
-  { slug: 'sarkarsathi', what: 'AI co-pilot for municipal accountability', points: [
-    'Structures citizen complaints, clusters them by district and tracks representatives’ commitments.',
-    'National Top 1,000 of 26,000+ at India Innovates 2026, as sole technical lead of a 5-person team.',
+  { org: 'Bits&Bytes', role: 'Kolkata Fork Lead', when: 'Apr 2026 – Present', points: [
+    'Grew the Kolkata fork of a teen-led builder community to 50+ members; built its core team and event pipeline.',
   ] },
-  { slug: 'lifi-network', what: 'Off-grid IR mesh on solar street lamps', points: [
-    'ESP8266 + IR nodes relay priority messages lamp to lamp with no grid or towers.',
-    '2 m+ IR range per hop; 6–7 nodes stable in live testing with hop-based routing.',
+  { org: 'Freelance', role: 'Web Developer, UI and Landing Pages', when: 'Mar 2026 – Present', points: [
+    'Build landing pages and UI systems for clients, designed for lead conversion, on maintenance-based pricing.',
   ] },
-  { slug: 'planning-research', what: 'Where AI agents’ planning breaks', points: [
-    'Forcing agents to commit to an object before acting exposes brittle reasoning that high success rates hide.',
-    'Zenodo preprint, January 2026: 140+ views and 77 downloads in its first month.',
+  { org: 'Beyond Rote', role: 'Research and Outreach Lead', when: 'Jan 2026 – Apr 2026', points: [
+    'Fielded 50+ research questions from 120+ students with researcher Chris Barry; ran faculty outreach and submissions.',
   ] },
-  { slug: 'shoav', what: 'A bodyguard for web agents', points: [
-    'MCP server: a real browser for AI agents, guarded against clickjacking, dark patterns and prompt injection.',
+  { org: 'Utsavy', role: 'Experience Designer, UI/UX Intern', when: 'Jun 2025 – Jul 2025', points: [
+    'Designed UX flows, templates and AI system prompts for an event platform; raised inquiry submissions by 20%.',
+  ] },
+]
+
+// name, stack (ATS keywords), 1–2 bullets (problem -> result). Links come from the case study.
+const PICKS: { slug: string; stack: string; points: string[] }[] = [
+  { slug: 'sarkarsathi', stack: 'Python, FastAPI, Gemini, vector database', points: [
+    'AI co-pilot for municipal accountability: clusters citizen complaints by district, tracks representatives’ promises.',
+    'National Top 1,000 of 26,000+ at India Innovates 2026; sole technical lead of a 5-person remote team.',
+  ] },
+  { slug: 'buy4chai', stack: 'JavaScript, Razorpay, UPI, Vercel', points: [
+    'Supporter page for Indian devs locked out of Stripe: UPI checkout, 0% fee, live in 10 min; MIT, 15 stars, 10 forks.',
+  ] },
+  { slug: 'planning-research', stack: 'Python', points: [
+    'Showed that making agents commit to an object before acting exposes brittle planning hidden by high success rates.',
+  ] },
+  { slug: 'shoav', stack: 'MCP, browser automation', points: [
+    'MCP server giving AI agents a real browser, guarded against clickjacking, dark patterns and prompt injection.',
+  ] },
+  { slug: 'lifi-network', stack: 'C, Arduino, ESP8266, infrared', points: [
+    'Off-grid emergency mesh on solar street lamps: IR nodes relay messages hop to hop; 6–7 nodes stable in tests.',
   ] },
 ]
 const all = await getProjects()
 const projects = PICKS.map(pick => {
   const p = all.find(x => x.slug === pick.slug)
-  if (!p) throw new Error(`resume: no project "${pick.slug}" in src/content/projects`)
-  // source first (every project with a repo shows it), then live
-  const links = (['source', 'live', 'paper'] as const).map(k => p.links[k]).filter((u): u is string => !!u)
-    .filter(u => !(p.links.source && u === p.links.paper)) // the paper itself is linked under Awards
-  return { ...pick, title: p.title, links }
+  if (!p) throw new Error(`resume: no project "${pick.slug}" in content/projects`)
+  const links = (['source', 'live'] as const).map(k => p.links[k]).filter((u): u is string => !!u)
+  return { ...pick, title: p.title, when: p.period, links: links.slice(0, 1) }
 })
 
-const EXPERIENCE: { org: string; role: string; when: string; points: string[] }[] = [
-  { org: '4MQ.org', role: 'Guest Fellow, then Youth Partner (equity)', when: 'Jan 2026 – Present', points: [
-    'First Youth Partner. Own the Antigravity Workflow, 4MQ’s content knowledge system; rewrote L3 chapters.',
-    'Consultant, May – Aug 2026: cut tool sprawl in the content stack; advised on papers, pitch and site.',
-  ] },
-  { org: 'Bits&Bytes', role: 'Kolkata Fork Lead', when: 'Apr 2026 – Present', points: [
-    'Grew the Kolkata fork of a teen-led builder community to 50+ members; core team and event pipeline.',
-  ] },
-  { org: 'Freelance', role: 'UI and landing pages', when: 'Mar 2026 – Present', points: [
-    'Landing pages and UI systems built for lead conversion, on maintenance-based pricing.',
-  ] },
-  { org: 'Beyond Rote', role: 'Research & Outreach Lead', when: 'Jan – Apr 2026', points: [
-    'Fielded 50+ research questions from 120+ students, with independent researcher Chris Barry.',
-  ] },
-  { org: 'Utsavy', role: 'Experience Designer, UI/UX (internship)', when: 'Jun – Jul 2025', points: [
-    'Designs that lifted inquiries 20%; AI system prompts and onboarding flows; top performer for a week.',
-  ] },
-]
-
-const AWARDS: [string, string][] = [
-  ['India Innovates 2026', 'Top 1,000 of 26,000+'],
-  ['Quantum Qubit ’25', '3rd place'],
-  ['ThinkStartup Youth Ideathon', 'Top 500 of 10,000+'],
-  ['CBSE Regional Science Exhibition', '2025–26'],
-  ['Google Cloud Arcade', 'Challenge Winner'],
-  ['BCC&I National Online Quiz', 'Silver Medal'],
+const AWARDS: [what: string, result: string, when: string][] = [
+  ['India Innovates 2026', 'National Top 1,000 of 26,000+ (SarkarSathi)', 'Mar 2026'],
+  ['ThinkStartup Youth Ideathon 2025', 'National Top 500 of 10,000+ (PickedIn)', 'Jan 2026'],
+  ['Quantum Qubit ’25, E-Bot Genesis hackathon', '3rd place, team lead', 'Aug 2025'],
+  ['CBSE Regional Science Exhibition', 'LiFi/IR mesh exhibit', 'Dec 2025'],
+  ['Google Cloud Arcade', 'Challenge Winner', 'Jan 2024'],
+  ['Bengal Chamber of Commerce & Industry National Online Quiz', 'Silver Medal', 'Jan 2021'],
 ]
 
 const SKILLS: [string, string][] = [
-  ['Languages', 'JavaScript, TypeScript, Python, C'],
-  ['Web', 'React, Node, FastAPI, Three.js'],
-  ['AI', 'LLM agents, MCP, Claude Code, Gemini'],
-  ['Hardware', 'Arduino, ESP8266, IR mesh'],
-  ['Interests', 'Agent reasoning, disaster communication, behavioural economics'],
+  ['Languages', 'TypeScript, JavaScript, Python, C, HTML, CSS, SQL'],
+  ['Web', 'React, Astro, Node.js, FastAPI, REST APIs, Three.js, PWA, browser extensions'],
+  ['AI', 'LLM agents, Model Context Protocol (MCP), prompt engineering, RAG and vector search, Claude, Gemini, AI safety'],
+  ['Hardware', 'Arduino, ESP8266, embedded C, infrared and mesh networking'],
+  ['Tools', 'Git, GitHub, Vercel, Cloudflare, Playwright, Razorpay; UI/UX design, technical writing, team leadership'],
 ]
 ---
-<Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta, a builder from Kolkata: AI agents, web apps and embedded hardware."
+<Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta: AI agents, full-stack web apps and embedded hardware."
   path="/resume/" page="resume">
   <meta slot="head" name="robots" content="noindex">
   <div class="cv-bar">
@@ -98,19 +102,23 @@ const SKILLS: [string, string][] = [
   </div>
 
   <article class="sheet">
-    <div class="s-head">
+    <header class="s-head">
       <h1>Shoryavardhaan Gupta</h1>
-      <p class="s-pos">Builder from Kolkata, India: AI agents, web apps and embedded hardware. Open for freelance work.</p>
-      <p class="s-contact">{CONTACT.map(([href, text], i) => <>{i > 0 && <span class="dot" aria-hidden="true"> · </span>}<a href={href}>{text}</a></>)}</p>
-    </div>
+      <p class="s-pos">Developer | AI Agents, Full-Stack Web, Embedded Systems</p>
+      <p class="s-contact">{CONTACT.map(([href, text], i) => <>{i > 0 && <span class="s-sep"> | </span>}{href ? <a href={href}>{text}</a> : text}</>)}</p>
+    </header>
 
+    <section>
+      <h2>Summary</h2>
+      <p class="s-sum">{SUMMARY}</p>
+    </section>
 
     <section>
       <h2>Experience</h2>
       {EXPERIENCE.map(e => (
         <div class="s-item">
-          <div class="s-row"><h3><b>{e.org}</b><span class="s-what">{e.role}</span></h3><span class="s-when">{e.when}</span></div>
-          <ul>{e.points.map(t => <li>{t}</li>)}</ul>
+          <p class="s-row"><span><b>{e.org}</b>, {e.role}</span><span class="s-when">{e.when}</span></p>
+          <ul>{e.points.map(t => <li><span class="s-b">• </span>{t}</li>)}</ul>
         </div>
       ))}
     </section>
@@ -119,22 +127,25 @@ const SKILLS: [string, string][] = [
       <h2>Projects</h2>
       {projects.map(p => (
         <div class="s-item">
-          <div class="s-row"><h3><b>{p.title}</b><span class="s-what">{p.what}</span></h3><span class="s-links">{p.links.map((u, i) => <>{i > 0 && <span class="dot" aria-hidden="true"> · </span>}<a href={u}>{bare(u)}</a></>)}</span></div>
-          <ul>{p.points.map(t => <li>{t}</li>)}</ul>
+          <p class="s-row"><span><b>{p.links[0] ? <a href={p.links[0]}>{p.title}</a> : p.title}</b> | {p.stack}</span><span class="s-when">{p.when}</span></p>
+          <ul>{p.points.map(t => <li><span class="s-b">• </span>{t}</li>)}</ul>
         </div>
       ))}
     </section>
 
-    <section class="s-split">
-      <div>
-        <h2>Awards</h2>
-        <ul class="s-awards">{AWARDS.map(([k, v]) => <li><b>{k}</b> <span>{v}</span></li>)}
-          <li><b><a href="https://zenodo.org/records/18196407" title="Object Commitment as a Diagnostic Pressure Point in Grounded Planning">Zenodo preprint, planning research</a></b> <span>Jan 2026</span></li></ul>
-      </div>
-      <div>
-        <h2>Skills</h2>
-        <dl class="s-skills">{SKILLS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
-      </div>
+    <section>
+      <h2>Awards</h2>
+      <ul class="s-list">{AWARDS.map(([w, r, d]) => <li><b>{w}</b>: {r} <span class="s-when">({d})</span></li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Publications</h2>
+      <ul class="s-list"><li><b>Object Commitment as a Diagnostic Pressure Point in Grounded Planning</b>, preprint, Zenodo <span class="s-when">(Jan 2026)</span> | <a href="https://zenodo.org/records/18196407">zenodo.org/records/18196407</a></li></ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="s-skills">{SKILLS.map(([k, v]) => <li><b>{k}:</b> {v}</li>)}</ul>
     </section>
   </article>
 </Page>
