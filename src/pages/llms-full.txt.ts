@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const d = await getDossier(), p = d.person as Record<string, string | number | string[]>
   const L = [
     `# ${p.name}`, '',
-    `> ${p.role}. ${p.based}. Age ${p.age}, building for roughly ${p.yearsBuilding} years. ${p.status}. Email ${p.email}. Updated ${d.updated}.`, '',
+    `> ${p.role}. ${p.based}. Building for roughly ${p.yearsBuilding} years. ${p.status}. Email ${p.email}. Updated ${d.updated}.`, '',
     d.hero, '', ...d.about.flatMap(t => [t, '']),
     `Profiles: ${(p.profiles as string[]).join(', ')}`, '',
     '# Projects', '',

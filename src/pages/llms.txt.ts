@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const d = await getDossier(), p = d.person as Record<string, string | number | string[]>
   const L = [
     `# ${p.name}`, '',
-    `> ${p.name} (goes by ${p.goesBy}) is a ${p.age}-year-old student developer from ${p.based}, building AI agents, web apps and embedded hardware for roughly ${p.yearsBuilding} years. ${p.status}.`, '',
+    `> ${p.name} (goes by ${p.goesBy}) is a developer from ${p.based}, building AI systems, web apps and embedded hardware for roughly ${p.yearsBuilding} years. ${p.status}.`, '',
     d.hero, '',
     `- Email: ${p.email}`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}`), '',
     '## About', '', ...d.about.flatMap(t => [t, '']),

@@ -1,5 +1,6 @@
 ---
 title: Apple's been playing a different game since 2017
+summary: "Apple has built AI chips into its devices since 2017, years before the AI boom. The next decade of AI goes to whoever owns the chip, OS and software."
 subtitle: While everyone rented Nvidia GPUs and called it infrastructure, Apple quietly built AI silicon before AI was the thing to build for.
 date: 2026-04-01
 datePrecision: month
