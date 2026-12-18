@@ -5,8 +5,8 @@
 // with the question filled in, data/ask.ts); bare logos, hover draws the oval and the ↗.
 // Bottom-right corner: GitHub and Instagram as logo boxes; the name rises above the box on hover.
 // Phones: the column becomes a row above the text, the boxes sit below it.
-// Once the boxes scroll away above, a smaller copy docks in the bottom-right corner (#fdock) and
-// stays until the footer, which has the same links, comes into view.
+// As the page scrolls on, the boxes fly down into the bottom-right corner (#fdock) and stay docked,
+// footer included, instead of scrolling away; scrolling back up returns them.
 import { getAbout } from '../../../lib/content'
 import { ASK_AI, ASK_QUESTION, FIND_ME } from '../../../data/ask'
 import Icon from '../../icons/Icon.astro'
@@ -35,11 +35,34 @@ const { html } = await getAbout()
   </a>)}
 </div>
 <script>
-  const dock = document.getElementById('fdock'), find = document.querySelector('#about .find'), foot = document.querySelector('.site-ft')
-  if (dock && find && 'IntersectionObserver' in window) {
-    let past = false, footIn = false
-    const set = () => { const on = past && !footIn; dock.classList.toggle('on', on); dock.inert = !on }
-    new IntersectionObserver(([e]) => { past = !e!.isIntersecting && e!.boundingClientRect.bottom < 0; set() }).observe(find)
-    if (foot) new IntersectionObserver(([e]) => { footIn = e!.isIntersecting; set() }).observe(foot)
+  // The About boxes never scroll away: once they rise past the middle of the screen they fly down
+  // into the bottom-right corner (shrinking on the way) and stay docked, footer included. Scrolling
+  // back up flies them home. FLIP: the dock is the only moving element; the in-flow boxes just hide.
+  const dock = document.getElementById('fdock'), find = document.querySelector<HTMLElement>('#about .find')
+  if (dock && find) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)')
+    let on = false, anim: Animation | null = null, raf = 0
+    // where the in-flow boxes are, expressed as a transform of the docked row
+    const home = () => {
+      const a = find.getBoundingClientRect(), b = dock.getBoundingClientRect(), k = a.height / b.height
+      return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${k})`
+    }
+    const set = (next: boolean) => {
+      if (next === on) return
+      on = next; anim?.cancel(); anim = null
+      if (on) { dock.classList.add('on'); dock.inert = false }
+      if (still.matches) { find.classList.toggle('docked', on); if (!on) { dock.classList.remove('on'); dock.inert = true }; return }
+      const from = home()
+      find.classList.add('docked')
+      anim = dock.animate(on
+        ? [{ transform: from }, { transform: 'none' }]
+        : [{ transform: 'none' }, { transform: from }],
+        { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)' })
+      anim.onfinish = () => { anim = null; if (!on) { find.classList.remove('docked'); dock.classList.remove('on'); dock.inert = true } }
+    }
+    const check = () => { raf = 0; const t = find.getBoundingClientRect().top; set(on ? t < innerHeight * 0.5 : t < innerHeight * 0.45) }
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(check) }, { passive: true })
+    addEventListener('resize', check)
+    check()
   }
 </script>
