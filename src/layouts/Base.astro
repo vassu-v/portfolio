@@ -64,7 +64,7 @@ const CLARITY = import.meta.env.PROD && !NOINDEX ? 'ztuov2qjpv' : null
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="author" content={FULL_NAME}>
-{NOINDEX && <meta name="robots" content="noindex, nofollow">}
+{NOINDEX ? <meta name="robots" content="noindex, nofollow"> : <meta name="robots" content="max-snippet:-1, max-image-preview:large">}
 {og && <>
 {!og.noCanonical && <link rel="canonical" href={SITE + og.path}>}
 <meta property="og:site_name" content={AUTHOR}>

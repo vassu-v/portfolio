@@ -1,6 +1,7 @@
 ---
 title: PromptDock
 tagline: Your best AI prompts, one shortcut away.
+summary: "A hotkey prompt library for anyone who works in AI chats: press a key, type two words, and a saved prompt lands where the cursor is."
 status: shipped
 year: 2026
 period: Oct 2026

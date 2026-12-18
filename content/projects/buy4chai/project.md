@@ -1,6 +1,7 @@
 ---
 title: Buy4Chai
 tagline: Self-hosted supporter page for devs Stripe locked out of.
+summary: "A self-hosted supporter page for Indian developers whom Stripe won't onboard, with a 0% platform fee and 15 stars on GitHub."
 question: How do Indian devs get paid when Stripe says no?
 year: 2026
 period: Early 2026

@@ -9,6 +9,8 @@ import { AUTHOR, SITE, DEFAULT_OG } from '../data/site'
 import type { Post, Project } from './content'
 
 export const FULL_NAME = 'Shoryavardhaan Gupta'
+/** The one bio line, word for word wherever a machine reads who I am (home meta, Person, llms.txt, OG alt). */
+export const BIO = 'Shoryavardhaan Gupta (Shorya) is a developer in Kolkata, India, who builds AI agents, web apps and embedded hardware.'
 /** Profiles that are me (Google uses them to confirm the identity; also <link rel="me">). */
 export const SAME_AS = [
   'https://github.com/vassu-v',
@@ -17,6 +19,7 @@ export const SAME_AS = [
   'https://www.instagram.com/let_shorya.be/',
   'https://www.instagram.com/sooraj.ka.dhan/',
   'https://medium.com/@shoryavardhaans2',
+  'https://orcid.org/0009-0009-1370-5230',
 ]
 /** One-line notes for profiles that need one (llms.txt, agents page). */
 export const PROFILE_NOTE: Record<string, string> = {
@@ -37,10 +40,10 @@ export function personNode(): Node {
     name: FULL_NAME, alternateName: [AUTHOR, 'Shorya'], givenName: AUTHOR, familyName: 'Gupta',
     url: SITE + '/', image: abs('/img/me.webp'),
     jobTitle: 'Developer: AI systems, web apps and hardware',
-    description: 'Developer from Kolkata, India, building AI systems, internal tools, web apps and embedded hardware. Open for roles and freelance work.',
+    description: BIO,
     address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressRegion: 'West Bengal', addressCountry: 'IN' },
     knowsAbout: ['AI agents', 'Web development', 'Embedded hardware', 'TypeScript', 'Python', 'Civic tech'],
-    memberOf: [{ '@type': 'Organization', name: '4MQ.org', url: 'https://4mq.org' }, { '@type': 'Organization', name: 'Bits&Bytes' }],
+    memberOf: [{ '@type': 'Organization', name: '4MQ.org', url: 'https://4mq.org' }, { '@type': 'Organization', name: 'Bits&Bytes', url: 'https://gobitsnbytes.org/fork' }],
     sameAs: SAME_AS,
   }
 }

@@ -1,6 +1,7 @@
 ---
 title: Frameonate
 tagline: Feedback on the frame, not in the inbox.
+summary: "Frame-accurate video review for editors and their clients: a reviewer types a 9-character code and pins notes to exact milliseconds, no account needed."
 status: validating
 year: 2026
 period: Nov 2026

@@ -1,6 +1,7 @@
 ---
 title: Gitling
 tagline: The GitHub client you design yourself.
+summary: "A local-first GitHub client and browser extension for developers who want GitHub to look their way, with presets, custom themes and no Gitling account."
 status: wip
 year: 2026
 period: Nov 2026

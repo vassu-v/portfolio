@@ -104,6 +104,8 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .now ul{list-style:none;display:flex;flex-direction:column;gap:4px}
 .now li{display:flex;gap:10px;font-size:14px;line-height:1.4;padding:7px 8px;margin:0 -8px;border-radius:9px;transition:background .25s}
 .now li:hover{background:var(--bg2)}
+.now .src{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:color .25s,text-decoration-color .25s}
+.now .src:hover{color:var(--green);text-decoration-color:currentColor}
 .now li i{width:5px;height:5px;border-radius:50%;background:var(--text3);margin-top:7px;flex-shrink:0;transition:background .25s,transform .25s}
 .now li:hover i{background:var(--green);transform:scale(1.5)}
 .now li span{color:var(--text3);display:block;font-size:12.5px}
@@ -358,6 +360,10 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 .hl-stats{margin-top:auto;padding-top:10px;display:flex;gap:22px}
 .hl-stats span{display:flex;flex-direction:column;font-size:12.5px;color:var(--text3)}
 .hl-stats b{font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.15;color:var(--green)}
+.hl-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.hl-src{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--text2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:color .25s,text-decoration-color .25s}
+.hl-src .arw{width:11px;height:11px}
+.hl-src:hover{color:var(--green);text-decoration-color:currentColor}
 .hl-c.link:hover{border-color:var(--text3)}
 .hl-c.link:hover h3{color:var(--green)}
 .hl-c.link:hover h3 .arw{transform:translate(2px,-2px);color:var(--green)}

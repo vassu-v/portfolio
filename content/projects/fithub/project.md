@@ -1,6 +1,7 @@
 ---
 title: FitHub
 tagline: Reps from a phone or a band.
+summary: "A rep counter for people training at home, using a phone's motion sensor or a DIY ESP8266 band, built in 3 hours."
 status: shipped
 stack: [ESP8266, MPU-6050, WebSocket]
 topics: [Hardware, Fitness]

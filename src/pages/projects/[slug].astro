@@ -49,10 +49,11 @@ const ctas = LINKS.filter(([k]) => p.links[k]).map(([k]) => k)
       <h1 class="rv">{p.title}</h1>
       <p class="sub rv">{p.question || p.tagline}</p>
       {p.question && <p class="tagline rv">{p.tagline}</p>}
+      {p.summary && <p class="summary rv">{p.summary}</p>}
       {ctas.length > 0 && <div class="ctas rv">{ctas.map((k, j) => <a class:list={['btn', { solid: j === 0 }]} href={p.links[k]} target="_blank" rel="noopener" data-cur={k}>{ctaLabel[k]}<Icon name="arw" /></a>)}</div>}
       <dl class="facts rv">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div class="fstack"><dt>Stack</dt><dd><span class="chips"><StackChips stack={p.stack} /></span></dd></div></dl>
     </div>
-    {p.stats.length > 0 && <div class="stats rv" style={`--n:${p.stats.length}`}>{p.stats.map(s => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>}
+    {p.stats.length > 0 && <div class="stats rv" style={`--n:${p.stats.length}`}>{p.stats.map(s => <div class="stat"><b>{s.value}</b>{s.source ? <a class="src" href={s.source} target="_blank" rel="noopener" data-cur="open">{s.label}<Icon name="arw" /></a> : <span>{s.label}</span>}</div>)}</div>}
     {cover && <div class="hero rv cover"><Figure image={cover} eager /></div>}
     <div class="body">
       <div class="prose rv" set:html={p.html} />

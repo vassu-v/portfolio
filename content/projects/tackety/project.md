@@ -1,6 +1,7 @@
 ---
 title: Tackety
 tagline: Support tickets, ranked by impact.
+summary: "An open-source support engine for small teams that sorts complaints into bugs or requests and ranks them by impact, running on one SQLite file."
 status: paused
 stack: [Python, FastAPI, SQLite]
 topics: [Open source, AI]
