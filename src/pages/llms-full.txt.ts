@@ -2,6 +2,7 @@
 // in full, experience, highlights, stack, structure. Generated from lib/dossier.ts at build.
 import type { APIRoute } from 'astro'
 import { getDossier, STRUCTURE, VOICE } from '../lib/dossier'
+import { PROFILE_NOTE } from '../lib/seo'
 import { SITE } from '../data/site'
 
 export const GET: APIRoute = async () => {
@@ -10,7 +11,7 @@ export const GET: APIRoute = async () => {
     `# ${p.name}`, '',
     `> ${p.role}. ${p.based}. Building for roughly ${p.yearsBuilding} years. ${p.status}. Email ${p.email}. Updated ${d.updated}.`, '',
     d.hero, '', ...d.about.flatMap(t => [t, '']),
-    `Profiles: ${(p.profiles as string[]).join(', ')}`, '',
+    `Profiles: ${(p.profiles as string[]).map(u => PROFILE_NOTE[u] ? `${u} (${PROFILE_NOTE[u]})` : u).join(', ')}`, '',
     '# Projects', '',
     ...d.projects.flatMap(x => [
       `## ${x.title}`, '', `URL: ${x.url}`, x.tagline && `Tagline: ${x.tagline}`, x.question && `Question: ${x.question}`,

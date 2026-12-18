@@ -394,6 +394,7 @@ main.swap{opacity:0;filter:blur(8px);transform:translateY(8px)}
 .find{grid-column:3;align-self:end;justify-self:end;display:flex;gap:10px;padding-bottom:12px}
 .fbox{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--text2);transition:border-color .25s,color .25s,background .25s}
 .fbox svg{width:26px;height:26px;fill:currentColor}
+.fbox.rough{border-style:dashed}
 .fname{position:absolute;bottom:calc(100% + 8px);left:50%;display:inline-flex;align-items:center;gap:3px;padding:4px 9px 4px 10px;border-radius:999px;background:var(--text);color:var(--bg);font-size:12.5px;font-weight:500;white-space:nowrap;opacity:0;transform:translate(-50%,4px);pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
 .fname .arw{width:12px;height:12px}
 .fbox:hover,.fbox:focus-visible{border-color:var(--green);color:var(--text);background:color-mix(in srgb,var(--green) 8%,var(--bg))}

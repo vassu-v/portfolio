@@ -3,7 +3,8 @@
 // The hero paragraph (same file, `hero:`) stays about me; projects get named here.
 // Left of the text, a sticky vertical column: "ask an AI who I am" (each logo opens that assistant
 // with the question filled in, data/ask.ts); bare logos, hover draws the oval and the ↗.
-// Bottom-right corner: GitHub and Instagram as logo boxes; the name rises above the box on hover.
+// Bottom-right corner: GitHub and Instagram as logo boxes, plus the second, rougher Instagram in a
+// dashed box; the name rises above the box on hover.
 // Phones: the column becomes a row above the text, the boxes sit below it.
 // As the page scrolls on, the boxes fly down into the bottom-right corner (#fdock) and stay docked,
 // footer included, instead of scrolling away; scrolling back up returns them.
@@ -23,42 +24,60 @@ const { html } = await getAbout()
     </div>
     <div class="about rv" set:html={html} />
     <div class="find rv">{FIND_ME.map(a =>
-      <a class="fbox" href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.name.toLowerCase()}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.name}<Icon name="arw" /></span>
+      <a class:list={['fbox', { rough: a.rough }]} href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.rough ? 'rough side' : a.name.toLowerCase()}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.rough ? 'Rough side' : a.name}<Icon name="arw" /></span>
       </a>)}
     </div>
   </div>
 </section>
 <div class="fdock" id="fdock" inert>{FIND_ME.map(a =>
-  <a class="fbox" href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.name.toLowerCase()}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.name}<Icon name="arw" /></span>
+  <a class:list={['fbox', { rough: a.rough }]} href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.rough ? 'rough side' : a.name.toLowerCase()}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.rough ? 'Rough side' : a.name}<Icon name="arw" /></span>
   </a>)}
 </div>
 <script>
   // The About boxes never scroll away: once they rise past the middle of the screen they fly down
   // into the bottom-right corner (shrinking on the way) and stay docked, footer included. Scrolling
-  // back up flies them home. FLIP: the dock is the only moving element; the in-flow boxes just hide.
+  // back up flies them home. Only the dock moves; the in-flow boxes just hide while it is out.
+  // Driven per frame, not by a fixed keyframe, so fast scrolling can't bend or snap the path:
+  // going out it starts from a snapshot (or just pops in if the boxes are already off screen),
+  // coming home it chases the boxes' live position, held to the screen (or fades if that spot
+  // was already off screen when it started).
   const dock = document.getElementById('fdock'), find = document.querySelector<HTMLElement>('#about .find')
   if (dock && find) {
     const still = matchMedia('(prefers-reduced-motion: reduce)')
-    let on = false, anim: Animation | null = null, raf = 0
-    // where the in-flow boxes are, expressed as a transform of the docked row
-    const home = () => {
-      const a = find.getBoundingClientRect(), b = dock.getBoundingClientRect(), k = a.height / b.height
-      return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${k})`
+    const D = 560, ease = (p: number) => 1 - (1 - p) ** 3
+    type Pose = { x: number; y: number; k: number }
+    let on = false, run = 0, raf = 0
+    const offset = (): Pose & { seen: boolean } => {
+      const a = find.getBoundingClientRect(), b = dock.getBoundingClientRect()
+      return { x: a.left - b.left, y: a.top - b.top, k: a.height / b.height, seen: a.bottom > 0 && a.top < innerHeight }
+    }
+    const put = (t: Pose, o = 1) => { dock.style.transform = `translate(${t.x}px,${t.y}px) scale(${t.k})`; dock.style.opacity = String(o) }
+    const done = () => {
+      dock.style.transform = dock.style.opacity = ''
+      if (!on) { find.classList.remove('docked'); dock.classList.remove('on'); dock.inert = true }
+    }
+    const play = () => {
+      const id = ++run, t0 = performance.now()
+      if (still.matches) { find.classList.toggle('docked', on); done(); return }
+      const start = offset(), pop = !start.seen
+      find.classList.add('docked')
+      const step = (now: number) => {
+        if (id !== run) return
+        const p = Math.min(1, (now - t0) / D), e = ease(p)
+        if (on) pop ? put({ x: 0, y: 14 * (1 - e), k: .85 + .15 * e }, e) : put({ x: start.x * (1 - e), y: start.y * (1 - e), k: 1 + (start.k - 1) * (1 - e) })
+        else if (pop) put({ x: 0, y: 14 * e, k: 1 - .15 * e }, 1 - e)
+        else { const t = offset(), y = Math.min(Math.max(t.y, -dock.getBoundingClientRect().top), innerHeight - dock.getBoundingClientRect().top); put({ x: t.x * e, y: y * e, k: 1 + (t.k - 1) * e }) }
+        p < 1 ? requestAnimationFrame(step) : done()
+      }
+      requestAnimationFrame(step)
     }
     const set = (next: boolean) => {
       if (next === on) return
-      on = next; anim?.cancel(); anim = null
+      on = next
       if (on) { dock.classList.add('on'); dock.inert = false }
-      if (still.matches) { find.classList.toggle('docked', on); if (!on) { dock.classList.remove('on'); dock.inert = true }; return }
-      const from = home()
-      find.classList.add('docked')
-      anim = dock.animate(on
-        ? [{ transform: from }, { transform: 'none' }]
-        : [{ transform: 'none' }, { transform: from }],
-        { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)' })
-      anim.onfinish = () => { anim = null; if (!on) { find.classList.remove('docked'); dock.classList.remove('on'); dock.inert = true } }
+      play()
     }
     const check = () => { raf = 0; const t = find.getBoundingClientRect().top; set(on ? t < innerHeight * 0.5 : t < innerHeight * 0.45) }
     addEventListener('scroll', () => { raf ||= requestAnimationFrame(check) }, { passive: true })

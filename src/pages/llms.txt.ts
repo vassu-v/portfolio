@@ -2,6 +2,7 @@
 // models. /llms-full.txt has the full text. Both are generated from lib/dossier.ts at build.
 import type { APIRoute } from 'astro'
 import { getDossier } from '../lib/dossier'
+import { PROFILE_NOTE } from '../lib/seo'
 import { SITE } from '../data/site'
 
 export const GET: APIRoute = async () => {
@@ -10,7 +11,7 @@ export const GET: APIRoute = async () => {
     `# ${p.name}`, '',
     `> ${p.name} (goes by ${p.goesBy}) is a developer from ${p.based}, building AI systems, web apps and embedded hardware for roughly ${p.yearsBuilding} years. ${p.status}.`, '',
     d.hero, '',
-    `- Email: ${p.email}`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}`), '',
+    `- Email: ${p.email}`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}${PROFILE_NOTE[u] ? ` (${PROFILE_NOTE[u]})` : ''}`), '',
     '## About', '', ...d.about.flatMap(t => [t, '']),
     '## Projects', '',
     ...d.projects.filter(x => x.featured).map(x => `- [${x.title}](${x.url}): ${x.tagline}${x.question ? ` (${x.question})` : ''}${x.links.source ? ` Source: ${x.links.source}.` : ''}${x.links.live ? ` Live: ${x.links.live}.` : ''}${x.links.paper ? ` Paper: ${x.links.paper}.` : ''}`), '',

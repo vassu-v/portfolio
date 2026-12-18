@@ -5,7 +5,7 @@ import { getAbout, getHighlights, getPosts, getProjects, ageAt, statusLabel, typ
 import { EXPERIENCE } from '../data/experience'
 import { TOOLS, CHIPS } from '../data/stack'
 import { AUTHOR, SHORT, SITE, EMAIL, CAL, GITHUB_USER, DEFAULT_OG } from '../data/site'
-import { FULL_NAME, SAME_AS } from './seo'
+import { FULL_NAME, SAME_AS, PROFILE_NOTE } from './seo'
 
 export const plain = (h: string): string => h.replace(/<[^>]+>/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, x) => String.fromCodePoint(parseInt(x, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/\s([.,;:!?)])/g, '$1').trim()
@@ -84,7 +84,7 @@ export async function getDossier(): Promise<Dossier> {
       name: FULL_NAME, goesBy: SHORT, alsoWritten: AUTHOR, role: 'Student developer (builder): AI agents, web apps, embedded hardware',
       based: 'Kolkata, West Bengal, India', age, buildingSince: 'age 14', yearsBuilding: Math.max(1, age - 14),
       status: 'Open for roles and freelance work (AI systems, internal tools, UI, web apps, hardware prototypes)',
-      email: EMAIL, bookACall: CAL, site: SITE + '/', github: `https://github.com/${GITHUB_USER}`, profiles: SAME_AS,
+      email: EMAIL, bookACall: CAL, site: SITE + '/', github: `https://github.com/${GITHUB_USER}`, profiles: SAME_AS, profileNotes: PROFILE_NOTE,
     },
     hero: plain(about.hero),
     about: paras(about.html),

@@ -15,8 +15,13 @@ export const SAME_AS = [
   'https://www.linkedin.com/in/shoryavardhaan',
   'https://x.com/shoryavardhaan',
   'https://www.instagram.com/let_shorya.be/',
+  'https://www.instagram.com/sooraj.ka.dhan/',
   'https://medium.com/@shoryavardhaans2',
 ]
+/** One-line notes for profiles that need one (llms.txt, agents page). */
+export const PROFILE_NOTE: Record<string, string> = {
+  'https://www.instagram.com/sooraj.ka.dhan/': 'the rough side: behind-the-scenes and unfiltered',
+}
 /** Build with NOINDEX=1 for preview deploys (workers.dev), so they never compete with the real site. */
 export const NOINDEX = !!(process.env.NOINDEX && process.env.NOINDEX !== '0')
 
