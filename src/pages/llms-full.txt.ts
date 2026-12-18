@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
       [x.period || x.year, x.statusLabel, x.role, x.license].filter(Boolean).join(' · '),
       x.stack.length ? `Stack: ${x.stack.join(', ')}` : '', x.topics.length ? `Topics: ${x.topics.join(', ')}` : '',
       ...Object.entries(x.links).map(([k, u]) => `${k[0]!.toUpperCase() + k.slice(1)}: ${u}`),
-      ...x.stats.map(s => `- ${s.value}: ${s.label}`), '', ...x.body.flatMap(t => [t, '']),
+      ...x.stats.map(s => `- ${s.value}: ${s.label}${s.source ? ` (source: ${s.source})` : ''}`), '', ...x.body.flatMap(t => [t, '']),
     ]),
     '# Writing', '',
     ...d.posts.flatMap(x => [

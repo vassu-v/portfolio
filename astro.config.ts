@@ -6,6 +6,7 @@ import { remarkContainers } from './src/lib/markdown/remark-containers'
 import { rehypeSite } from './src/lib/markdown/rehype-site'
 import { githubCache } from './src/integrations/github-cache'
 import { contentMedia } from './src/integrations/content-media'
+import { lastmodMap } from './src/integrations/sitemap-lastmod'
 import { SITE } from './src/data/site'
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -21,7 +22,11 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'Geist', cssVariable: '--font-geist', weights: ['400 700'], styles: ['normal'], subsets: ['latin'], fallbacks: ['system-ui', 'sans-serif'] },
     { provider: fontProviders.google(), name: 'Geist Mono', cssVariable: '--font-geist-mono', weights: ['400 500'], styles: ['normal'], subsets: ['latin'], fallbacks: ['ui-monospace', 'monospace'] },
   ],
-  integrations: [contentMedia(), sitemap({ filter: page => !page.includes('/resume/') }), githubCache()],
+  integrations: [contentMedia(), sitemap({
+    filter: page => !page.includes('/resume/'),
+    // real per-page dates (post dates, git history), never the build time
+    serialize: (() => { const lm = lastmodMap(); return item => { const d = lm.get(new URL(item.url).pathname); return d ? { ...item, lastmod: d } : item } })(),
+  }), githubCache()],
   markdown: {
     // Same output as the old markdown-it setup: no smart quotes, GFM tables/footnotes,
     // `::: pull` / `::: note` containers, definition lists, heading anchors, figures, wrapped code.
