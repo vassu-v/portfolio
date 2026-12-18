@@ -2,13 +2,13 @@
 //   a post          its `updated` date, else its publish date
 //   a tag page      the newest post carrying that tag; /blog/ and /blog/tags/ the newest post
 //   everything else the last git commit that touched the files the page is built from
-// If the checkout is shallow (some CI clones), git dates would all be the clone's tip, so those
-// pages get no lastmod rather than a wrong one.
+// A shallow checkout (CI clones) first tries to fetch its history; if it can't, those pages get no
+// lastmod rather than a wrong one.
 import { execSync } from 'node:child_process'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { slugify } from '../lib/text'
 
-const sh = (cmd: string) => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() } catch { return '' } }
+const sh = (cmd: string, timeout = 30_000) => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'], timeout }).toString().trim() } catch { return '' } }
 const day = (iso: string) => iso.slice(0, 10)
 
 function gitDate(paths: string[]): string | null {
@@ -45,6 +45,8 @@ export function lastmodMap(): Map<string, string> {
     const d = newest(posts.filter(p => p.tags.includes(t)))
     if (d) m.set(`/blog/tags/${slugify(t)}/`, d)
   }
+  // CI (Cloudflare Workers Builds) clones only the tip: fetch the history once, and give up quietly if that fails
+  if (sh('git rev-parse --is-shallow-repository') === 'true') sh('git fetch --unshallow --quiet', 90_000)
   if (sh('git rev-parse --is-shallow-repository') !== 'false') return m
 
   // content and the page's own template only; site-wide layout tweaks would mark every page as new
