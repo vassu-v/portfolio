@@ -26,9 +26,10 @@ export async function syncMedia(log: (m: string) => void = () => {}): Promise<nu
       const { dir, name } = parse(rel)
       const outDir = join(MEDIA_DIR, kind, dir)
       const out = join(outDir, name + '.webp'), th = join(outDir, name + '.th.webp'), sm = join(outDir, name + '.sm.webp')
-      want.add(out); want.add(th); want.add(sm)
+      const og = join(outDir, name + '.og.jpg')
+      want.add(out); want.add(th); want.add(sm); want.add(og)
       const t = statSync(src).mtimeMs
-      if (existsSync(out) && existsSync(th) && statSync(out).mtimeMs >= t && statSync(th).mtimeMs >= t && existsSync(sm) && statSync(sm).mtimeMs >= t) continue
+      if (existsSync(out) && existsSync(th) && statSync(out).mtimeMs >= t && statSync(th).mtimeMs >= t && existsSync(sm) && statSync(sm).mtimeMs >= t && existsSync(og) && statSync(og).mtimeMs >= t) continue
       mkdirSync(outDir, { recursive: true })
       const animated = /\.gif$/i.test(src)
       const meta = await sharp(src, { animated }).metadata()
@@ -37,6 +38,8 @@ export async function syncMedia(log: (m: string) => void = () => {}): Promise<nu
       await sharp(src).resize(144, 144, { fit: 'cover' }).webp({ quality: 78 }).toFile(th)
       // small copy (400px wide) for images shown small, like the home Highlights cards
       await sharp(src).resize({ width: 400, withoutEnlargement: true }).webp({ quality: 78 }).toFile(sm)
+      // link-preview copy: 1200x630 JPEG (every app shows JPEG; WebP fails on some), cropped to the busiest part
+      await sharp(src).resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention }).flatten({ background: '#0b0b0c' }).jpeg({ quality: 82, mozjpeg: true }).toFile(og)
       n++
       log(`media: ${kind}/${rel}`)
     }

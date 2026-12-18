@@ -16,6 +16,7 @@ import { AUTHOR, DEFAULT_OG, FAVICON, SITE } from '../data/site'
 import { themeBootstrap } from '../lib/theme'
 import { ORB_BOOT } from '../lib/orb'
 import { absUrl } from '../lib/text'
+import { imgSize } from '../lib/img-size'
 import { jsonLd, NOINDEX, SAME_AS, FULL_NAME } from '../lib/seo'
 
 export interface OpenGraph {
@@ -50,7 +51,14 @@ interface Props {
   schema?: Record<string, unknown>[]
 }
 const { title, ogTitle, description, og, crt, mode = false, bodyAttrs = {}, feed = false, schema = [] } = Astro.props
-const ogImage = og ? absUrl(og.image || DEFAULT_OG, SITE) : null
+// content images get a 1200x630 JPEG share copy (integrations/content-media.ts): use it for previews
+const shareCopy = (u: string | null | undefined) => (u && /\/media\/.+\.webp$/.test(u) ? u.replace(/(\.sm|\.th)?\.webp$/, '.og.jpg') : u)
+const ogImage = og ? shareCopy(absUrl(og.image || DEFAULT_OG, SITE)) : null
+// width/height/type let Facebook and WhatsApp show the card on the very first share (without them
+// the crawler may skip the image until it has fetched it once)
+const ogPath = ogImage?.startsWith(SITE) ? ogImage.slice(SITE.length) : null
+const ogSize = ogPath ? imgSize(ogPath) : null
+const ogType = ogImage ? ({ png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' } as Record<string, string>)[ogImage.split('?')[0]!.split('.').pop()!.toLowerCase()] : undefined
 /** Microsoft Clarity project (heatmaps, session recordings). Production builds only, never dev or NOINDEX previews.
  *  The tag loads only on the visitor's first wheel scroll, pointer move, tap or keypress (not the "scroll"
  *  event: the page fires that itself while loading), so it never weighs on the first load (visits with no interaction at all aren't recorded). Disclosed in the footer and on /privacy/. */
@@ -73,8 +81,15 @@ const CLARITY = import.meta.env.PROD && !NOINDEX ? 'ztuov2qjpv' : null
 <meta property="og:description" content={description}>
 {!og.noCanonical && <meta property="og:url" content={SITE + og.path}>}
 <meta property="og:image" content={ogImage}>
+<meta property="og:image:secure_url" content={ogImage}>
+{ogType && <meta property="og:image:type" content={ogType}>}
+{ogSize && <><meta property="og:image:width" content={String(ogSize.w)}><meta property="og:image:height" content={String(ogSize.h)}></>}
 {og.imageAlt && <meta property="og:image:alt" content={og.imageAlt}>}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={ogTitle ?? title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+{og.imageAlt && <meta name="twitter:image:alt" content={og.imageAlt}>}
 <meta name="twitter:site" content="@shoryavardhaan">
 {og.published && <meta property="article:published_time" content={og.published}>}
 {og.modified && <meta property="article:modified_time" content={og.modified}>}
