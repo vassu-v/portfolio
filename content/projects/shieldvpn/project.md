@@ -1,6 +1,7 @@
 ---
 title: ShieldVPN
 tagline: System-wide ad and tracker blocking for Android.
+summary: "System-wide ad and tracker blocking for Android, using Brave's adblock-rust engine behind a local DNS-only VPN, with no root and one toggle."
 status: personal
 year: 2026
 period: Nov 2026

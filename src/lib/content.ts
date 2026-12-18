@@ -32,6 +32,8 @@ export interface Post {
   precision: 'day' | 'month'
   dateLabel: string
   updated: string | null
+  /** "Updated 3 Dec 2026" on the byline, when `updated` is set */
+  updatedLabel: string | null
   category: string
   tags: string[]
   hero: string | null
@@ -62,6 +64,11 @@ export const statusLabel = (s: string) => STATUS[s as ProjectStatus] ?? s
 export const LINKS = [['live', 'Live'], ['source', 'Source'], ['paper', 'Paper']] as const
 export type LinkKind = (typeof LINKS)[number][0]
 
+/** A figure; `source` is a public page that proves it. */
+export interface Stat { value: string; label: string; source?: string }
+/** GitHub star/fork counts are proven by the repo itself. */
+const GH_STAT = /github stars?|forks?$/i
+
 export interface Project {
   entry: ProjectEntry
   slug: string
@@ -77,13 +84,15 @@ export interface Project {
   stack: string[]
   topics: string[]
   links: Partial<Record<LinkKind, string>>
-  stats: { value: string; label: string }[]
+  stats: Stat[]
   images: ProjectImage[]
   featured: boolean
   order: number
   /** shown on the home Work list (see content.config.ts) */
   home: { order: number; side: string; links?: LinkKind[] } | null
   draft: boolean
+  /** plain one-sentence summary ('' when not set) */
+  summary: string
   description: string
   html: string
   toc: TocItem[]
@@ -106,7 +115,7 @@ function toPost(e: PostEntry): Post {
     title: d.title, subtitle: d.subtitle, summary: d.summary ?? '',
     description: d.description || d.summary || d.subtitle || clip(m.text),
     date: d.date, precision: d.datePrecision, dateLabel: fmtDate(d.date, d.datePrecision),
-    updated: d.updated ?? null,
+    updated: d.updated ?? null, updatedLabel: d.updated ? fmtDate(d.updated, 'day') : null,
     category: d.category, tags: d.tags,
     hero, heroAlt: d.heroAlt, heroCaption: d.heroCaption, heroSize: imgSize(hero),
     draft: d.draft, featured: d.featured,
@@ -131,11 +140,12 @@ function toProject(e: ProjectEntry): Project {
     entry: e, slug: e.id, url: `/projects/${e.id}/`,
     title: d.title, tagline: d.tagline, question: d.question,
     year: d.year, period: d.period, role: d.role, status: d.status, license: d.license,
-    stack: d.stack, topics: d.topics, links, stats: d.stats,
+    stack: d.stack, topics: d.topics, links,
+    stats: d.stats.map(s => ({ ...s, source: s.source ?? (GH_STAT.test(s.label) && links.source?.includes('github.com') ? links.source : undefined) })),
     images: d.images.map(im => { const src = mediaUrl('projects', e.id, im.src)!, s = imgSize(src); return { ...im, src, width: s?.w ?? null, height: s?.h ?? null } }),
     home: d.home,
-    featured: d.featured, order: d.order, draft: d.draft,
-    description: d.description || metaDescription(d.tagline, plainTokens(m.text)),
+    featured: d.featured, order: d.order, draft: d.draft, summary: d.summary ?? '',
+    description: d.description || d.summary || metaDescription(d.tagline, plainTokens(m.text)),
     html: liveTokens(e.rendered?.html ?? ''), toc: m.toc, text: plainTokens(m.text),
   }
 }
@@ -184,7 +194,7 @@ export async function getHomeWork(): Promise<WorkItem[]> {
 
 export interface Highlight {
   slug: string; order: number; meta: string; title: string; wide: boolean; href: string | null
-  stat: string | null; stats: { value: string; label: string }[]; quote: { text: string; by: string; role: string } | null
+  stat: string | null; stats: Stat[]; source: { url: string; label: string } | null; quote: { text: string; by: string; role: string } | null
   img: { src: string; alt: string } | null
   /** the card text, rendered from the Markdown body */
   html: string
@@ -197,6 +207,7 @@ export async function getHighlights(): Promise<Highlight[]> {
     return {
       slug: e.id, order: d.order, meta: d.meta, title: d.title, wide: d.wide, href: d.href ?? null,
       stat: d.stat ?? null, stats: d.stats, quote: d.quote ?? null,
+      source: d.source ? { url: d.source, label: d.sourceLabel || new URL(d.source).hostname.replace(/^www\./, '') } : null,
       img: d.image ? { src: mediaUrl('highlights', e.id, d.image)!, alt: d.imageAlt } : null,
       html: liveTokens(e.rendered?.html ?? ''),
     }

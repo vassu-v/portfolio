@@ -1,6 +1,7 @@
 ---
 title: ChemX
 tagline: Physical chemistry simulator controlled from a browser.
+summary: "A physical chemistry simulator for students, controlled from a browser and running on an Arduino with 2 KB of RAM."
 question: What if you could slow a reaction down and touch it?
 year: 2025
 period: Dec 2024 – Feb 2025

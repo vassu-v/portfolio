@@ -1,6 +1,7 @@
 ---
 title: S.H.O.A.V.
 tagline: A bodyguard for web agents.
+summary: "An MCP server that gives AI agents a real browser with a rule-based guard against clickjacking, dark patterns and hidden prompt injection, built for Genesis Hackathon 2026."
 status: shipped
 year: 2026
 period: Oct 2026

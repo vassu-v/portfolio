@@ -1,6 +1,7 @@
 ---
 title: Switchyard
 tagline: One CLI for all my agents.
+summary: "A local daemon and CLI for developers who run several coding agents, keeping one live session each for 4 of them: agy, Claude Code, OpenCode and Codex."
 status: wip
 year: 2026
 period: Oct 2026

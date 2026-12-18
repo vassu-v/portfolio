@@ -1,6 +1,7 @@
 ---
 title: SarkarSathi
 tagline: AI co-pilot for municipal accountability in India.
+summary: "An AI co-pilot that follows citizen complaints through Indian municipal offices, built by a 5-person team and placed in the top 1,000 of 26,000+ India Innovates entries."
 question: Can a citizen complaint survive a municipal office?
 year: 2026
 period: Jan – Mar 2026

@@ -1,6 +1,7 @@
 ---
 title: Planning Research
 tagline: Exposing brittle AI reasoning that high success rates hide.
+summary: "An open research preprint for people building AI agents, showing how a high planning success rate can hide brittle reasoning, published on Zenodo in 2026."
 question: Does a high success rate mean the agent understood?
 year: 2026
 period: Late 2025 – Jan 2026
@@ -12,7 +13,7 @@ links:
   paper: https://zenodo.org/records/18196407
   source: https://github.com/vassu-v/action-vs-object-planning
 stats:
-  - { value: Jan 9, label: "Published on Zenodo, 2026" }
+  - { value: Jan 9, label: "Published on Zenodo, 2026", source: "https://zenodo.org/records/18196407" }
   - { value: Age 16, label: Written and published }
   - { value: "3", label: GitHub stars }
   - { value: MIT, label: Open licensed }

@@ -67,11 +67,16 @@ const projects = defineCollection({
     stack: strList.default([]),
     topics: strList.default([]),
     links: z.object({ live: z.url().optional(), source: z.url().optional(), paper: z.url().optional() }).default({}),
-    stats: z.array(z.object({ value: str, label: str })).default([]),
+    /** `source`: a public page that proves the figure (stats labelled GitHub stars/forks default
+     *  to the repo in links.source) */
+    stats: z.array(z.object({ value: str, label: str, source: z.url().optional() })).default([]),
     images: z.array(z.object({ src: z.string(), alt: str.default(''), caption: str.default('') })).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     draft: z.boolean().default(false),
+    /** one plain sentence: what it is, who it's for, one number from the page; shown under the
+     *  title and used as the meta description when set */
+    summary: str.optional(),
     description: str.optional(),
     /** on the home page's Work list: position (1 = first), the small grey side note, and which
      *  links to show there (default: all of `links`). The hover fan shows the first three `images`. */
@@ -97,8 +102,12 @@ const highlights = defineCollection({
     href: str.optional(),
     /** a big figure under the text */
     stat: str.optional(),
-    /** several small figures side by side */
-    stats: z.array(z.object({ value: str, label: str })).default([]),
+    /** several small figures side by side; `source` links a figure to its public proof */
+    stats: z.array(z.object({ value: str, label: str, source: z.url().optional() })).default([]),
+    /** a public page that backs the card up (event page, record, profile), shown as a small link;
+     *  `sourceLabel` names it (default: the site's hostname) */
+    source: z.url().optional(),
+    sourceLabel: str.optional(),
     /** an image file in the folder, shown as a tilted print */
     image: str.optional(),
     imageAlt: str.default(''),

@@ -1,6 +1,7 @@
 ---
 title: LiFi Mesh
 tagline: Off-grid IR mesh that turns street lamps into emergency nodes.
+summary: "An off-grid infrared mesh that turns solar street lamps into message relays when phone towers fail, held stable across multiple hops in live testing."
 question: What if street lamps carried messages when towers fail?
 year: 2025
 period: Dec 2025 – Jan 2026
