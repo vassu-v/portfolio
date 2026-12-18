@@ -5,6 +5,8 @@
 // with the question filled in, data/ask.ts); bare logos, hover draws the oval and the ↗.
 // Bottom-right corner: GitHub and Instagram as logo boxes; the name rises above the box on hover.
 // Phones: the column becomes a row above the text, the boxes sit below it.
+// Once the boxes scroll away above, a smaller copy docks in the bottom-right corner (#fdock) and
+// stays until the footer, which has the same links, comes into view.
 import { getAbout } from '../../../lib/content'
 import { ASK_AI, ASK_QUESTION, FIND_ME } from '../../../data/ask'
 import Icon from '../../icons/Icon.astro'
@@ -27,3 +29,17 @@ const { html } = await getAbout()
     </div>
   </div>
 </section>
+<div class="fdock" id="fdock" inert>{FIND_ME.map(a =>
+  <a class="fbox" href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.name.toLowerCase()}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.name}<Icon name="arw" /></span>
+  </a>)}
+</div>
+<script>
+  const dock = document.getElementById('fdock'), find = document.querySelector('#about .find'), foot = document.querySelector('.site-ft')
+  if (dock && find && 'IntersectionObserver' in window) {
+    let past = false, footIn = false
+    const set = () => { const on = past && !footIn; dock.classList.toggle('on', on); dock.inert = !on }
+    new IntersectionObserver(([e]) => { past = !e!.isIntersecting && e!.boundingClientRect.bottom < 0; set() }).observe(find)
+    if (foot) new IntersectionObserver(([e]) => { footIn = e!.isIntersecting; set() }).observe(foot)
+  }
+</script>
