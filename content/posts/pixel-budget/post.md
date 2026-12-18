@@ -1,5 +1,6 @@
 ---
 title: A 3D room on a laptop with no graphics card
+summary: "How this site's 3D room went from 95 ms to 6.7 ms a frame on a laptop with no graphics card: merged meshes, idle rendering and a per-visitor pixel budget."
 subtitle: My portfolio's first 3D room took 95 ms to draw one frame on my own laptop. Here's how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.
 date: 2026-10-17
 category: Building

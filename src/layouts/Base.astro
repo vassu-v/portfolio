@@ -8,11 +8,13 @@
 import { Font } from 'astro:assets'
 import '../styles/base.css'
 import '../styles/light.css'
+import '../styles/footer.css'
 import Cursor from '../components/shell/Cursor.astro'
 import Crt from '../components/shell/Crt.astro'
 import HireMenu from '../components/shell/HireMenu.astro'
 import { AUTHOR, DEFAULT_OG, FAVICON, SITE } from '../data/site'
 import { themeBootstrap } from '../lib/theme'
+import { ORB_BOOT } from '../lib/orb'
 import { absUrl } from '../lib/text'
 import { jsonLd, NOINDEX, SAME_AS, FULL_NAME } from '../lib/seo'
 
@@ -85,6 +87,7 @@ const CLARITY = import.meta.env.PROD && !NOINDEX ? 'ztuov2qjpv' : null
 <script type="application/ld+json" is:inline set:html={jsonLd(schema)} />
 {feed && <link rel="alternate" type="application/rss+xml" title={`${AUTHOR} · Writing`} href="/blog/feed.xml">}
 <script is:inline set:html={themeBootstrap(mode)} />
+<script is:inline set:html={ORB_BOOT} />
 <Font cssVariable="--font-geist" preload={[{ subset: 'latin' }]} />
 <Font cssVariable="--font-geist-mono" />
 {CLARITY && <script is:inline define:vars={{ id: CLARITY }}>(function(){var ev=['pointerdown','pointermove','keydown','wheel','touchstart'],go=function(){ev.forEach(function(e){removeEventListener(e,go,true)});(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id)};ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})})})();</script>}

@@ -1,5 +1,6 @@
 ---
 title: Nobody told me to start. That was the point.
+summary: "Shipping real things teaches what tutorials can't: what to build and why. Building in Kolkata with no ecosystem, the only thing I had was the problem."
 subtitle: Three years of shipping real things from Kolkata, and what nobody tells you about starting before you're supposed to.
 date: 2026-06-21
 category: Reflection

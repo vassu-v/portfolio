@@ -3,50 +3,41 @@
    The sheet is always paper (white, near-black ink) in either site theme. */
 
 .cv-bar{display:flex;justify-content:center;gap:8px;padding:28px 24px 20px}
-.sheet{--ink:#111;--ink2:#4a4a4a;--rule:#d9d9d9;--acc:#1a7f37;
-  width:210mm;min-height:297mm;margin:0 auto;padding:14mm 17mm 12mm;background:#fff;color:var(--ink);
-  border:1px solid var(--line2);border-radius:4px;font:10pt/1.42 var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{--ink:#111;--ink2:#444;--rule:#bdbdbd;--acc:#1a7f37;
+  width:210mm;min-height:297mm;margin:0 auto;padding:10mm 12.5mm 9mm;background:#fff;color:var(--ink);
+  border:1px solid var(--line2);border-radius:4px;font:9pt/1.32 var(--sans);-webkit-font-smoothing:antialiased;
+  font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0} /* ligatures break ATS text extraction */
 .sheet ::selection{background:#39d353;color:#06140a}
 .sheet a{color:inherit;text-decoration:none;transition:color .2s}
 .sheet a:hover{color:var(--acc)}
 .sheet b{font-weight:600}
+.sheet p,.sheet ul{margin:0}
 
 /* head */
-.s-head h1{font-size:23pt;font-weight:600;letter-spacing:-.03em;line-height:1.05}
-.s-pos{margin-top:4pt;font-size:11pt;color:var(--ink)}
-.s-contact{margin-top:6pt;font-size:9pt;color:var(--ink2)}
-.s-contact a{color:var(--ink);white-space:nowrap}
-.dot{margin:0 1pt;color:#9a9a9a}
+.s-head h1{font-size:20pt;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.s-pos{margin-top:2.5pt;font-size:10.5pt;font-weight:500}
+.s-contact{margin-top:3pt;font-size:8.8pt;color:var(--ink2)}
+.s-contact a{color:var(--ink)}
+.s-sep{color:#999}
 
 /* sections */
-.sheet section{margin-top:11pt}
-.sheet h2{font-size:10.5pt;font-weight:600;color:var(--ink);letter-spacing:-.005em;padding-bottom:3pt;margin-bottom:6pt;border-bottom:1px solid #9a9a9a}
-.s-item+.s-item{margin-top:6pt}
-.s-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10pt}
-.s-row h3{font-size:10.5pt;font-weight:400}
-.s-what{color:var(--ink2);margin-left:6pt}
-.s-when{flex-shrink:0;font-size:9pt;color:var(--ink2);font-variant-numeric:tabular-nums}
-.sheet ul{list-style:none}
-.s-item ul{margin-top:1.5pt}
-.s-item li{position:relative;padding-left:10pt}
-.s-item li+li{margin-top:1pt}
-.s-item li:before{content:"";position:absolute;left:1.5pt;top:.66em;width:3pt;height:3pt;border-radius:50%;background:#8a8a8a}
-.s-links{font-size:9pt;color:var(--ink2);white-space:nowrap}
-.s-links a{color:var(--ink);border-bottom:.5pt solid var(--rule)}
-
-/* awards + skills side by side */
-.s-split{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
-.s-awards li{display:flex;justify-content:space-between;gap:8pt;white-space:nowrap}
-.s-awards li+li{margin-top:1pt}
-.s-awards b{font-weight:500}
-.s-awards span{color:var(--ink2);text-align:right}
-.s-paper{margin-top:5pt;font-size:9pt;color:var(--ink2)}
-.s-paper a{color:var(--ink)}
-.s-skills{display:grid;grid-template-columns:auto 1fr;gap:1pt 8pt}
-.s-skills dt{font-weight:500}
-.s-skills dd{color:var(--ink2)}
-.s-quote{margin-top:12pt;padding-left:8pt;border-left:2pt solid var(--acc);font-size:9.5pt}
-.s-quote .by{margin-left:4pt;font-size:8.5pt;color:var(--ink2);white-space:nowrap}
+.sheet section{margin-top:6.5pt}
+.sheet h2{font-size:9.8pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding-bottom:1.5pt;margin-bottom:3.5pt;border-bottom:.8pt solid var(--ink)}
+.s-sum{color:var(--ink)}
+.s-item+.s-item{margin-top:3pt}
+.s-row{display:flex;justify-content:space-between;align-items:baseline;gap:10pt}
+.s-row a{color:var(--ink2)}
+.s-when{flex-shrink:0;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-item ul{margin-top:1pt;padding:0;list-style:none}
+.s-item li{padding-left:9pt;text-indent:-7pt}
+.s-b{color:#666}
+.s-list{list-style:none;padding:0}
+.s-list li{display:block}
+.s-list .s-when{white-space:normal}
+.s-list li+li{margin-top:.8pt}
+.s-list b{font-weight:600}
+.s-skills{list-style:none;padding:0}
+.s-skills li+li{margin-top:.8pt}
 
 /* screens narrower than the sheet: the paper becomes the column */
 @media screen and (max-width:860px){
@@ -55,13 +46,13 @@
   .sheet{width:auto;min-height:0;margin:0 12px;padding:24px 20px;font-size:15px;line-height:1.5}
   .s-head h1{font-size:30px}
   .s-pos{font-size:16px}
-  .s-contact,.s-links,.s-paper,.s-when{font-size:13.5px}
+  .s-contact,.s-when{font-size:13.5px}
   .s-links{white-space:normal;overflow-wrap:anywhere}
   .s-awards li{white-space:normal}
   .s-contact{display:flex;flex-direction:column;gap:6px}
-  .s-contact .dot{display:none}
+  .s-contact .s-sep{display:none}
   .sheet h2,.s-row h3{font-size:16px}
-  .s-row{flex-direction:column;gap:0}
+  .s-row,.s-list li{flex-direction:column;gap:0}
   .s-what{display:block;margin:0}
   .s-split{grid-template-columns:1fr}
   .s-split>div+div{margin-top:18px}

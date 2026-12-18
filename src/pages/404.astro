@@ -1,63 +1,221 @@
 ---
-// 404: "404" drawn as a commit map (the same squares as the home page's GitHub graph), the address
-// that missed, a line in my voice, and the ways back. Squares fill in column by column like weeks.
+// 404: a giant "4 ◯ 4" where the 0 is the site's green orb (the 4s light up green on hover). The ↗
+// is drawn on the ball's surface (a canvas, projected onto the sphere so it bends over the curve)
+// and turns to watch the cursor; it wanders on its own on touch screens. Clicking the orb rolls you
+// home with the orb transition (lib/orb.ts; the link holds an invisible .arw for it to start from). Under it: the address that missed, and a search over every
+// page, post and project, already filled in from that address, showing the three closest matches.
 import Page from '../layouts/Page.astro'
 import Icon from '../components/icons/Icon.astro'
 import { AUTHOR } from '../data/site'
+import { getPosts, getProjects } from '../lib/content'
 
-// 5x7 glyphs, 1 = a lit square
-const G: Record<string, string[]> = {
-  '4': ['10010', '10010', '10010', '11111', '00010', '00010', '00010'],
-  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
-}
-const PAD = 2
-const glyphs = ['4', '0', '4'].map(c => G[c]!)
-const COLS = PAD * 2 + glyphs.length * 5 + (glyphs.length - 1)
-// deterministic "activity": the digits are the two brightest greens, empty days around them, a few quiet ones at the edges
-let seed = 404
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-const cells: number[] = []
-for (let c = 0; c < COLS; c++) for (let r = 0; r < 7; r++) {
-  const gc = c - PAD, gi = Math.floor(gc / 6), gx = gc % 6
-  const lit = gc >= 0 && gi < glyphs.length && gx < 5 && glyphs[gi]![r]![gx] === '1'
-  const edge = c < PAD || c >= COLS - PAD
-  cells.push(lit ? (rnd() < .3 ? 3 : 4) : edge && rnd() < .18 ? 1 : 0)
-}
+type Item = [url: string, title: string, kind: string, about: string]
+const ITEMS: Item[] = [
+  ['/', 'Home', 'Page', 'who I am, work, writing'],
+  ['/projects/', 'Projects', 'Page', 'everything I have built'],
+  ['/blog/', 'Writing', 'Page', 'all posts'],
+  ['/resume/', 'Résumé', 'Page', 'one page, printable'],
+  ['/agents/', 'For agents', 'Page', 'the site for machines'],
+  ['/privacy/', 'Privacy', 'Page', 'analytics on this site'],
+  ...(await getProjects()).map((p): Item => [p.url, p.title, 'Project', p.tagline ?? '']),
+  ...(await getPosts()).filter(p => !p.external).map((p): Item => [p.url, p.title, 'Post', p.subtitle ?? '']),
+]
 ---
 <Page title={`404 · ${AUTHOR}`} description="This page doesn't exist." path="/404/" noCanonical page="blog-list">
   <meta slot="head" name="robots" content="noindex">
   <div class="wrap nf">
-    <div class="nf-map" role="img" aria-label="404" style={`--cols:${COLS}`}>
-      {cells.map((l, i) => <i class={`l${l}`} style={`--d:${Math.floor(i / 7) * 34 + (i % 7) * 6}ms`}></i>)}
-    </div>
-    <p class="nf-req"><span class="g">GET</span> <span id="nfPath">/this-page</span> <span class="c">→</span> <b>404</b> <span class="c">not found</span></p>
-    <h1>Nothing shipped here.</h1>
-    <p class="nf-sub">This page doesn't exist. Maybe it never did, maybe I moved it and forgot to leave a note. Either way, that's on me, not you.</p>
-    <div class="nf-acts">
-      <a class="btn solid" href="/" data-cur="home">Back home<Icon name="arw" /></a>
-      <a class="btn" href="/projects/" data-cur="open">Projects</a>
-      <a class="btn" href="/blog/" data-cur="read">Writing</a>
-    </div>
+    <h1 class="nf-big" aria-label="404">
+      <span class="f" aria-hidden="true">4</span>
+      <a class="nf-orb" id="nfOrb" href="/" aria-label="Back home" data-cur="take me home">
+        <span class="nf-hl"></span>
+        <canvas class="nf-cv" id="nfCv" aria-hidden="true"></canvas>
+        <span class="nf-face"><Icon name="arw" /></span>
+      </a>
+      <span class="f" aria-hidden="true">4</span>
+    </h1>
+    <p class="nf-req"><span class="g">GET</span> <span id="nfPath">/this-page</span> <span class="c">→</span> <b>404</b></p>
+    <p class="nf-h">This link pointed nowhere.</p>
+    <p class="nf-sub">Maybe the page never existed, maybe I moved it and forgot to leave a note. That's on me. Here's what's close:</p>
+
+    <label class="nf-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="nfQ" type="search" placeholder="Search pages, posts and projects" aria-label="Search pages, posts and projects" autocomplete="off" spellcheck="false" />
+    </label>
+    <ul class="nf-res" id="nfRes" data-items={JSON.stringify(ITEMS)} aria-live="polite"></ul>
   </div>
 </Page>
 
 <script>
-  const p = document.getElementById('nfPath')
-  if (p) p.textContent = decodeURI(location.pathname)
+  import { prefersReducedMotion } from '../lib/motion'
+  const path = decodeURI(location.pathname)
+  const pathEl = document.getElementById('nfPath')
+  if (pathEl) pathEl.textContent = path
+
+  // ---- search: words from the missed address, scored against every page ----
+  type Item = [string, string, string, string]
+  const list = document.getElementById('nfRes')!, q = document.getElementById('nfQ') as HTMLInputElement
+  const ITEMS = JSON.parse(list.dataset.items || '[]') as Item[]
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim()
+  const lev = (x: string, y: string) => {
+    const d = Array.from({ length: y.length + 1 }, (_, j) => j)
+    for (let i = 1; i <= x.length; i++) {
+      let prev = d[0]!; d[0] = i
+      for (let j = 1; j <= y.length; j++) { const t = d[j]!; d[j] = Math.min(d[j]! + 1, d[j - 1]! + 1, prev + (x[i - 1] === y[j - 1] ? 0 : 1)); prev = t }
+    }
+    return d[y.length]!
+  }
+  /** how well one query word matches a word of the page (1 = exact, 0 = nothing) */
+  const wordScore = (w: string, words: string[]) => {
+    let best = 0
+    for (const v of words) {
+      if (v === w) return 1
+      if ((w.length > 2 && v.startsWith(w)) || (v.length > 3 && w.startsWith(v))) best = Math.max(best, .8)
+      else if (w.length > 3 && v.length > 3) best = Math.max(best, 1 - lev(w, v) / Math.max(w.length, v.length) * 1.6)
+    }
+    return Math.max(0, best)
+  }
+  const score = (query: string, it: Item) => {
+    const qs = norm(query).split(' ').filter(w => w.length > 1 && !['blog', 'projects', 'project', 'the', 'and'].includes(w))
+    if (!qs.length) return 0
+    const words = norm(`${it[0]} ${it[1]} ${it[3]}`).split(' ')
+    return qs.reduce((s, w) => s + wordScore(w, words), 0) / qs.length
+  }
+  const arrow = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
+  const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+  // keyed: rows that stay don't move, new ones ease in, and the list's height glides to fit
+  const rows = new Map<string, HTMLLIElement>()
+  const row = ([u, t, k, ab]: Item) => {
+    const li = document.createElement('li')
+    li.innerHTML = `<a href="${esc(u)}" data-cur="go"><span class="k">${esc(k)}</span><span class="t">${esc(t)}${ab ? `<span class="a">${esc(ab)}</span>` : ''}</span>${arrow}</a>`
+    return li
+  }
+  let first = true
+  const render = () => {
+    const query = q.value
+    let top = ITEMS.map(it => [score(query, it), it] as const).filter(([s]) => s > .5).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, it]) => it)
+    if (!top.length) top = ITEMS.slice(0, 3) // nothing close: the main ways back
+    const h0 = list.offsetHeight
+    const keep = new Set(top.map(it => it[0]))
+    rows.forEach((li, u) => { if (!keep.has(u)) { li.remove(); rows.delete(u) } })
+    top.forEach((it, i) => {
+      let li = rows.get(it[0])
+      const fresh = !li
+      if (!li) { li = row(it); rows.set(it[0], li) }
+      if (list.children[i] !== li) list.insertBefore(li, list.children[i] ?? null)
+      if (fresh && !first && !reduce) li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })
+    })
+    const h1 = list.offsetHeight
+    if (!first && !reduce && h0 !== h1) list.animate({ height: [`${h0}px`, `${h1}px`] }, { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' })
+    first = false
+  }
+  const reduce = prefersReducedMotion()
+  q.value = norm(path.replace(/\/(blog|projects)\//, '/'))
+  render()
+  q.addEventListener('input', render)
+
+  // ---- the ↗ on the orb, drawn onto the sphere, watching the cursor ----
+  // The arrow's strokes are points on the ball (orthographic projection). Facing the cursor means
+  // rolling the ball so the arrow moves from the front toward that side: it bends over the curve and
+  // thins and fades toward the rim, like paint on a turning ball.
+  const orb = document.getElementById('nfOrb')!, cv = document.getElementById('nfCv') as HTMLCanvasElement
+  const ctx = cv.getContext('2d')!
+  // the ↗ from the icon (24-unit box, centre 12,12), as two strokes
+  const STROKES: [number, number][][] = [[[7, 17], [17, 7]], [[8, 7], [17, 7], [17, 16]]]
+  const SPAN = .085 // radians per icon unit: the arrow covers about 50° of the ball
+  let tx = 0, ty = 0, ax = 0, ay = -1, idle = !matchMedia('(hover:hover) and (pointer:fine)').matches
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return
+    idle = false
+    const r = orb.getBoundingClientRect()
+    tx = e.clientX - (r.left + r.width / 2); ty = e.clientY - (r.top + r.height / 2)
+  }, { passive: true })
+  const size = () => {
+    const d = orb.offsetWidth, dpr = Math.min(devicePixelRatio || 1, 2)
+    cv.width = cv.height = Math.round(d * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  }
+  size(); addEventListener('resize', size)
+  const draw = () => {
+    const d = orb.offsetWidth, R = d / 2
+    ctx.clearRect(0, 0, d, d)
+    const dist = Math.hypot(ax, ay), phi = Math.atan2(ay, ax)
+    const theta = Math.min(dist / 500, 1) * .95 // how far round the ball it has rolled
+    const rot = phi + Math.PI / 4 // turn the ↗ (which points at -45°) to point at the cursor
+    const cr = Math.cos(rot), sr = Math.sin(rot)
+    const ct = Math.cos(theta), st = Math.sin(theta), cp = Math.cos(phi), sp = Math.sin(phi)
+    // Rodrigues rotation about k = (-sin φ, cos φ, 0) by θ
+    const kx = -sp, ky = cp
+    const turn = (x: number, y: number, z: number): [number, number, number] => {
+      const dot = kx * x + ky * y
+      const cx = ky * z, cy = -kx * z, cz = kx * y - ky * x
+      return [x * ct + cx * st + kx * dot * (1 - ct), y * ct + cy * st + ky * dot * (1 - ct), z * ct + cz * st]
+    }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+    ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = R * .06; ctx.shadowOffsetY = R * .03
+    for (const st0 of STROKES) {
+      for (let s = 0; s < st0.length - 1; s++) {
+        const [x0, y0] = st0[s]!, [x1, y1] = st0[s + 1]!
+        const N = 14
+        let prev: [number, number, number] | null = null
+        for (let i = 0; i <= N; i++) {
+          const ux = (x0 + (x1 - x0) * i / N - 12) * SPAN, uy = (y0 + (y1 - y0) * i / N - 12) * SPAN
+          const a = ux * cr - uy * sr, b = ux * sr + uy * cr // in-plane turn
+          const p = turn(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b))
+          if (prev && p[2] > 0 && prev[2] > 0) {
+            const z = (p[2] + prev[2]) / 2
+            ctx.strokeStyle = `rgba(255,255,255,${Math.min(1, z * 2.4)})`
+            ctx.lineWidth = R * .075 * (.3 + .7 * z)
+            ctx.beginPath(); ctx.moveTo(R + prev[0] * R, R + prev[1] * R); ctx.lineTo(R + p[0] * R, R + p[1] * R); ctx.stroke()
+          }
+          prev = p
+        }
+      }
+    }
+  }
+  const loop = (now: number) => {
+    if (idle) { tx = Math.cos(now / 1700) * 380; ty = Math.sin(now / 1300) * 220 }
+    ax += (tx - ax) * .1; ay += (ty - ay) * .1
+    draw()
+    requestAnimationFrame(loop)
+  }
+  if (reduce) draw(); else requestAnimationFrame(loop)
 </script>
 
 <style>
-  .nf{padding-top:72px;padding-bottom:24px;max-width:760px}
-  .nf-map{--c:22px;--gap:5px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--c));grid-template-columns:repeat(var(--cols),var(--c));gap:var(--gap);width:max-content;max-width:100%}
-  .nf-map i{border-radius:5px;background:var(--g0);opacity:0;transform:scale(.6);animation:nfIn .5s var(--ease) var(--d) forwards}
-  .nf-map .l1{background:var(--g1)}.nf-map .l2{background:var(--g2)}.nf-map .l3{background:var(--g3)}.nf-map .l4{background:var(--g4)}
-  @keyframes nfIn{to{opacity:1;transform:none}}
-  .nf-req{margin-top:34px;font-family:var(--mono);font-size:14px;color:var(--text2);overflow-wrap:anywhere}
+  .nf{padding-top:56px;padding-bottom:24px;max-width:760px}
+  .nf-big{display:flex;align-items:center;gap:clamp(6px,2vw,18px);margin:0;font-size:clamp(130px,26vw,260px);font-weight:700;letter-spacing:-.06em;line-height:.8;color:color-mix(in srgb,var(--text) 10%,transparent);user-select:none}
+  .nf-orb{position:relative;flex-shrink:0;width:.74em;height:.74em;border-radius:50%;perspective:600px;
+    background:radial-gradient(circle at 34% 28%,color-mix(in srgb,#fff 60%,var(--green)) 0,var(--green) 24%,var(--green) 60%,color-mix(in srgb,#000 48%,var(--green)) 100%);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset -12px -16px 30px rgba(0,0,0,.22);transition:scale .5s var(--ease)}
+  .nf-orb:hover{scale:1.04}
+  .nf-hl{position:absolute;left:20%;top:13%;width:34%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);transform:rotate(-24deg);pointer-events:none}
+  .nf-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  /* invisible: only where the orb transition starts from */
+  .nf-face{position:absolute;left:50%;top:50%;width:.3em;height:.3em;margin:-.15em 0 0 -.15em;opacity:0}
+  .nf-face :global(.arw){display:block;width:100%;height:100%}
+  .nf-big .f{transition:color .6s ease,text-shadow .6s ease}
+  .nf-big:hover .f{color:color-mix(in srgb,var(--green) 75%,transparent);text-shadow:0 0 .18em color-mix(in srgb,var(--green) 55%,transparent);transition-duration:.35s}
+  .nf-req{margin-top:40px;font-family:var(--mono);font-size:14px;color:var(--text2);overflow-wrap:anywhere}
   .nf-req b{color:var(--text);font-weight:500}
   .nf-req .g{color:var(--green)}.nf-req .c{color:var(--text3)}
-  .nf h1{margin-top:14px;font-size:clamp(34px,5vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
-  .nf-sub{margin-top:14px;max-width:520px;font-size:18px;line-height:1.55;color:var(--text2)}
-  .nf-acts{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
-  @media (max-width:600px){.nf{padding-top:44px}.nf-map{--c:calc((100vw - 36px - 20 * 3px) / 21 - .5px);--gap:3px}.nf-map i{border-radius:3px}}
-  @media (prefers-reduced-motion:reduce){.nf-map i{animation:none;opacity:1;transform:none}}
+  .nf-h{margin-top:12px;font-size:clamp(30px,4.4vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.08;color:var(--text)}
+  .nf-sub{margin-top:12px;max-width:540px;font-size:17px;line-height:1.55;color:var(--text2)}
+  .nf-search{margin-top:24px;display:flex;align-items:center;gap:10px;padding:0 16px;height:50px;border:1px solid var(--line2);border-radius:14px;background:var(--bg);color:var(--text3);transition:border-color .25s}
+  .nf-search:focus-within{border-color:var(--green)}
+  .nf-search svg{width:18px;height:18px;flex-shrink:0}
+  .nf-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:16px}
+  .nf-res{list-style:none;margin:10px 0 0;padding:0}
+  .nf-res :global(a){display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:baseline;padding:13px 10px;margin:0 -10px;border-radius:10px;border-top:1px solid var(--line);transition:background .25s}
+  .nf-res :global(li:first-child a){border-top:0}
+  .nf-res :global(a:hover){background:var(--bg2)}
+  .nf-res :global(.k){font-size:13px;color:var(--text3)}
+  .nf-res :global(.t){font-size:16px;font-weight:500;color:var(--text)}
+  .nf-res :global(.t){min-width:0}
+  .nf-res :global(.a){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;font-size:14px;font-weight:400;color:var(--text3)}
+  .nf-res :global(.arw){color:var(--text3)}
+  .nf-res :global(a:hover .arw){color:var(--green);transform:translate(2px,-2px)}
+  @media (max-width:600px){
+    .nf{padding-top:36px}
+    .nf-big{font-size:34vw}
+    .nf-res :global(a){grid-template-columns:1fr auto}.nf-res :global(.k){display:none}
+  }
 </style>

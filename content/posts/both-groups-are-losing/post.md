@@ -1,5 +1,6 @@
 ---
 title: Both groups are losing. Just differently.
+summary: "Some students ship AI-built projects they can't explain; others ignore AI and fall behind. Go deep on what you want to master and hand the rest to AI."
 subtitle: One ships without understanding. The other learns syntax while the world moves on. Neither has figured out the actual question.
 date: 2026-04-15
 datePrecision: month

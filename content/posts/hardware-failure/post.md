@@ -1,5 +1,6 @@
 ---
 title: Why "needs vs. wants" is the wrong framework
+summary: "\"Needs vs. wants\" fails against algorithmic spending. Written with Dr. Richard Y. Kim: explain impulse spending through biology first, then build habits."
 subtitle: Teaching traditional financial literacy to a generation running on algorithmic desire engines, and what we're actually missing.
 date: 2026-02-01
 datePrecision: month

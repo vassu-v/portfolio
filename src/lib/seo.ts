@@ -15,11 +15,18 @@ export const SAME_AS = [
   'https://www.linkedin.com/in/shoryavardhaan',
   'https://x.com/shoryavardhaan',
   'https://www.instagram.com/let_shorya.be/',
+  'https://www.instagram.com/sooraj.ka.dhan/',
   'https://medium.com/@shoryavardhaans2',
 ]
+/** One-line notes for profiles that need one (llms.txt, agents page). */
+export const PROFILE_NOTE: Record<string, string> = {
+  'https://www.instagram.com/sooraj.ka.dhan/': 'the rough side: behind-the-scenes and unfiltered',
+}
 /** Build with NOINDEX=1 for preview deploys (workers.dev), so they never compete with the real site. */
 export const NOINDEX = !!(process.env.NOINDEX && process.env.NOINDEX !== '0')
 
+/** Google wants a time and zone on dates; posts carry a day, so pin it to midnight in Kolkata. */
+const isoTime = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+05:30`)
 const abs = (p: string) => (/^https?:/.test(p) ? p : SITE + p)
 const PERSON_ID = SITE + '/#person', SITE_ID = SITE + '/#website'
 type Node = Record<string, unknown>
@@ -29,8 +36,8 @@ export function personNode(): Node {
     '@type': 'Person', '@id': PERSON_ID,
     name: FULL_NAME, alternateName: [AUTHOR, 'Shorya'], givenName: AUTHOR, familyName: 'Gupta',
     url: SITE + '/', image: abs('/img/me.webp'),
-    jobTitle: 'Student developer',
-    description: 'Builder from Kolkata, India: AI agents, web apps and embedded hardware. Open for freelance work.',
+    jobTitle: 'Developer: AI systems, web apps and hardware',
+    description: 'Developer from Kolkata, India, building AI systems, internal tools, web apps and embedded hardware. Open for roles and freelance work.',
     address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressRegion: 'West Bengal', addressCountry: 'IN' },
     knowsAbout: ['AI agents', 'Web development', 'Embedded hardware', 'TypeScript', 'Python', 'Civic tech'],
     memberOf: [{ '@type': 'Organization', name: '4MQ.org', url: 'https://4mq.org' }, { '@type': 'Organization', name: 'Bits&Bytes' }],
@@ -54,7 +61,7 @@ export function homeNode(description: string): Node {
 export function postNode(p: Post): Node {
   return {
     '@type': 'BlogPosting', '@id': abs(p.url) + '#post', headline: p.title, description: p.description,
-    url: abs(p.url), mainEntityOfPage: abs(p.url), datePublished: p.date, dateModified: p.updated ?? p.date,
+    url: abs(p.url), mainEntityOfPage: abs(p.url), datePublished: isoTime(p.date), dateModified: isoTime(p.updated ?? p.date),
     author: { '@id': PERSON_ID }, publisher: { '@id': PERSON_ID }, image: abs(p.hero ?? DEFAULT_OG),
     keywords: [...p.tags, ...p.keywords].join(', '), articleSection: p.category, wordCount: p.words, inLanguage: 'en',
     isPartOf: { '@type': 'Blog', '@id': SITE + '/blog/#blog', name: `${AUTHOR} · Writing`, url: SITE + '/blog/' },

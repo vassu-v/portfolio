@@ -16,8 +16,8 @@ stats:
   - { value: "3", label: Forks }
 images:
   - src: sarkarsathi_cm.webp
-    alt: Team demoing SarkarSathi on laptops to West Bengal officials at the India Innovates 2026 exhibition
-    caption: Demoing SarkarSathi to West Bengal officials at the India Innovates 2026 exhibition.
+    alt: Team demoing SarkarSathi on laptops to the Chief Minister of Delhi
+    caption: Demoing SarkarSathi to the Chief Minister of Delhi.
 featured: true
 order: 2
 home:

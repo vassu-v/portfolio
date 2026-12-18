@@ -6,6 +6,8 @@ import Page from '../../layouts/Page.astro'
 import Icon from '../../components/icons/Icon.astro'
 import TocList from '../../components/blog/TocList.astro'
 import Chip from '../../components/blog/Chip.astro'
+import Crumbs from '../../components/article/Crumbs.astro'
+import AuthorBox from '../../components/article/AuthorBox.astro'
 import { getPosts, getProjects, relatedPosts, slugify, tagUrl, type Post, type Project } from '../../lib/content'
 import { dims } from '../../lib/img-size'
 import { AUTHOR } from '../../data/site'
@@ -24,16 +26,18 @@ interface Props { post: Post; newer?: Post; older?: Post; related: Post[]; proje
 const { post: p, newer, older, related, project } = Astro.props
 const hs = p.heroSize
 const tall = !!hs && hs.h / hs.w > 0.9
+const trail: [string, string][] = [['Home', '/'], ['Writing', '/blog/'], [p.title, p.url]]
 const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
 ---
 <Page title={`${p.title} · ${AUTHOR}`} description={p.description} path={p.url} type="article" image={p.hero} imageAlt={p.heroAlt}
   published={p.date} modified={p.updated} tags={p.tags} active="blog" page="post" softCrt reading={p.title}
-  schema={[postNode(p), breadcrumbNode([['Home', '/'], ['Writing', '/blog/'], [p.title, p.url]])]}>
+  schema={[postNode(p), breadcrumbNode(trail)]}>
   <article class:list={['post', { 'has-toc': toc.length }]}>
     <div class="ahead">
-      <div class="crumbs rv"><a class="back" href="/blog/" data-cur="back"><Icon name="back" />Writing</a><a href={`/blog/?c=${slugify(p.category)}`} data-cur="filter">{p.category}</a></div>
+      <Crumbs items={trail}><a href={`/blog/?c=${slugify(p.category)}`} data-cur="filter">{p.category}</a></Crumbs>
       <h1 class="rv">{p.title}</h1>
       {p.subtitle && <p class="sub rv">{p.subtitle}</p>}
+      {p.summary && <p class="summary rv">{p.summary}</p>}
       <div class="byline rv"><img src="/img/me.webp" alt="" width="34" height="34"><span><b>Shoryavardhaan</b><span class="bm"><time datetime={p.date}>{p.dateLabel}</time><i class="sep"></i>{p.external ? `excerpt · ${p.readMinutes} min on ${p.platform}` : `${p.readMinutes} min read`}</span></span></div>
       {p.draft && <p class="draft">Draft, not published.</p>}
     </div>
@@ -47,6 +51,7 @@ const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
       {p.external && <div class="extnote"><p>This is the short version. The full piece is on {p.platform}.</p><a class="btn solid" href={p.external} target="_blank" rel="noopener" data-cur="open">Read on {p.platform}<Icon name="arw" /></a></div>}
       {project && <a class="projlink" href={project.url} data-cur="open"><span><small>The project</small><b>{project.title}</b><span>{project.tagline}</span></span><Icon name="next" /></a>}
       {p.tags.length > 0 && <div class="endtags">{p.tags.map(t => <Chip href={tagUrl(t)} cur="topic">{t}</Chip>)}</div>}
+      <AuthorBox />
     </div>
     <section class="more">
       <h2>Keep reading</h2>

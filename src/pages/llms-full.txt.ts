@@ -2,15 +2,16 @@
 // in full, experience, highlights, stack, structure. Generated from lib/dossier.ts at build.
 import type { APIRoute } from 'astro'
 import { getDossier, STRUCTURE, VOICE } from '../lib/dossier'
+import { PROFILE_NOTE } from '../lib/seo'
 import { SITE } from '../data/site'
 
 export const GET: APIRoute = async () => {
   const d = await getDossier(), p = d.person as Record<string, string | number | string[]>
   const L = [
     `# ${p.name}`, '',
-    `> ${p.role}. ${p.based}. Age ${p.age}, building for roughly ${p.yearsBuilding} years. ${p.status}. Email ${p.email}. Updated ${d.updated}.`, '',
+    `> ${p.role}. ${p.based}. Building for roughly ${p.yearsBuilding} years. ${p.status}. Email ${p.email}. Updated ${d.updated}.`, '',
     d.hero, '', ...d.about.flatMap(t => [t, '']),
-    `Profiles: ${(p.profiles as string[]).join(', ')}`, '',
+    `Profiles: ${(p.profiles as string[]).map(u => PROFILE_NOTE[u] ? `${u} (${PROFILE_NOTE[u]})` : u).join(', ')}`, '',
     '# Projects', '',
     ...d.projects.flatMap(x => [
       `## ${x.title}`, '', `URL: ${x.url}`, x.tagline && `Tagline: ${x.tagline}`, x.question && `Question: ${x.question}`,
@@ -22,7 +23,7 @@ export const GET: APIRoute = async () => {
     '# Writing', '',
     ...d.posts.flatMap(x => [
       `## ${x.title}`, '', `URL: ${x.url}`, `Published: ${x.date} · ${x.category} · ${x.tags.join(', ')}${x.external ? ` · original on ${x.platform}: ${x.external}` : ''}`,
-      x.subtitle, '', ...x.body.flatMap(t => [t, '']),
+      x.subtitle, ...(x.summary ? ['', `Summary: ${x.summary}`] : []), '', ...x.body.flatMap(t => [t, '']),
     ]),
     '# Experience', '',
     ...d.experience.flatMap(x => [`## ${x.name} (${x.type}${x.ongoing ? ', ongoing' : ''})`, '', ...x.roles.map(r => `- ${r.role}, ${r.period}`), '', x.desc, '']),

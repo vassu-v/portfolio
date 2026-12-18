@@ -1,5 +1,6 @@
 ---
 title: Why Indian developers can't get paid online, and how I fixed it
+summary: "Developers without Stripe access have no clean way to accept support. Buy4Chai is a self-hosted supporter page with Razorpay and UPI and no platform fees."
 subtitle: How a Reddit thread confirmed the problem was real. Everyone was just coping.
 date: 2026-05-01
 datePrecision: month

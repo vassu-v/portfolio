@@ -1,0 +1,17 @@
+---
+// Visible breadcrumb trail for posts and case studies: Home › Section › This page. The same
+// trail goes into the page's BreadcrumbList JSON-LD (see trail() and lib/seo.ts), so what a
+// visitor sees and what search engines read never drift apart. Extras (category, "Side project")
+// come in through the slot and sit after the trail.
+interface Props { items: [string, string][] }
+const { items } = Astro.props
+const last = items.length - 1
+---
+<nav class="crumbs rv" aria-label="Breadcrumb">
+  <ol>
+    {items.map(([name, href], i) => i < last
+      ? <li><a href={href} class:list={{ home: i === 0 }} data-cur={i === 0 ? 'home' : 'back'}>{name}</a></li>
+      : <li aria-current="page"><span>{name}</span></li>)}
+  </ol>
+  <slot />
+</nav>

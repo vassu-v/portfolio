@@ -5,7 +5,7 @@
 import Page from '../layouts/Page.astro'
 import { getDossier, STRUCTURE, VOICE, BRAND } from '../lib/dossier'
 import { AUTHOR, SITE } from '../data/site'
-import { breadcrumbNode } from '../lib/seo'
+import { breadcrumbNode, PROFILE_NOTE } from '../lib/seo'
 
 const d = await getDossier()
 const p = d.person as Record<string, string | number | string[]>
@@ -41,7 +41,7 @@ const ENDPOINTS: [string, string][] = [
         <dt>Age</dt><dd><span data-age>{p.age}</span>, building for roughly <span data-years>{p.yearsBuilding}</span> years</dd>
         <dt>Status</dt><dd>{p.status}</dd>
         <dt>Contact</dt><dd><a href={`mailto:${p.email}`}>{p.email}</a> · <a href={String(p.bookACall)} target="_blank" rel="noopener">book a call</a></dd>
-        <dt>Profiles</dt><dd>{(p.profiles as string[]).map((u, i) => <>{i > 0 && ' · '}<a href={u} target="_blank" rel="noopener">{u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></>)}</dd>
+        <dt>Profiles</dt><dd>{(p.profiles as string[]).map((u, i) => <>{i > 0 && ' · '}<a href={u} target="_blank" rel="noopener">{u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>{PROFILE_NOTE[u] && ` (${PROFILE_NOTE[u]})`}</>)}</dd>
       </dl>
       <div class="ag-p"><p>{d.hero}</p>{d.about.map(t => <p>{t}</p>)}</div>
     </section>

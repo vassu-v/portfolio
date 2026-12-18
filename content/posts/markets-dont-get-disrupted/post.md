@@ -1,5 +1,6 @@
 ---
 title: Markets don't get disrupted. They get aged out.
+summary: "The quiet threat to freelancers isn't AI but buyers who can build their own sites and copy. The affordable middle gets aged out; top-tier work survives."
 subtitle: Everyone's watching AI take jobs. That's not where the quiet danger is.
 date: 2026-05-15
 datePrecision: month

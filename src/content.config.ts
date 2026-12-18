@@ -22,7 +22,10 @@ const posts = defineCollection({
   schema: z.object({
     title: str,
     subtitle: str.default(''),
-    /** meta description; defaults to subtitle, then the first ~160 chars of the body */
+    /** one or two plain lines on what the post says; shown under the title, used as the meta
+     *  description, RSS description and llms.txt line when set */
+    summary: str.optional(),
+    /** meta description; defaults to summary, then subtitle, then the first ~160 chars of the body */
     description: str.optional(),
     date: isoDate,
     /** 'month' shows "Oct 2026" instead of "17 Oct 2026" */

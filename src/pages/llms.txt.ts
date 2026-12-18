@@ -2,22 +2,23 @@
 // models. /llms-full.txt has the full text. Both are generated from lib/dossier.ts at build.
 import type { APIRoute } from 'astro'
 import { getDossier } from '../lib/dossier'
+import { PROFILE_NOTE } from '../lib/seo'
 import { SITE } from '../data/site'
 
 export const GET: APIRoute = async () => {
   const d = await getDossier(), p = d.person as Record<string, string | number | string[]>
   const L = [
     `# ${p.name}`, '',
-    `> ${p.name} (goes by ${p.goesBy}) is a ${p.age}-year-old student developer from ${p.based}, building AI agents, web apps and embedded hardware for roughly ${p.yearsBuilding} years. ${p.status}.`, '',
+    `> ${p.name} (goes by ${p.goesBy}) is a developer from ${p.based}, building AI systems, web apps and embedded hardware for roughly ${p.yearsBuilding} years. ${p.status}.`, '',
     d.hero, '',
-    `- Email: ${p.email}`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}`), '',
+    `- Email: ${p.email}`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}${PROFILE_NOTE[u] ? ` (${PROFILE_NOTE[u]})` : ''}`), '',
     '## About', '', ...d.about.flatMap(t => [t, '']),
     '## Projects', '',
     ...d.projects.filter(x => x.featured).map(x => `- [${x.title}](${x.url}): ${x.tagline}${x.question ? ` (${x.question})` : ''}${x.links.source ? ` Source: ${x.links.source}.` : ''}${x.links.live ? ` Live: ${x.links.live}.` : ''}${x.links.paper ? ` Paper: ${x.links.paper}.` : ''}`), '',
     '## Side projects', '',
     ...d.projects.filter(x => !x.featured).map(x => `- [${x.title}](${x.url}): ${x.tagline}${x.links.source ? ` Source: ${x.links.source}.` : ''}`), '',
     '## Writing', '',
-    ...d.posts.map(x => `- [${x.title}](${x.url}) (${x.dateLabel}): ${x.subtitle}`), '',
+    ...d.posts.map(x => `- [${x.title}](${x.url}) (${x.dateLabel}): ${x.summary || x.subtitle}`), '',
     '## Experience', '',
     ...d.experience.map(x => `- ${x.name} (${x.type}): ${x.roles.map(r => `${r.role}, ${r.period}`).join('; ')}. ${x.desc}`), '',
     '## Highlights', '',
