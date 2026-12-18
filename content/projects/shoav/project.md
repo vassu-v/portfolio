@@ -5,7 +5,7 @@ summary: "An MCP server that gives AI agents a real browser with a rule-based gu
 status: shipped
 year: 2026
 period: Oct 2026
-stack: [MCP]
+stack: [Python, TypeScript, MCP]
 topics: [AI, Security]
 links:
   live: https://shoav.vercel.app/

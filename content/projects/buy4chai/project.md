@@ -1,7 +1,7 @@
 ---
 title: Buy4Chai
 tagline: Self-hosted supporter page for devs Stripe locked out of.
-summary: "A self-hosted supporter page for Indian developers whom Stripe won't onboard, with a 0% platform fee and 15 stars on GitHub."
+summary: "A self-hosted supporter page for Indian developers whom Stripe won't onboard, with a 0% platform fee and about 10 minutes from fork to live."
 question: How do Indian devs get paid when Stripe says no?
 year: 2026
 period: Early 2026
@@ -61,4 +61,4 @@ MIT licensed
 
 ## Results
 
-15 GitHub stars and 9 forks, with one open issue being actively tracked. I posted it back to the same community where the problem first surfaced, and the response is in the screenshots below. The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).
+[15 GitHub stars and 9 forks](https://github.com/vassu-v/Buy4Chai), with one open issue being actively tracked. I posted it back to the same community where the problem first surfaced, and the response is in the screenshots below. The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).

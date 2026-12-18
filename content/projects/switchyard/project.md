@@ -5,7 +5,7 @@ summary: "A local daemon and CLI for developers who run several coding agents, k
 status: wip
 year: 2026
 period: Oct 2026
-stack: [MCP, CLI]
+stack: [Python, MCP, CLI]
 topics: [AI, Developer tools]
 links:
   source: https://github.com/vassu-v/agent-supervisor-multiprovider_mcp
