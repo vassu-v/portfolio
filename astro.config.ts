@@ -7,6 +7,8 @@ import { rehypeSite } from './src/lib/markdown/rehype-site'
 import { githubCache } from './src/integrations/github-cache'
 import { contentMedia } from './src/integrations/content-media'
 import { lastmodMap } from './src/integrations/sitemap-lastmod'
+
+const LASTMOD = await lastmodMap()
 import { SITE } from './src/data/site'
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -25,7 +27,7 @@ export default defineConfig({
   integrations: [contentMedia(), sitemap({
     filter: page => !page.includes('/resume/'),
     // real per-page dates (post dates, git history), never the build time
-    serialize: (() => { const lm = lastmodMap(); return item => { const d = lm.get(new URL(item.url).pathname); return d ? { ...item, lastmod: d } : item } })(),
+    serialize: item => { const d = LASTMOD.get(new URL(item.url).pathname); return d ? { ...item, lastmod: d } : item },
   }), githubCache()],
   markdown: {
     // Same output as the old markdown-it setup: no smart quotes, GFM tables/footnotes,
