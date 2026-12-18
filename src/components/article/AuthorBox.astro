@@ -1,0 +1,14 @@
+---
+// Who wrote this, at the end of every post and case study: photo, one line, and the way back to
+// the home page. Every deep page leads people back to me.
+import Icon from '../icons/Icon.astro'
+import { FULL_NAME } from '../../lib/seo'
+---
+<aside class="author rv" aria-label="About the author">
+  <img src="/img/me.webp" alt={FULL_NAME} width="56" height="56" loading="lazy" decoding="async">
+  <div>
+    <b>{FULL_NAME}</b>
+    <p>I build AI systems, web apps and hardware from Kolkata. Open for roles and freelance work.</p>
+  </div>
+  <a class="btn" href="/#about" data-cur="about">About me<Icon name="next" /></a>
+</aside>

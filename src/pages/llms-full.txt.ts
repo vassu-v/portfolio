@@ -22,7 +22,7 @@ export const GET: APIRoute = async () => {
     '# Writing', '',
     ...d.posts.flatMap(x => [
       `## ${x.title}`, '', `URL: ${x.url}`, `Published: ${x.date} · ${x.category} · ${x.tags.join(', ')}${x.external ? ` · original on ${x.platform}: ${x.external}` : ''}`,
-      x.subtitle, '', ...x.body.flatMap(t => [t, '']),
+      x.subtitle, ...(x.summary ? ['', `Summary: ${x.summary}`] : []), '', ...x.body.flatMap(t => [t, '']),
     ]),
     '# Experience', '',
     ...d.experience.flatMap(x => [`## ${x.name} (${x.type}${x.ongoing ? ', ongoing' : ''})`, '', ...x.roles.map(r => `- ${r.role}, ${r.period}`), '', x.desc, '']),

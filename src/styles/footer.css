@@ -22,8 +22,8 @@
 .ft-cols a:hover .arw{opacity:1;color:var(--green);transform:translate(2px,-2px)}
 .ft-bar{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;font-size:12px;line-height:1.5}
 .ft-bar span{white-space:nowrap}
-.ft-bar a{color:var(--text2);transition:color .2s}
-.ft-bar a:hover{color:var(--green)}
+.ft-bar a{color:var(--text2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.ft-bar a:hover{color:var(--green);text-decoration-color:currentColor}
 /* the name, huge, cut off by the bottom of the page */
 .ft-word{margin-top:28px;height:.56em;overflow:hidden;font-size:clamp(110px,23vw,300px);font-weight:700;letter-spacing:-.065em;line-height:.8;white-space:nowrap;user-select:none;color:color-mix(in srgb,var(--text) 7%,transparent)}
 .ft-word span{transition:color .6s ease}

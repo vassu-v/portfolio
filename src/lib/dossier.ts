@@ -68,7 +68,7 @@ export interface Dossier {
   hero: string
   about: string[]
   projects: (Pick<Project, 'slug' | 'title' | 'tagline' | 'question' | 'year' | 'period' | 'role' | 'status' | 'license' | 'stack' | 'topics' | 'links' | 'stats' | 'featured'> & { url: string; statusLabel: string | null; body: string[] })[]
-  posts: (Pick<Post, 'slug' | 'title' | 'subtitle' | 'date' | 'dateLabel' | 'category' | 'tags' | 'readMinutes' | 'external' | 'platform'> & { url: string; body: string[] })[]
+  posts: (Pick<Post, 'slug' | 'title' | 'subtitle' | 'summary' | 'date' | 'dateLabel' | 'category' | 'tags' | 'readMinutes' | 'external' | 'platform'> & { url: string; body: string[] })[]
   experience: { name: string; type: string; ongoing: boolean; roles: { role: string; period: string }[]; desc: string }[]
   highlights: { meta: string; title: string; text: string; stat: string | null; url: string | null }[]
   stack: { name: string; line: string; tags: string[] }[]
@@ -94,7 +94,7 @@ export async function getDossier(): Promise<Dossier> {
       links: p.links, stats: p.stats, featured: p.featured, body: paras(p.html),
     })),
     posts: posts.map(p => ({
-      slug: p.slug, url: SITE + p.url, title: p.title, subtitle: p.subtitle, date: p.date, dateLabel: p.dateLabel, category: p.category,
+      slug: p.slug, url: SITE + p.url, title: p.title, subtitle: p.subtitle, summary: p.summary, date: p.date, dateLabel: p.dateLabel, category: p.category,
       tags: p.tags, readMinutes: p.readMinutes, external: p.external, platform: p.platform, body: paras(p.html),
     })),
     experience: EXPERIENCE.map(b => ({ name: b.name, type: b.type, ongoing: !b.to, roles: b.roles.map(([role, period]) => ({ role, period: period.replace('→', 'present') })), desc: b.desc }))

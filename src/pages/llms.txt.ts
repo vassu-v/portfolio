@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
     '## Side projects', '',
     ...d.projects.filter(x => !x.featured).map(x => `- [${x.title}](${x.url}): ${x.tagline}${x.links.source ? ` Source: ${x.links.source}.` : ''}`), '',
     '## Writing', '',
-    ...d.posts.map(x => `- [${x.title}](${x.url}) (${x.dateLabel}): ${x.subtitle}`), '',
+    ...d.posts.map(x => `- [${x.title}](${x.url}) (${x.dateLabel}): ${x.summary || x.subtitle}`), '',
     '## Experience', '',
     ...d.experience.map(x => `- ${x.name} (${x.type}): ${x.roles.map(r => `${r.role}, ${r.period}`).join('; ')}. ${x.desc}`), '',
     '## Highlights', '',

@@ -25,6 +25,8 @@ export interface Post {
   url: string
   title: string
   subtitle: string
+  /** plain one or two line summary ('' when not set) */
+  summary: string
   description: string
   date: string
   precision: 'day' | 'month'
@@ -101,8 +103,8 @@ function toPost(e: PostEntry): Post {
   const external = d.external, hero = mediaUrl('posts', e.id, d.hero)
   return {
     entry: e, slug: e.id, url: `/blog/${e.id}/`,
-    title: d.title, subtitle: d.subtitle,
-    description: d.description || d.subtitle || clip(m.text),
+    title: d.title, subtitle: d.subtitle, summary: d.summary ?? '',
+    description: d.description || d.summary || d.subtitle || clip(m.text),
     date: d.date, precision: d.datePrecision, dateLabel: fmtDate(d.date, d.datePrecision),
     updated: d.updated ?? null,
     category: d.category, tags: d.tags,

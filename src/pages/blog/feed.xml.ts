@@ -27,7 +27,7 @@ const item = (p: Post) => `  <item>
     <guid isPermaLink="true">${SITE}${p.url}</guid>
     <pubDate>${pub(p).toUTCString()}</pubDate>
 ${[p.category, ...p.tags].map(c => `    <category>${esc(c)}</category>`).join('\n')}
-    <description>${esc(p.subtitle || p.description)}</description>
+    <description>${esc(p.summary || p.subtitle || p.description)}</description>
     <content:encoded>${cdata(content(p))}</content:encoded>
   </item>`
 

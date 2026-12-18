@@ -9,6 +9,8 @@ import SideCard from '../../components/projects/SideCard.astro'
 import HireBox from '../../components/projects/HireBox.astro'
 import Figure from '../../components/projects/Figure.astro'
 import ProjectLink from '../../components/projects/ProjectLink.astro'
+import Crumbs from '../../components/article/Crumbs.astro'
+import AuthorBox from '../../components/article/AuthorBox.astro'
 import { getPosts, getProjects, relatedProjects, statusLabel, LINKS, type Project, type Post } from '../../lib/content'
 import { AUTHOR } from '../../data/site'
 import { breadcrumbNode, projectNode } from '../../lib/seo'
@@ -34,15 +36,16 @@ const facts = ([
   [p.status ? 'Status' : '', p.status && statusLabel(p.status)],
   [p.license ? 'License' : '', p.license],
 ] as [string, string | null][]).filter(([k]) => k)
+const trail: [string, string][] = [['Home', '/'], ['Projects', '/projects/'], [p.title, p.url]]
 const ctaLabel = { live: 'Open live', paper: 'Read the paper', source: 'Source' } as const
 const ctas = LINKS.filter(([k]) => p.links[k]).map(([k]) => k)
 ---
 <Page title={`${p.title} · ${AUTHOR}`} description={p.description} path={p.url} image={cover?.src} imageAlt={cover?.alt}
   active="projects" page="project" softCrt
-  schema={[projectNode(p), breadcrumbNode([['Home', '/'], ['Projects', '/projects/'], [p.title, p.url]])]}>
+  schema={[projectNode(p), breadcrumbNode(trail)]}>
   <article class="post case-study">
     <div class="ahead">
-      <div class="crumbs rv"><a class="back" href="/projects/" data-cur="back"><Icon name="back" />Projects</a>{!p.featured && <span>Side project</span>}</div>
+      <Crumbs items={trail}>{!p.featured && <span>Side project</span>}</Crumbs>
       <h1 class="rv">{p.title}</h1>
       <p class="sub rv">{p.question || p.tagline}</p>
       {p.question && <p class="tagline rv">{p.tagline}</p>}
@@ -55,6 +58,7 @@ const ctas = LINKS.filter(([k]) => p.links[k]).map(([k]) => k)
       <div class="prose rv" set:html={p.html} />
       {rest.length > 0 && <section class="shots"><h2>Screenshots</h2><div class:list={['shotgrid', { one: rest.length === 1 }]}>{rest.map(im => <Figure image={im} />)}</div></section>}
       {writing.length > 0 && <div class="writing">{writing.map(w => <ProjectLink href={w.url} label="Writing" title={w.title} text={w.subtitle} />)}</div>}
+      <AuthorBox />
       <HireBox />
     </div>
     <section class="more">
