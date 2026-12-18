@@ -1,5 +1,6 @@
-// Interface sounds, off by default. The speaker button in the header (#sound) turns them on; the
-// choice is remembered. Nothing plays until then, nothing plays on its own, nothing on scroll or hover.
+// Interface sounds, on by default: browsers keep audio silent until the visitor's first click or tap,
+// so nothing ever plays on its own, and nothing plays on scroll or hover. The speaker button in the
+// header (#sound) mutes them; that choice is remembered.
 // The cues are synthesised with Web Audio (no files): filtered noise for the tactile part, short
 // sine partials for the tone, each with a fast attack and an exponential tail, and a little random
 // pitch so a repeated click never sounds identical.
@@ -87,7 +88,7 @@ const reflect = (btn: HTMLElement) => { btn.classList.toggle('on', on); btn.setA
 
 /** Wire #sound and the press sounds. Call once per page. */
 export function initSound(): void {
-  try { on = localStorage.getItem(KEY) === '1' } catch {}
+  try { on = localStorage.getItem(KEY) !== '0' } catch { on = true }
   const btn = document.getElementById('sound')
   if (btn) {
     reflect(btn)

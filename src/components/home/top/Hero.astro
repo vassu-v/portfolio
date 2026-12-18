@@ -1,5 +1,5 @@
 ---
-import { CAL } from '../../../data/site'
+import { CAL, ROLE, CITY, COUNTRY } from '../../../data/site'
 // OWNER: home-top. Hero: id row, bio (age set on the client), Book a call, Résumé (toast), portrait
 // (cut-out canvas, src/lib/home/top/portrait.ts). The days counter is home-bento's, via the "days" slot.
 // The bio paragraph comes from content/about/about.md (`hero:`).
@@ -8,7 +8,7 @@ const { hero } = await getAbout()
 ---
 <section class="hero">
   <div class="copy">
-    <div class="idrow" id="idrow"><div class="av" id="avT"><img src="/img/me.webp" alt="Shoryavardhaan"></div><div><h1 id="hiT">Hi, I'm Shorya.</h1><p><span class="fullname">Shoryavardhaan Gupta · </span>developer in Kolkata, India</p></div></div>
+    <div class="idrow" id="idrow"><div class="av" id="avT"><img src="/img/me.webp" alt="Shoryavardhaan"></div><div><h1 id="hiT">Hi, I'm Shorya.</h1><p><span class="fullname">Shoryavardhaan Gupta · </span>{ROLE} in {CITY}, {COUNTRY}</p></div></div>
     <div class="fade">
       <p class="bio" set:html={hero}></p>
       <div class="ctas">
