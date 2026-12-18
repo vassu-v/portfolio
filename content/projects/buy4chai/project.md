@@ -12,7 +12,7 @@ links:
   source: https://github.com/vassu-v/Buy4Chai
 stats:
   - { value: "15", label: GitHub stars }
-  - { value: "10", label: Forks }
+  - { value: "9", label: Forks }
   - { value: "0%", label: Platform fee }
   - { value: 10 min, label: From fork to deployed }
 images:
@@ -60,4 +60,4 @@ MIT licensed
 
 ## Results
 
-15 GitHub stars and 10 forks, with one open issue being actively tracked. I posted it back to the same community where the problem first surfaced, and the response is in the screenshots below. The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).
+15 GitHub stars and 9 forks, with one open issue being actively tracked. I posted it back to the same community where the problem first surfaced, and the response is in the screenshots below. The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).
