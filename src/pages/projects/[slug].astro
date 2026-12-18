@@ -46,7 +46,7 @@ const ctas = LINKS.filter(([k]) => p.links[k]).map(([k]) => k)
   <article class="post case-study">
     <div class="ahead">
       <Crumbs items={trail}>{!p.featured && <span>Side project</span>}</Crumbs>
-      <h1 class="rv">{p.title}</h1>
+      <h1 class="rv rise">{p.title}</h1>
       <p class="sub rv">{p.question || p.tagline}</p>
       {p.question && <p class="tagline rv">{p.tagline}</p>}
       {p.summary && <p class="summary rv">{p.summary}</p>}

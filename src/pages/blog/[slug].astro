@@ -35,7 +35,7 @@ const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
   <article class:list={['post', { 'has-toc': toc.length }]}>
     <div class="ahead">
       <Crumbs items={trail}><a href={`/blog/?c=${slugify(p.category)}`} data-cur="filter">{p.category}</a></Crumbs>
-      <h1 class="rv">{p.title}</h1>
+      <h1 class="rv rise">{p.title}</h1>
       {p.subtitle && <p class="sub rv">{p.subtitle}</p>}
       {p.summary && <p class="summary rv">{p.summary}</p>}
       <div class="byline rv"><img src="/img/me.webp" alt="" width="34" height="34"><span><b>Shoryavardhaan</b><span class="bm"><time datetime={p.date}>{p.dateLabel}</time>{p.updated && p.updated !== p.date && <><i class="sep"></i><span>Updated <time datetime={p.updated}>{p.updatedLabel}</time></span></>}<i class="sep"></i>{p.external ? `excerpt · ${p.readMinutes} min on ${p.platform}` : `${p.readMinutes} min read`}</span></span></div>

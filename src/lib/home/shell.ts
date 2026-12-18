@@ -7,6 +7,7 @@ import { initCursor } from '../cursor'
 import { initGridCrt } from '../crt'
 import { startClock } from '../clock'
 import { initOrb } from '../orb'
+import { initSound } from '../sound'
 
 export const introRunning = () => document.documentElement.classList.contains('intro-on')
 
@@ -14,6 +15,7 @@ export function initHomeShell(): void {
   const reduce = prefersReducedMotion()
   applySoftEase()
   initThemeToggle({ ignore: introRunning })
+  initSound()
   initCursor({ clickables: 'a,button' })
   const hdr = document.querySelector('header')!
   addEventListener('scroll', () => hdr.classList.toggle('lifted', scrollY > 12), { passive: true })

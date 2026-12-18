@@ -19,6 +19,9 @@ body{background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-fo
 @keyframes wIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 html.intro-on header,html.intro-on .hero .copy .fade,html.intro-on .below,html.intro-on .idrow{opacity:0}
 header,.hero .copy .fade,.below{transition:opacity 1.22s var(--ease)}
+/* the header pill drops in with a small overshoot as the intro hands over */
+html.intro-on header .pills{transform:translateY(-150%)}
+header .pills{transition:transform .6s var(--ease-pop)}
 .idrow{transition:none}
 
 /* ---------- pill nav ---------- */
@@ -27,7 +30,7 @@ header{position:sticky;top:0;z-index:50;padding:16px 0}
 .pills .right{display:flex;gap:10px;align-items:center}
 .pill{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line2);transition:box-shadow 0.54s var(--ease)}
 header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
-.pill a,.pill button{padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:500;transition:background .2s,color .2s}
+.pill a,.pill button{padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:500;transition:background .2s,color .2s,transform var(--t-press) var(--ease-out)}
 .pill a:hover,.pill button:hover{background:var(--bg2)}
 .pill .logo{font-weight:600;letter-spacing:-.01em}
 .pill .em{font-family:var(--mono);font-size:12.5px;padding:5px 6px 5px 12px;color:var(--text2)}
@@ -65,7 +68,7 @@ header.lifted .pill{box-shadow:0 10px 28px -10px var(--sh)}
 .bio a{color:var(--text);border-bottom:1px solid var(--line2);transition:border-color .2s,color .2s}
 .bio a:hover{border-color:var(--green);color:var(--green)}
 .ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);font-size:14px;font-weight:500;transition:transform 0.2s var(--ease),border-color .2s,background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);font-size:14px;font-weight:500;transition:transform var(--t-press) var(--ease-out),border-color .2s,background .2s,color .2s}
 .btn:hover{border-color:var(--text)}
 .btn:active{transform:scale(.97)}
 .btn.solid{background:var(--text);color:var(--bg);border-color:var(--text)}

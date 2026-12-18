@@ -15,7 +15,7 @@ const categories = [...new Set(posts.map(p => p.category))]
   schema={[listNode('Writing', '/blog/', posts.map(p => ({ name: p.title, url: p.url }))), breadcrumbNode([['Home', '/'], ['Writing', '/blog/']])]}>
   <div class="wrap">
     <section class="ph">
-      <h1 class="rv">Writing</h1>
+      <h1 class="rv rise">Writing</h1>
       <p class="sub rv">Notes from building things, and the questions behind them.</p>
     </section>
     <BlogFilters categories={categories} />

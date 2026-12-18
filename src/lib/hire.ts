@@ -1,6 +1,7 @@
 // "Hire me" everywhere: one floating menu (Book a call / Email me) opened by any [data-hire] button,
 // plus inline pill rows used on freelance items (Experience card, phone Experience row, Now card).
 // Email opens Gmail's composer on desktop and the mail app on touch devices.
+import { play } from './sound'
 import { CAL, EMAIL } from '../data/site'
 
 const SUBJECT = 'Freelance project'
@@ -21,9 +22,10 @@ export function initHire(): void {
   const menu = document.getElementById('hmenu')
   if (!menu) return
   let owner: HTMLElement | null = null
-  const close = () => { menu.classList.remove('on'); owner?.setAttribute('aria-expanded', 'false'); owner = null }
+  const close = () => { if (menu.classList.contains('on')) play('close'); menu.classList.remove('on'); owner?.setAttribute('aria-expanded', 'false'); owner = null }
   const sheet = () => matchMedia('(max-width: 600px)').matches
   const open = (b: HTMLElement) => {
+    play('open')
     if (sheet()) { menu.style.left = menu.style.top = ''; menu.classList.add('on'); owner = b; b.setAttribute('aria-expanded', 'true'); return }
     const r = b.getBoundingClientRect(), w = menu.offsetWidth || 260
     const left = Math.max(12, Math.min(r.left, innerWidth - w - 12))

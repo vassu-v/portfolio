@@ -1,4 +1,7 @@
 ---
-// Live "days alive" counter since BIRTH (src/data/site.ts), ticking every second.
+// Live "days alive" counter since BIRTH (src/data/site.ts), ticking every second. The build-day
+// number is in the HTML so readers without JavaScript (and crawlers) see a real figure.
+import { BIRTH } from '../../../data/site'
+const DAYS = Math.floor((Date.now() - +BIRTH) / 864e5).toLocaleString('en-IN')
 ---
-<p class="days">I've been Shorya for <b id="days">…</b> days<span class="tick" id="dsec"></span>.</p>
+<p class="days">I've been Shorya for <b id="days">{DAYS}</b> days<span class="tick" id="dsec"></span>.</p>

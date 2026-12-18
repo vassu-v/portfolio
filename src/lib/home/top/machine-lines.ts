@@ -1,6 +1,7 @@
 // Machine mode's text, built at build time from the dossier (lib/dossier.ts) and written into the
 // page's HTML, so search engines and agents read all of it even before anyone flips the switch.
 // Live bits stay live on the client: age ([data-age]), years ([data-years]) and uptime (#uptime).
+import { BIRTH } from '../../../data/site'
 import type { Dossier } from '../../dossier'
 
 const e = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -16,7 +17,7 @@ export function machineLines(d: Dossier, site: string): string[] {
     h("# Hi, I'm Shorya."),
     k('name', e(String(p.name))), k('goes by', e(String(p.goesBy))), k('role', e(String(p.role))), k('based', e(String(p.based))),
     k('age', `<span data-age>${p.age}</span>`), k('building', `roughly <span data-years>${p.yearsBuilding}</span> years, since 14`),
-    k('uptime', `<span id="uptime">…</span> days`),
+    k('uptime', `<span id="uptime">${Math.floor((Date.now() - +BIRTH) / 864e5).toLocaleString('en-IN')}</span> days`),
     k('status', `<span class="g">● ${e(String(p.status))}</span>`),
     k('email', `<a href="#" data-copy data-cur="click to copy">${e(String(p.email))}</a>  ${c('(click to copy)')}`),
     k('call', a(String(p.bookACall), 'cal.com/shoryavardhaan', 'book')),

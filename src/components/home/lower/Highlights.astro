@@ -8,7 +8,7 @@ const HIGHLIGHTS = await getHighlights()
 const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
 ---
 <section class="sec" id="highlights">
-  <div class="sec-h rv"><h2>Highlights</h2></div>
+  <div class="sec-h rv rise"><h2>Highlights</h2></div>
   <div class="hl">
     {HIGHLIGHTS.map((h, i) => {
       // a card with its own source links can't be one big <a> (links don't nest), so its title link
@@ -29,7 +29,7 @@ const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentCol
                 <Fragment set:html={h.html} />
                 {h.source && <a class="hl-src" href={h.source.url} target="_blank" rel="noopener" data-cur="open">{h.source.label}<Fragment set:html={ARW} /></a>}
                 {h.stat && <span class="hl-stat">{h.stat}</span>}
-                {h.stats.length > 0 && <div class="hl-stats">{h.stats.map(s => <span><b>{s.value}</b>{s.source ? <a class="hl-src" href={s.source} target="_blank" rel="noopener" data-cur="open">{s.label}<Fragment set:html={ARW} /></a> : s.label}</span>)}</div>}
+                {h.stats.length > 0 && <div class="hl-stats">{h.stats.map(s => <span><b>{s.value}</b>{' '}{s.source ? <a class="hl-src" href={s.source} target="_blank" rel="noopener" data-cur="open">{s.label}<Fragment set:html={ARW} /></a> : s.label}</span>)}</div>}
               </>}
         </Tag>
       )
