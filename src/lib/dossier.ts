@@ -4,7 +4,7 @@
 import { getAbout, getHighlights, getPosts, getProjects, ageAt, statusLabel, type Post, type Project } from './content'
 import { EXPERIENCE } from '../data/experience'
 import { TOOLS, CHIPS } from '../data/stack'
-import { AUTHOR, SHORT, SITE, EMAIL, CAL, GITHUB_USER, DEFAULT_OG } from '../data/site'
+import { AUTHOR, SHORT, SITE, EMAIL, CAL, GITHUB_USER, DEFAULT_OG, ROLE, CITY, REGION, COUNTRY, BUILDS, STATUS, STATUS_DETAIL } from '../data/site'
 import { FULL_NAME, SAME_AS, PROFILE_NOTE } from './seo'
 
 export const plain = (h: string): string => h.replace(/<[^>]+>/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, x) => String.fromCodePoint(parseInt(x, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -81,9 +81,9 @@ export async function getDossier(): Promise<Dossier> {
   const age = ageAt()
   return {
     person: {
-      name: FULL_NAME, goesBy: SHORT, alsoWritten: AUTHOR, role: 'Student developer (builder): AI agents, web apps, embedded hardware',
-      based: 'Kolkata, West Bengal, India', age, buildingSince: 'age 14', yearsBuilding: Math.max(1, age - 14),
-      status: 'Open for roles and freelance work (AI systems, internal tools, UI, web apps, hardware prototypes)',
+      name: FULL_NAME, goesBy: SHORT, alsoWritten: AUTHOR, role: `${ROLE[0]!.toUpperCase() + ROLE.slice(1)}: ${BUILDS}`,
+      based: `${CITY}, ${REGION}, ${COUNTRY}`, age, buildingSince: 'age 14', yearsBuilding: Math.max(1, age - 14),
+      status: `${STATUS} (${STATUS_DETAIL})`,
       email: EMAIL, bookACall: CAL, site: SITE + '/', github: `https://github.com/${GITHUB_USER}`, profiles: SAME_AS, profileNotes: PROFILE_NOTE,
     },
     hero: plain(about.hero),

@@ -1,4 +1,5 @@
 import { hirePills } from '../../hire'
+import { ROLE, CITY } from '../../../data/site'
 // Desktop experience: a horizontal git graph. Every distinct event month gets a column (ordinal x),
 // branches leave main and merge back (or run on into HEAD), hover/click focuses one and fills the card.
 // Owner: home-lower.
@@ -53,7 +54,7 @@ export function initHGraph(): void {
   function showCard(k: string | null): void {
     if (k === 'main') {
       card!.innerHTML = `<div><div class="hg-in"><span class="sw" style="background:var(--text2)"></span><h4>main<span>me</span></h4><span class="per">building since 2022</span>
-    <p>Student developer from Kolkata. Every role branches off here, and what I learn there merges back into what I build next.</p></div></div>`
+    <p>${ROLE[0]!.toUpperCase() + ROLE.slice(1)} from ${CITY}. Every role branches off here, and what I learn there merges back into what I build next.</p></div></div>`
       card!.classList.add('on'); return
     }
     const b = branches.find(x => x.k === k)

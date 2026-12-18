@@ -1,14 +1,49 @@
 // The intro: "Hello" in ten languages, then "Hi, I'm Shorya." with the avatar sliding in, then both
-// glide (FLIP) into the hero's id row. Any key, a click or 15 s skips it. Finishing emits
-// home:intro-done, starts the reveals and fades the portrait in.
+// glide into the hero's id row. A click, Escape or 15 s skips it; scrolling (wheel, swipe, scroll
+// keys) fast-forwards to the glide instead. The glide is frame-driven and chases the row's live
+// position, so scrolling mid-glide carries the name along instead of landing it in a stale spot.
+// After it lands, the sub-line drops out from behind the name. Finishing emits home:intro-done,
+// starts the reveals and fades the portrait in.
 import { emit } from '../../events'
-import { HAS_LINEAR, SPRING_SOFT, wait } from '../../motion'
+import { SPRING_SOFT, lerp, wait } from '../../motion'
 import { startReveals } from '../../reveal'
 import { revealAvatar } from './portrait'
 
 const HELLOS = ['Hello', 'नमस्ते', 'নমস্কার', 'Hola', 'Bonjour', 'Ciao', 'こんにちは', '안녕하세요', 'Hallo', 'Olá']
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 let done = false
+
+/** the soft spring's curve as numbers, so a frame loop can follow it */
+const CURVE = SPRING_SOFT.easing.slice(7, -1).split(',').map(Number)
+const ease = (t: number) => {
+  const x = Math.min(1, Math.max(0, t)) * (CURVE.length - 1), i = Math.floor(x)
+  return i >= CURVE.length - 1 ? 1 : lerp(CURVE[i]!, CURVE[i + 1]!, x - i)
+}
+
+/** Glide each [from, to] pair: start where `from` is, end on `to`'s live rect, re-read every frame. */
+function glide(pairs: [HTMLElement, HTMLElement][], duration: number): Promise<void> {
+  const starts = pairs.map(([f]) => f.getBoundingClientRect())
+  pairs.forEach(([f]) => { f.style.transformOrigin = '0 0'; f.style.willChange = 'transform' })
+  return new Promise(res => {
+    const t0 = performance.now()
+    const frame = (now: number) => {
+      const k = ease((now - t0) / duration)
+      pairs.forEach(([f, to], i) => {
+        const a = starts[i]!, b = to.getBoundingClientRect(), s = lerp(1, b.height / a.height, k)
+        f.style.transform = `translate(${lerp(0, b.left - a.left, k)}px,${lerp(0, b.top - a.top, k)}px) scale(${s})`
+      })
+      if (now - t0 < duration && !done) requestAnimationFrame(frame); else res()
+    }
+    requestAnimationFrame(frame)
+  })
+}
+
+/** The line under the name slides down out from behind it (clipped at the name's bottom edge). */
+function dropSubline(): void {
+  const sub = document.querySelector<HTMLElement>('.idrow p')
+  sub?.animate([{ transform: 'translateY(-100%)', clipPath: 'inset(100% 0 -6px 0)' }, { transform: 'none', clipPath: 'inset(0 0 -6px 0)' }],
+    { duration: SPRING_SOFT.duration, easing: SPRING_SOFT.easing })
+}
 
 function settle(): void {
   revealAvatar()
@@ -41,28 +76,32 @@ export async function runIntro(): Promise<void> {
     intro.style.transition = 'opacity .3s'; intro.style.opacity = '0'
     setTimeout(finishIntro, 300)
   }
-  addEventListener('keydown', skip, { once: true }); intro.addEventListener('click', skip, { once: true }); setTimeout(skip, 15000)
+  // scrolling means "get me to the page": cut the waits short and go straight to the glide
+  let hurry = false, wake = () => {}
+  const pause = (ms: number) => hurry ? Promise.resolve() : new Promise<void>(r => { const t = setTimeout(r, ms); wake = () => { clearTimeout(t); r() } })
+  const SCROLL_KEYS = new Set(['ArrowDown', 'PageDown', ' ', 'End', 'ArrowUp', 'PageUp', 'Home'])
+  const fastForward = () => { if (!hurry) { hurry = true; wake() } }
+  const onKey = (e: KeyboardEvent) => { if (SCROLL_KEYS.has(e.key)) { e.preventDefault(); fastForward() } else skip() }
+  addEventListener('wheel', fastForward, { passive: true }); addEventListener('touchmove', fastForward, { passive: true })
+  addEventListener('keydown', onKey); intro.addEventListener('click', skip, { once: true }); setTimeout(skip, 15000)
+  const unhook = () => { removeEventListener('wheel', fastForward); removeEventListener('touchmove', fastForward); removeEventListener('keydown', onKey) }
 
-  await wait(800)
-  for (const w of HELLOS.slice(1)) { if (done) return; setWord(word, w); await wait(270) }
-  if (done) return
-  setWord(word, "Hi, I'm Shorya.", true); await wait(1200)
-  avI.classList.add('in'); await wait(1100)
+  await pause(800)
+  for (const w of HELLOS.slice(1)) { if (done || hurry) break; setWord(word, w); await pause(270) }
+  if (done) return unhook()
+  setWord(word, "Hi, I'm Shorya.", true); await (hurry ? wait(380) : pause(1200))
+  avI.classList.add('in'); await (hurry ? wait(620) : pause(1100))
+  unhook()
   if (done) return
 
-  // FLIP the avatar + line into the hero row
-  const pairs: [Element, Element][] = [[avI, $('avT')], [word.querySelector('.w')!, $('hiT')]]
-  const anims = pairs.map(([from, to]) => {
-    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), s = b.height / a.height
-    ;(from as HTMLElement).style.transformOrigin = '0 0'
-    return from.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${s})` }],
-      { duration: Math.max(1250, SPRING_SOFT.duration), easing: HAS_LINEAR ? SPRING_SOFT.easing : 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' })
-  })
+  // glide the avatar + line into the hero row; the page can scroll from here on
+  const glided = glide([[avI, $('avT')], [word.querySelector<HTMLElement>('.w')!, $('hiT')]], Math.max(1250, SPRING_SOFT.duration))
   intro.classList.add('clear'); document.documentElement.classList.remove('intro-on'); document.body.style.overflow = ''
   idrow.style.opacity = '0'
-  await Promise.race([Promise.all(anims.map(a => a.finished)), wait(1600)])
+  await glided
   idrow.style.opacity = ''
   if (done) return // skipped mid-glide: finishIntro already settled
   done = true; intro.classList.add('gone')
+  dropSubline()
   settle()
 }

@@ -4,6 +4,7 @@ import { applySoftEase, prefersReducedMotion } from '../motion'
 import { initThemeToggle } from '../theme'
 import { startClock } from '../clock'
 import { initOrb } from '../orb'
+import { initSound } from '../sound'
 import { startReveals } from '../reveal'
 import { initCursor } from '../cursor'
 import { initFieldCrt } from '../crt'
@@ -16,6 +17,7 @@ export function initPageShell(): void {
   const reduce = prefersReducedMotion()
   applySoftEase()
   initThemeToggle()
+  initSound()
   startClock()
   ensureToast()
   startReveals(.06)

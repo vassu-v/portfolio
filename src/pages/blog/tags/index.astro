@@ -12,7 +12,7 @@ const tags = tagCounts(await getPosts())
   <div class="wrap">
     <section class="ph">
       <a class="back rv" href="/blog/" data-cur="back"><Icon name="back" />Writing</a>
-      <h1 class="rv">Topics</h1>
+      <h1 class="rv rise">Topics</h1>
     </section>
     <ul class="tagidx rv">{tags.map(([t, n]) => <li><a href={tagUrl(t)} data-cur="open"><span>{t}</span><span class="n">{n}</span></a></li>)}</ul>
   </div>

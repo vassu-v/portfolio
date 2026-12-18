@@ -1,8 +1,10 @@
 /* Shared by every page: design tokens, reset, agent cursor, CRT scanlines.
    Ported verbatim from index.html + public/site/pages.css (rules that were identical in both).
    Page-specific rules live in home.css (/) and pages.css (/blog, /projects). */
-:root{--ease:cubic-bezier(.22,1,.36,1);--sans:var(--font-geist);--mono:var(--font-geist-mono);--measure:680px}
-[data-theme="dark"]{--bg:#0b0b0c;--bg2:#141416;--bg3:#1d1d20;--text:#ededed;--text2:#a0a0a4;--text3:#808086;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--sh:rgba(0,0,0,.6);--glass:rgba(24,24,28,.6);
+:root{--ease:cubic-bezier(.22,1,.36,1);
+  /* one small set of motion timings: a press, a UI change, a reveal; out = settles, pop = slight overshoot */
+  --t-press:.14s;--t-ui:.3s;--t-rise:.7s;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-pop:cubic-bezier(.3,1.15,.5,1);--sans:var(--font-geist);--mono:var(--font-geist-mono);--measure:680px}
+[data-theme="dark"]{--bg:#0b0b0c;--bg2:#141416;--bg3:#1d1d20;--text:#f1f1ef;--text2:#a0a0a4;--text3:#808086;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--sh:rgba(0,0,0,.6);--glass:rgba(24,24,28,.6);
   --green:#39d353;--green-ink:#06140a;--g0:#1a1d1b;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;--prose:#d6d6d8}
 [data-theme="light"]{--bg:#f6f6f4;--bg2:#ececea;--bg3:#e1e1de;--text:#111;--text2:#5d5d5d;--text3:#a0a0a0;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.16);--sh:rgba(17,17,17,.16);--glass:rgba(255,255,255,.6);
   --green:#1a7f37;--green-ink:#ffffff;--g0:#e6e8e5;--g1:#9be9a8;--g2:#40c463;--g3:#30a14e;--g4:#216e39;--prose:#2a2a2a}
@@ -30,7 +32,7 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- hire: floating menu + inline pill rows (src/lib/hire.ts) ---------- */
 .hp-row{display:flex;flex-wrap:wrap;gap:8px}
-.hp{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.hp{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .2s,background .2s,color .2s,transform var(--t-press) var(--ease-out)}
 .hp:hover{border-color:var(--text)}
 .hp.solid{background:var(--green);border-color:var(--green);color:var(--green-ink)}
 .hp.solid:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
@@ -89,3 +91,18 @@ html:active-view-transition-type(page)::view-transition-group(site-header){anima
 @keyframes vt-out{to{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(4px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(44px);filter:blur(6px)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- masked rise: headings come up from behind their own bottom edge (lib/reveal.ts adds .in) ---------- */
+.rv.rise,.js .rv.rise{opacity:1;filter:none;transform:translateY(100%);clip-path:inset(-1em -1em 100% -1em);transition:transform var(--t-rise) var(--ease-out),clip-path var(--t-rise) var(--ease-out)}
+.rv.rise.in,.js .rv.rise.in{transform:none;clip-path:inset(-1em -1em -1em -1em)}
+@media (prefers-reduced-motion:reduce){.rv.rise,.js .rv.rise{transform:none!important;clip-path:none!important}}
+
+/* ---------- presses: everything you click gives a little ---------- */
+.pill a:active,.pill button:active,.hp:active,.btn:active{transform:scale(.96)}
+
+/* ---------- sound toggle (lib/sound.ts), shares the theme pill ---------- */
+#sound{display:flex;align-items:center;padding:5px 9px;color:var(--text3)}
+#sound svg{width:17px;height:17px;display:block}
+#sound .wv,#sound .mute{transition:opacity var(--t-ui) var(--ease-out)}
+#sound .wv{opacity:0}#sound .mute{opacity:1}
+#sound.on{color:var(--text)}#sound.on .wv{opacity:1}#sound.on .mute{opacity:0}

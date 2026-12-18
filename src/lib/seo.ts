@@ -5,12 +5,12 @@
 //
 // One person node (#person) is referenced by every page, so Google ties the site, the posts and the
 // projects to one identity, and to the same profiles elsewhere (sameAs).
-import { AUTHOR, SITE, DEFAULT_OG } from '../data/site'
+import { AUTHOR, SITE, DEFAULT_OG, ROLE, CITY, REGION, COUNTRY, BUILDS } from '../data/site'
 import type { Post, Project } from './content'
 
 export const FULL_NAME = 'Shoryavardhaan Gupta'
 /** The one bio line, word for word wherever a machine reads who I am (home meta, Person, llms.txt, OG alt). */
-export const BIO = 'Shoryavardhaan Gupta (Shorya) is a developer in Kolkata, India, who builds AI agents, web apps and embedded hardware.'
+export const BIO = `${'Shoryavardhaan Gupta'} (Shorya) is a ${ROLE} in ${CITY}, ${COUNTRY}, who builds ${BUILDS}.`
 /** Profiles that are me (Google uses them to confirm the identity; also <link rel="me">). */
 export const SAME_AS = [
   'https://github.com/vassu-v',
@@ -39,9 +39,9 @@ export function personNode(): Node {
     '@type': 'Person', '@id': PERSON_ID,
     name: FULL_NAME, alternateName: [AUTHOR, 'Shorya'], givenName: AUTHOR, familyName: 'Gupta',
     url: SITE + '/', image: abs('/img/me.webp'),
-    jobTitle: 'Developer: AI systems, web apps and hardware',
+    jobTitle: `${ROLE[0]!.toUpperCase() + ROLE.slice(1)}: ${BUILDS}`,
     description: BIO,
-    address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressRegion: 'West Bengal', addressCountry: 'IN' },
+    address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: REGION, addressCountry: 'IN' },
     knowsAbout: ['AI agents', 'Web development', 'Embedded hardware', 'TypeScript', 'Python', 'Civic tech'],
     memberOf: [{ '@type': 'Organization', name: '4MQ.org', url: 'https://4mq.org' }, { '@type': 'Organization', name: 'Bits&Bytes', url: 'https://gobitsnbytes.org/fork' }],
     sameAs: SAME_AS,

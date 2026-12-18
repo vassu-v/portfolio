@@ -10,6 +10,7 @@
 // first, then the tab opens (still inside the click's user-activation window; if the browser blocks
 // it, we go in this tab instead). When the visitor comes back, the page opens up over the green the same way.
 // Skipped for modified clicks, downloads, in-page anchors, mailto, and reduced motion.
+import { play } from './sound'
 const KEY = 'orb.in'
 // the takeover is laid out on a 3.7 s timeline (the ms in takeOver) and played in OUT ms
 const SPAN = 3700, OUT = 1700, IN = 700
@@ -45,6 +46,7 @@ const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 /** steps 1–5 from (x, y), where the clicked arrow is (size px). Resolves when the screen is covered. */
 async function takeOver(o: Orb, x: number, y: number, size: number): Promise<void> {
+  play('whoosh')
   // the arrow drifts in from the screen edge while it grows, so the whole orb is in view
   const m = BALL * .85, cl = (v: number, hi: number) => Math.min(Math.max(v, m), hi - m)
   const ox = cl(x, innerWidth), oy = cl(y, innerHeight)
