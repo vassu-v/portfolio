@@ -7,9 +7,9 @@
 // Content lives in src/data/hire.ts.
 import Page from '../layouts/Page.astro'
 import Clip from '../components/hire/Clip.astro'
-import { AUTHOR, CAL_30, EMAIL } from '../data/site'
+import { CAL_30, EMAIL } from '../data/site'
 import { HIRE_LINE, PROOF, SERVICES, STEPS, FAQ, VIDEOS, caseId } from '../data/hire'
-import { breadcrumbNode, hireNode } from '../lib/seo'
+import { breadcrumbNode, FULL_NAME, hireNode } from '../lib/seo'
 
 const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
 const to = (u: string) => (/^https?:/.test(u) ? { href: u, target: '_blank', rel: 'noopener', 'data-cur': 'open' } : { href: u, 'data-cur': 'read' })
@@ -19,7 +19,7 @@ const tall = VIDEOS.filter(v => v.tall), wide = VIDEOS.filter(v => !v.tall)
 const wallCols = [...tall.map(() => '9fr'), ...(wide.length ? [`${(16 * 16 / 9 / wide.length).toFixed(2)}fr`] : [])].join(' ')
 const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pages' }
 ---
-<Page title={`Freelance AI and web developer in Kolkata · ${AUTHOR}`} description="Shoryavardhaan Gupta builds AI automations, internal tools and landing pages for startups and small teams. Selected work, how a project runs and how to start."
+<Page title={`${FULL_NAME} · Freelance AI and web developer in Kolkata`} description="Shoryavardhaan Gupta builds AI automations, internal tools and landing pages for startups and small teams. Selected work, how a project runs and how to start."
   path="/hire/" page="hire" image="/img/hire/itlist.webp" imageAlt="Selected work by Shoryavardhaan Gupta"
   schema={[hireNode(), breadcrumbNode([['Home', '/'], ['Hire me', '/hire/']])]}>
   <div class="wrap hr">
