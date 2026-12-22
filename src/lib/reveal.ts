@@ -19,7 +19,9 @@ export function startReveals(threshold = .08): void {
     for (const e of es) {
       if (!e.isIntersecting) continue
       o.unobserve(e.target)
-      const el = proxyOf.get(e.target) ?? (e.target as HTMLElement), delay = Math.min(i++, 8) * 60
+      const el = proxyOf.get(e.target) ?? (e.target as HTMLElement)
+      if (el.classList.contains('in')) continue // already there: we came back to this spot (home/place.ts)
+      const delay = Math.min(i++, 8) * 60
       if (el.classList.contains('rise') && !matchMedia('(prefers-reduced-motion: reduce)').matches) riseWords(el)
       el.style.transitionDelay = delay + 'ms'
       el.classList.add('in')

@@ -46,6 +46,7 @@ function dropSubline(): void {
 }
 
 function settle(): void {
+  history.scrollRestoration = 'auto' // the intro holds the page at the top; afterwards Back remembers your place again
   revealAvatar()
   startReveals()
   emit('home:intro-done')

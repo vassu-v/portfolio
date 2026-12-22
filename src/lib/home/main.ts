@@ -10,6 +10,7 @@ import { initWork } from './lower/work'
 import { initWritingPeek } from './lower/writing'
 import { initHomeShell } from './shell'
 import { initHire } from '../hire'
+import { initPlace } from './place'
 
 const $ = (id: string) => document.getElementById(id)!
 bootHomeTop()
@@ -22,6 +23,7 @@ initWork()
 initWritingPeek()
 initHomeShell()
 initHire()
+initPlace()
 
 // Looping decorations (Stack visuals, the live dot, the HEAD dot) pause while their section is off
 // screen, so a phone isn't animating things nobody can see (.idle in home.css).
