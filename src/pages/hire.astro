@@ -27,10 +27,13 @@ const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pa
   <div class="wrap hr">
     <section class="hr-top">
       <h1 class="rv rise">Let’s build it.</h1>
-      <p class="hr-sub rv">{HIRE_LINE} You get a fixed quote after a short call.</p>
+      <p class="hr-sub rv">{HIRE_LINE} Tell me what you need and you get a fixed quote.</p>
       <div class="hr-cta rv" id="hrCta">
-        <a class="btn solid" href={CAL_30} target="_blank" rel="noopener" data-cur="book">Book a 30-min call<Fragment set:html={ARW} /></a>
-        {sitekey ? <a class="hr-mail" href="/hire/brief/" data-cur="write">or send a short brief</a> : <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a>}
+        {sitekey
+          ? <><a class="btn solid" href="/hire/brief/" data-cur="write">Send a short brief<Fragment set:html={ARW} /></a>
+            <a class="hr-mail" href={CAL_30} target="_blank" rel="noopener" data-cur="book">or book a 30-min call</a></>
+          : <><a class="btn solid" href={CAL_30} target="_blank" rel="noopener" data-cur="book">Book a 30-min call<Fragment set:html={ARW} /></a>
+            <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a></>}
       </div>
       <ul class="hr-proof rv">{PROOF.map(p => <li><a {...to(p.url)}>{p.label}<Fragment set:html={ARW} /></a></li>)}</ul>
     </section>
@@ -120,11 +123,9 @@ const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pa
         <p>I’ll come back with a scope and a fixed price.</p>
       </div>
       <div class="hr-ways">
-        <a class="hr-way main" href={CAL_30} target="_blank" rel="noopener" data-cur="book"><span><b>Book a call</b><small>30 minutes, pick any open slot</small></span><Fragment set:html={ARW} /></a>
-        {sitekey
-          ? <><a class="hr-way" href="/hire/brief/" data-cur="write"><span><b>Send a brief</b><small>Four short questions, no call needed</small></span><Fragment set:html={ARW} /></a>
-            <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a></>
-          : <a class="hr-way" href={mail} data-email="" data-cur="email"><span><b>Send an email</b><small>{EMAIL}</small></span><Fragment set:html={ARW} /></a>}
+        {sitekey && <a class="hr-way main" href="/hire/brief/" data-cur="write"><span><b>Send a brief</b><small>Four short questions, no call needed</small></span><Fragment set:html={ARW} /></a>}
+        <a class:list={['hr-way', { main: !sitekey }]} href={CAL_30} target="_blank" rel="noopener" data-cur="book"><span><b>Book a call</b><small>30 minutes, pick any open slot</small></span><Fragment set:html={ARW} /></a>
+        <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a>
       </div>
     </section>
   </div>
@@ -132,7 +133,7 @@ const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pa
   <nav class="hr-bar" id="hrBar" aria-label="On this page" inert>
     {SERVICES.map(s => <a href={`#${s.k}`} data-sec={s.k} data-cur="go">{SHORT[s.k]}</a>)}
     <a href="#video" class="hr-bv" data-cur="go">Video</a>
-    <a class="hr-bk" href={CAL_30} target="_blank" rel="noopener" data-cur="book">Book a call</a>
+    {sitekey ? <a class="hr-bk" href="/hire/brief/" data-cur="write">Send a brief</a> : <a class="hr-bk" href={CAL_30} target="_blank" rel="noopener" data-cur="book">Book a call</a>}
   </nav>
 
   <dialog class="hr-dlg" id="vdlg" aria-labelledby="vdlgt">

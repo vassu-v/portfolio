@@ -228,14 +228,14 @@ export const VIDEOS: Video[] = [
 ]
 
 export const STEPS: [string, string][] = [
-  ['A 30-minute call', 'You tell me the problem; I ask what done looks like.'],
+  ['A brief or a call', 'Send four short answers, or talk it through for 30 minutes. I ask what done looks like.'],
   ['Scope and fixed quote', 'A written scope, timeline and price within two days.'],
   ['Build with check-ins', 'You see progress every few days, on a live link.'],
   ['Handover', 'Code, access and notes are yours. Maintenance if you want it.'],
 ]
 
 export const FAQ: [string, string][] = [
-  ['How do you price?', 'A fixed quote after the call, based on scope. No hourly surprises.'],
+  ['How do you price?', 'A fixed quote once I know the scope. No hourly surprises.'],
   ['How long does it take?', 'The quote comes with a timeline. Landing pages are the quickest; tools and agents are split into milestones.'],
   ['Do you work with agencies?', 'Yes, as a subcontractor under your brand.'],
   ['Who owns the work?', 'You do, once it is paid for: code, designs and accounts.'],
