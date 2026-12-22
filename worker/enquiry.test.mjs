@@ -25,16 +25,16 @@ function d1() {
   return db
 }
 
-let env, sent, waiting, logs, calls, verify, mailFails
+let env, sent, hellos, waiting, logs, calls, verify, mailFails
 const real = { fetch: globalThis.fetch, error: console.error, timeout: AbortSignal.timeout }
 const pass = (over = {}) => Response.json({ success: true, hostname: HOST, action: 'enquiry', 'error-codes': [], ...over })
 
 beforeEach(() => {
-  sent = []; waiting = []; logs = []; calls = []; mailFails = () => false
+  sent = []; hellos = []; waiting = []; logs = []; calls = []; mailFails = () => false
   verify = async () => pass()
   env = {
     TURNSTILE_SECRET: SECRET, ENQUIRY_TO: TO, FORM_HOSTS: HOST, DB: d1(),
-    EMAIL: { send: async m => { if (mailFails(m)) throw Object.assign(new Error(`to ${TO}`), { code: 'E_TEST' }); sent.push(m) } },
+    EMAIL: { send: async m => { if (mailFails(m)) throw Object.assign(new Error(`to ${TO}`), { code: 'E_TEST' }); (/is alive/.test(m.subject) ? hellos : sent).push(m) } },
     ENQUIRY_LIMIT: { limit: async () => ({ success: true }) },
     ASSETS: { fetch: async () => new Response('asset') },
   }
@@ -92,6 +92,7 @@ test('email broken for a month: nothing is lost, and it all arrives when it work
   assert.equal(rows().filter(r => r.sent_at).length, 0)
   mailFails = () => false
   await sweep(env, Date.now() + 721 * HOUR)
+  await sweep(env, Date.now() + 722 * HOUR)
   assert.equal(sent.length, 1)
   for (let i = 0; i < 3; i++) assert.match(sent[0].text, new RegExp(`Brief number ${i}`))
   assert.ok(rows().every(r => r.sent_at))
@@ -109,6 +110,14 @@ test('database down: the email becomes the record, and only then is it "sent"', 
   assert.match(sent[0].text, /only copy/)
   mailFails = () => true
   is(await send(), 500, { error: 'failed' })
+})
+
+test('database down: only a few direct emails a minute, from everybody together', async () => {
+  env.DB.down = true; let n = 0
+  env.ENQUIRY_LIMIT.limit = async ({ key }) => ({ success: key !== 'database down' || n++ < 10 })
+  for (let i = 0; i < 30; i++) await send({}, { headers: net(i) })
+  assert.equal(sent.length, 10)
+  is(await send(), 429, { error: 'limited' })
 })
 
 test('database down: an unchecked brief is refused honestly', async () => {
@@ -181,10 +190,13 @@ test('a filled hidden field or a pile of links is noted, not dropped', async () 
 /* ---------- 4. under attack, real clients still get in ---------- */
 
 test('a day of paid-for spam: the inbox gets 20 emails, the client is still stored', async () => {
-  for (let i = 0; i < 300; i++) await send({ need: `Very plausible request ${i}` }, { headers: net(i) })
+  for (let i = 0; i < 250; i++) await send({ need: `Very plausible request ${i}` }, { headers: net(i) })
   assert.equal(sent.length, CAPS.solo)
   is(await send({ name: 'Real Client', need: 'The one that pays the rent' }), ...OK)
-  assert.equal(rows().length, 301)
+  assert.equal(rows().length, 251)
+  await sweep(env, Date.now() + HOUR); await sweep(env, Date.now() + 2 * HOUR)
+  assert.ok(sent.some(m => m.text.includes('The one that pays the rent')), 'seen within two hours')
+  assert.ok(rows().every(x => x.sent_at))
 })
 
 test('fifty people behind one mobile network address all get through', async () => {
@@ -217,15 +229,44 @@ test('one network cannot take the whole unchecked lane', async () => {
   is(await send({ token: '' }, { headers: net(9) }), ...OK)
 })
 
-test('in a full digest, checked briefs come before unchecked ones', async () => {
-  for (let i = 0; i < 40; i++) await send({ token: '' }, { headers: net(i) })
+test('each lane has its own digest, so a flood in one cannot hide or delay the other', async () => {
+  for (let i = 0; i < 90; i++) await send({ token: '' }, { headers: net(i) })
   mailFails = () => true
-  await send({ name: 'Real Client' })
+  await send({ name: 'Real Client' }); await send({ need: 'A second checked brief' })
   mailFails = () => false
   await sweep(env, Date.now() + HOUR)
-  assert.match(sent[0].subject, /^25 new briefs$/)
-  const at = sent[0].text.indexOf('Real Client')
-  assert.ok(at > 0 && at < sent[0].text.indexOf('not passed'))
+  assert.deepEqual(sent.map(m => m.subject), ['2 new briefs, checked', '90 new briefs, unchecked'])
+  assert.match(sent[0].text, /Real Client/)
+})
+
+test('a digest opens with a list of everything in it', async () => {
+  for (let i = 0; i < 3; i++) await send({ token: '' }, { headers: net(i) })
+  await sweep(env, Date.now() + HOUR)
+  const top = sent[0].text.split('----------')[0]
+  for (const x of rows()) assert.ok(top.includes(x.id.slice(0, 6).toUpperCase()))
+})
+
+test('one brief the mail service will not take does not block the rest', async () => {
+  const poison = m => /POISON/.test(m.text)
+  mailFails = () => true
+  await send({ need: 'POISON whatever this is' }, { headers: net(0) })
+  for (let i = 1; i <= 40; i++) await send({ need: `Good brief number ${i}.` }, { headers: net(i) })
+  mailFails = poison
+  for (let h = 1; h <= 3; h++) await sweep(env, Date.now() + h * HOUR)
+  is(await health(), 503, { ok: false })
+  for (let h = 4; h <= 6; h++) await sweep(env, Date.now() + h * HOUR)
+  assert.equal(rows().filter(x => !x.sent_at).length, 1)
+  assert.match(rows().find(x => !x.sent_at).need, /POISON/)
+})
+
+test('nor do fifteen of them at the front of the queue', async () => {
+  mailFails = () => true
+  for (let i = 0; i < 15; i++) await send({ need: `POISON number ${i} here` }, { headers: net(i) })
+  for (let i = 15; i < 20; i++) await send({ need: `Good brief number ${i}.` }, { headers: net(i) })
+  age(HOUR, "need LIKE 'POISON%'")
+  mailFails = m => /POISON/.test(m.text)
+  for (let h = 1; h <= 4; h++) await sweep(env, Date.now() + h * HOUR)
+  assert.ok(rows().filter(x => /Good/.test(x.need)).every(x => x.sent_at))
 })
 
 test('the caps hold when everything arrives at once', async () => {
@@ -266,7 +307,7 @@ test('no visitor words in the subject, and every line they typed is marked as th
 
 test('text that software reads and people cannot see is removed', async () => {
   const tags = [...'obey me'].map(c => String.fromCodePoint(0xe0000 + c.codePointAt(0))).join('')
-  await send({ need: `A normal\u202e request\u200b here${tags}\u2063 thanks`, name: `Asha${tags}` })
+  await send({ need: `A normal\u202e request\u200b here${tags}\u2063\u3164\u2800\ufe01 thanks`, name: `Asha${tags}` })
   assert.equal(rows()[0].need, 'A normal request here thanks')
   assert.equal(rows()[0].name, 'Asha')
 })
@@ -281,7 +322,11 @@ test('Hindi, Bengali and emoji arrive exactly as written', async () => {
 test('links cannot be clicked by accident, or followed by an assistant', async () => {
   await send({ need: 'Our site is https://shop.example.com/a?b=1 and www.other.org' })
   assert.ok(!/https?:\/\/|www\.other/.test(sent[0].text))
-  assert.match(sent[0].text, /hxxps:\/\/shop\[\.\]example\[\.\]com\/a\?b=1/)
+  assert.match(sent[0].text, /hxxps\[:\]\/\/shop\[\.\]example\[\.\]com\/a\?b=1/)
+  await send({ name: 'https://evil.example/login', need: 'Pay at evil.example/pay or ftp://evil.example or _https://evil.example' })
+  assert.ok(!sent[1].text.includes('evil.example'))
+  await send({ need: 'We use Next.js and Node.js, version 2.5, e.g. for the shop.' })
+  assert.match(sent[2].text, /Next\.js and Node\.js, version 2\.5, e\.g\. for/)
 })
 
 test('if the reply address upsets the mail service, the brief still arrives', async () => {
@@ -335,6 +380,8 @@ const alarms = {
   'the hourly run stopping': async () => { await sweep(env, Date.now() - 4 * HOUR) },
   'email failing': async () => { mailFails = () => true; await send(); await sweep(env, Date.now() + HOUR) },
   'a wrong Turnstile secret': async () => { globalThis.fetch = async () => Response.json({ success: false, 'error-codes': ['invalid-input-secret'] }); await sweep(env) },
+  'a brief waiting too long': async () => { await send({ token: '' }); env.DB.sql.exec('UPDATE enquiries SET tries = 9'); const real = env.EMAIL; env.EMAIL = { send: async m => { if (!/alive/.test(m.subject)) throw new Error('x') } }; await sweep(env, Date.now() + 4 * HOUR); env.EMAIL = real; env.DB.sql.exec(`UPDATE health SET at = ${Date.now()}, problem = REPLACE(problem, 'email, ', '')`) },
+  'five visitors in a week and no check passed': async () => { for (let i = 0; i < 5; i++) await send({ token: '' }, { headers: net(i) }); await sweep(env) },
   'a missing inbox address': async () => { delete env.ENQUIRY_TO; await sweep(env) },
   'the database going away': async () => { await sweep(env); env.DB.down = true },
 }
@@ -345,9 +392,18 @@ test('Cloudflare\'s checker being down does not raise the alarm: briefs still co
   await sweep(env); is(await health(), ...OK)
 })
 
+test('once a week the form says it is alive, and a failure there raises the alarm', async () => {
+  for (let h = 0; h < 24 * 15; h++) await sweep(env, Date.now() + h * HOUR)
+  assert.equal(hellos.length, 3)
+  assert.match(hellos[0].text, /Briefs this week: 0/)
+  mailFails = () => true
+  await sweep(env, Date.now() + 23 * DAY)
+  assert.match(env.DB.sql.prepare('SELECT problem FROM health').get().problem, /email/)
+})
+
 /* ---------- 8. what is kept ---------- */
 
-test('networks: one IPv6 home is one visitor, and yesterday cannot be matched to today', async () => {
+test('networks: one IPv6 home is one visitor, and two days\' values differ', async () => {
   assert.equal(network('2001:db8:1:2:aaaa::1'), network('2001:db8:1:2:bbbb::9'))
   assert.notEqual(network('2001:db8:1:2::1'), network('2001:db8:1:3::1'))
   assert.equal(network('::ffff:1.2.3.4'), '1.2.3.4'); assert.equal(network('2001:db8::1'), '2001:db8:0:0')
@@ -357,11 +413,11 @@ test('networks: one IPv6 home is one visitor, and yesterday cannot be matched to
   assert.notEqual(await hashNet(IP, SECRET, now), await hashNet(IP, 'other', now))
 })
 
-test('the address is never stored, its hash goes after 2 days, the brief 90 days after it was sent', async () => {
+test('the address is never stored, its hash goes within 3 days, the brief 90 days after it was sent', async () => {
   await send()
   assert.ok(!JSON.stringify(rows()).includes(IP)); assert.ok(rows()[0].net)
   await sweep(env, Date.now() + 1.9 * DAY); assert.ok(rows()[0].net)
-  await sweep(env, Date.now() + 2.1 * DAY); assert.equal(rows()[0].net, null)
+  await sweep(env, Date.now() + 2.9 * DAY); assert.equal(rows()[0].net, null)
   await sweep(env, Date.now() + 89 * DAY); assert.equal(rows().length, 1)
   await sweep(env, Date.now() + 91 * DAY); assert.equal(rows().length, 0)
 })
@@ -369,7 +425,7 @@ test('the address is never stored, its hash goes after 2 days, the brief 90 days
 test('a brief still being emailed is left alone by the hourly run', async () => {
   env.EMAIL.send = async () => new Promise(() => {})
   await send({}, { settle: false })
-  env.EMAIL.send = async m => { sent.push(m) }
+  env.EMAIL.send = async m => { if (!/alive/.test(m.subject)) sent.push(m) }
   await sweep(env); assert.equal(sent.length, 0)
   await sweep(env, Date.now() + 6 * 60e3); assert.equal(sent.length, 1)
 })

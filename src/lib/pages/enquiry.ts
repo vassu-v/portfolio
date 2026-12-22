@@ -21,7 +21,8 @@ const ASK: Record<string, [string, string]> = {
   unsure: ['That’s fine. What’s the problem?', 'We copy orders into a spreadsheet by hand every day'],
 }
 const TYPOS: Record<string, string> = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gnail.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com' }
-const MAIL = /^[^\s@<>"(),:;]+@[^\s@<>"(),:;]+\.[^\s@<>"(),:;.]{2,}$/
+/** the same rule as worker/enquiry.js, so the server never refuses what the page let through */
+const MAIL = /^(?!.*\.\.)(?!\.)[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}(?<!\.)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/i
 
 const fresh = (): Draft => ({ id: crypto.randomUUID(), step: 0, kind: '', need: '', when: '', budget: '', name: '', email: '' })
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
@@ -182,16 +183,18 @@ export function initEnquiry(): void {
     const slow = setTimeout(() => fail('Still sending. If you’d rather not wait, email it instead.'), 9000)
     try {
       for (let i = 0; !token && !off && !box && i < 80; i++) await wait(100)
+      // the tick box can turn up while we wait: ask before going on without it
+      if (box && !token && !nudged) { nudged = true; err('enqSendE', 'There’s a small check above. Tick it, or press Send again to skip it.'); return }
       const t = token; token = '' // a pass works once
       let r = await post(t)
       // an earlier try did arrive, with other words: this is a new brief, so give it its own number
       if (r.error === 'changed') { d.id = crypto.randomUUID(); save(); r = await post(t) }
       if (r.ok) { done(); return }
-      fail(r.error === 'limited' ? 'The form is very busy right now, so your brief wasn’t sent. Email it instead and it will reach me.'
+      fail(r.error === 'limited' ? (t ? 'The form is very busy right now, so your brief wasn’t sent. Email it instead and it will reach me.' : 'The form is busy and the spam check didn’t run. Press Send once more, or email it instead.')
         : r.error === 'invalid' ? 'Something in the brief didn’t look right. Check the lines, or email it.'
         : 'It didn’t send. Your brief is still here: try again, or email it.')
     } catch { fail('It didn’t send. Your brief is still here: try again, or email it.') }
-    finally { clearTimeout(slow); working(false); if (d.step === REVIEW) void guard(true) }
+    finally { clearTimeout(slow); working(false); if (d.step === REVIEW && !box) void guard(true) }
   }
   function done(): void {
     $('enqSent').textContent = `Thanks, ${d.name}. I’ll read it and reply to ${d.email}.`
