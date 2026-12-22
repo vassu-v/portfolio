@@ -82,15 +82,19 @@ export async function lastmodMap(): Promise<Map<string, string>> {
   const slugs = readdirSync('content/projects').filter(x => !x.startsWith('_'))
   const projects = await Promise.all(slugs.map(slug => when([`content/projects/${slug}`])))
   slugs.forEach((slug, i) => put(`/projects/${slug}/`, projects[i]))
-  const [list, home, agents, privacy] = await Promise.all([
+  const [list, home, agents, privacy, hire, resume] = await Promise.all([
     when(['src/pages/projects/index.astro', 'src/components/projects']),
     when(['src/pages/index.astro', 'src/components/home', 'src/data', 'content/about', 'content/highlights']),
     when(['src/pages/agents.astro', 'src/lib/dossier.ts']),
     when(['src/pages/privacy.astro']),
+    when(['src/pages/hire.astro', 'src/data/hire.ts']),
+    when(['src/pages/resume.astro']),
   ])
   put('/projects/', max([list, ...projects]))
   put('/', max([home, all, ...projects]))
   put('/agents/', max([agents, home, all, ...projects]))
   put('/privacy/', privacy)
+  put('/hire/', hire)
+  put('/resume/', resume)
   return m
 }

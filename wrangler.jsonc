@@ -1,11 +1,14 @@
-// Cloudflare Workers (static assets only). Workers Builds runs `npm run build`, then `npx wrangler deploy`.
+// Cloudflare Workers: static assets, plus worker/index.js for /video/* only (byte ranges, so Safari plays them). Workers Builds runs `npm run build`, then `npx wrangler deploy`.
 // Redirects and headers live in public/_redirects and public/_headers (copied into dist/).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shoryavardhaan",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
