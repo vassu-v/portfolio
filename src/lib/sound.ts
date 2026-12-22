@@ -37,14 +37,17 @@ function audio(): AudioContext | null {
   return ctx
 }
 
-/** a small bright room: 1.4 s of decaying noise, made once, the first time a cue asks for it */
+/** a small bright room: 1.4 s of decaying noise. The door is there at once, the room behind it is built a
+ *  moment later, so a slow phone doesn't hold back the first press to calculate an echo. */
 function space(c: AudioContext): GainNode {
   if (room) return room
-  const len = Math.round(c.sampleRate * 1.4), ir = c.createBuffer(2, len, c.sampleRate)
-  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2) }
-  const conv = c.createConvolver(); conv.buffer = ir
   room = c.createGain(); room.gain.value = .5
-  room.connect(conv).connect(out!)
+  setTimeout(() => {
+    const len = Math.round(c.sampleRate * 1.4), ir = c.createBuffer(2, len, c.sampleRate)
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) { const x = 1 - i / len; d[i] = (Math.random() * 2 - 1) * x * x * x } }
+    const conv = c.createConvolver(); conv.buffer = ir
+    room!.connect(conv).connect(out!)
+  }, 120)
   return room
 }
 
@@ -190,13 +193,14 @@ export function play(cue: Cue, arg?: number): void {
   // which used to swallow the first press on every page: wait for it, unless it takes too long to matter.
   if (c.state !== 'running') {
     const asked = performance.now()
-    void c.resume().then(() => { if (performance.now() - asked < 350) CUES[cue](c, c.currentTime + .02, arg) }).catch(() => {})
+    void c.resume().then(() => { if (performance.now() - asked < 700) CUES[cue](c, c.currentTime + .07, arg) }).catch(() => {})
     return
   }
   const now = performance.now()
   if (cue === 'tick') { if (now - lastTick < 60) return; lastTick = now }
   if (cue === 'key') { if (now - lastKey < 34) return; lastKey = now }
-  CUES[cue](c, c.currentTime + .005, arg)
+  // a context that has only just started can say it's running before it plays: give the first cue a head start
+  CUES[cue](c, c.currentTime + (c.currentTime < .1 ? .07 : .005), arg)
 }
 
 const reflect = (btn: HTMLElement) => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); btn.dataset.cur = on ? 'sound off' : 'sound on' }
@@ -218,6 +222,7 @@ export function initSound(): void {
   const warm = () => { if (on && !ctx) { const c = audio(); if (c) { space(c); if (navigator.userActivation?.hasBeenActive ?? true) void c.resume().catch(() => {}) } } }
   addEventListener('pointermove', warm, { once: true, passive: true })
   addEventListener('keydown', warm, { once: true })
+  addEventListener('touchstart', warm, { once: true, passive: true })
   if (!on && !btn) return
   // the page was opened with sound on: the context may only start inside a gesture
   addEventListener('pointerdown', () => { if (on) void audio()?.resume() }, { once: true, capture: true })

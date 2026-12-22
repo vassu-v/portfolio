@@ -427,6 +427,12 @@ a.chip:hover,button.chip:hover{color:var(--green);border-color:var(--green)}
 @media (hover:none){
   .case .ln a{padding:8px 0}
   .chip{padding:6px 10px;font-size:12.5px}
+  button.chip{min-width:36px;min-height:34px;justify-content:center}
+  .crumbs li a,.crumbs>a{padding:8px 0}
+  .hr-mail{display:inline-block;padding:7px 0;margin:-7px 0}
+  .hr-ways .hr-mail{margin:0 0 0 2px}
+  .stat .src{padding:6px 0;margin:0 0 -6px}
+  .search input{font-size:16px;min-height:28px} /* under 16px iOS zooms the page in when it gets focus */
   .cases:hover .case:not(:hover),.sides:hover .sc:not(:hover){opacity:1}
 }
 @media (max-width:600px){.js .hero.rv.cover{opacity:1;transform:none;filter:none;transition:none}}
@@ -650,7 +656,7 @@ html[data-theme="light"] .hr-way.main small{opacity:.9}
   .hr-wall{--g:8px;grid-template-columns:repeat(var(--talls),1fr)}
   .hr-stackw{grid-column:1/-1}
   .hr-tile{border-radius:12px}.hr-tile.w{aspect-ratio:16/9;height:auto}
-  .hr-cap{left:9px;right:9px;bottom:8px;font-size:11.5px}.hr-cap b{font-size:12.5px}
+  .hr-cap{left:9px;right:9px;bottom:8px;font-size:12px}.hr-cap b{font-size:12.5px}
   .hr-bar a{padding:9px 11px;font-size:13px}.hr-bar .hr-bv{display:none}
   .hr-bar{bottom:12px}
 }

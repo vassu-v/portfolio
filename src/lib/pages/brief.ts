@@ -210,6 +210,26 @@ export function initBrief(): void {
     play('pick'); d.when = d.when === b.dataset.when ? '' : b.dataset.when!; save(); whenUi()
     if (!calm) b.animate({ transform: ['none', 'scale(.93)', 'none'] }, { duration: 220, easing: 'ease-out' })
   }))
+  // With the phone's keyboard up, half the screen is gone. The browser brings the field into view but not the
+  // button under it, so do both; when they don't fit, the field wins.
+  const view = window.visualViewport
+  if (view && matchMedia('(pointer: coarse)').matches) {
+    let tall = view.height, wide = view.width, timer = 0
+    const show = () => {
+      const el = document.activeElement
+      if (!(el instanceof HTMLElement) || !el.matches('textarea,input') || !root!.contains(el)) return
+      const box = (el.closest('.bf-f') ?? el).getBoundingClientRect(), go = steps[d.step]!.querySelector('.bf-n')!.getBoundingClientRect()
+      const top = view.offsetTop + 92, by = Math.min(go.bottom - (view.offsetTop + view.height - 14), box.top - top)
+      if (by > 4 || box.top < top) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' })
+    }
+    const soon = () => { clearTimeout(timer); timer = window.setTimeout(() => {
+      if (view.width !== wide) { wide = view.width; tall = view.height } // turned on its side
+      tall = Math.max(tall, view.height)
+      if (view.height < tall * .8) show()
+    }, 140) }
+    view.addEventListener('resize', soon)
+    root.addEventListener('focusin', soon)
+  }
   const grow = () => { if (!CSS.supports('field-sizing', 'content')) { need.style.height = 'auto'; need.style.height = `${need.scrollHeight}px` } }
   // numbers only, grouped as you type, with the caret kept after the same digit
   budget.addEventListener('input', () => {

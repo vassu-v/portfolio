@@ -59,17 +59,18 @@ export function initFeel(reduce: boolean): void {
   // the brief answers for itself, and so do the player's controls
   const own = (t: Element) => { if (t.closest('#brief .btn')) play('pick'); return !!t.closest('#brief,dialog') }
   // a mouse press sounds on the way down; a finger only once it is a tap and not the start of a scroll
-  let mouse = false
+  // the thing under the finger can move or open before the click arrives, so the press belongs to what was touched
+  let mouse = false, down: Element | null = null
   document.addEventListener('pointerdown', e => {
     mouse = e.pointerType === 'mouse'
-    const t = e.target as Element
+    const t = down = e.target as Element
     if (mouse && e.button === 0 && !own(t)) press(t, e.clientX, e.clientY)
   })
   document.addEventListener('click', e => {
     const t = e.target as Element
     if (t.closest('#brief,dialog')) return
     const keyboard = e.detail === 0
-    if (!mouse || keyboard) { const r = t.getBoundingClientRect(); press(t, keyboard ? r.left + r.width / 2 : e.clientX, keyboard ? r.top + r.height / 2 : e.clientY) }
+    if (!mouse || keyboard) { const r = t.getBoundingClientRect(); press(keyboard || !down?.isConnected ? t : down, keyboard ? r.left + r.width / 2 : e.clientX, keyboard ? r.top + r.height / 2 : e.clientY) }
     // leaving for another page of the site: air, in the direction of the link. Links with an arrow have the orb.
     const a = t.closest<HTMLAnchorElement>('a[href]')
     if (a && a.origin === location.origin && a.target !== '_blank' && !a.querySelector('.arw')) play('fly', (e.clientX / innerWidth - .5) * 1.4)

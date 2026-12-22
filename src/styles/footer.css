@@ -28,6 +28,8 @@
 .ft-word{margin-top:28px;height:.56em;overflow:hidden;font-size:clamp(110px,23vw,300px);font-weight:700;letter-spacing:-.065em;line-height:.8;white-space:nowrap;user-select:none;color:color-mix(in srgb,var(--text) 7%,transparent)}
 .ft-word span{transition:color .6s ease}
 .ft-word span:hover{color:var(--green);transition-duration:.15s}
+/* a thumb needs more than the height of the text */
+@media (hover:none){.ft-cols ul{gap:0}.ft-cols a{padding:7px 12px 7px 0}.ft-mail a{padding:7px 0}.ft-cp{padding:8px 14px}}
 @media (max-width:760px){
   .site-ft,.site-ft.wrap{margin-top:64px;padding-top:28px}
   .site-ft.wrap{width:calc(100% - 36px)}
