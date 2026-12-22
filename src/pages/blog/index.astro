@@ -11,7 +11,7 @@ import { breadcrumbNode, listNode } from '../../lib/seo'
 const posts = await getPosts()
 const categories = [...new Set(posts.map(p => p.category))]
 ---
-<Page title={`Writing · ${AUTHOR}`} description={BLOG_DESCRIPTION} path="/blog/" active="blog" page="blog-index"
+<Page title={`Writing on building software, AI and money · ${AUTHOR}`} description={BLOG_DESCRIPTION} path="/blog/" active="blog" page="blog-index"
   schema={[listNode('Writing', '/blog/', posts.map(p => ({ name: p.title, url: p.url }))), breadcrumbNode([['Home', '/'], ['Writing', '/blog/']])]}>
   <div class="wrap">
     <section class="ph">

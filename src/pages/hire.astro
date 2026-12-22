@@ -19,7 +19,7 @@ const tall = VIDEOS.filter(v => v.tall), wide = VIDEOS.filter(v => !v.tall)
 const wallCols = [...tall.map(() => '9fr'), ...(wide.length ? [`${(16 * 16 / 9 / wide.length).toFixed(2)}fr`] : [])].join(' ')
 const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pages' }
 ---
-<Page title={`Hire me · ${AUTHOR}`} description={`${HIRE_LINE} Services, selected work, how a project runs and how to start.`}
+<Page title={`Freelance AI and web developer in Kolkata · ${AUTHOR}`} description="Shoryavardhaan Gupta builds AI automations, internal tools and landing pages for startups and small teams. Selected work, how a project runs and how to start."
   path="/hire/" page="hire" image="/img/hire/itlist.webp" imageAlt="Selected work by Shoryavardhaan Gupta"
   schema={[hireNode(), breadcrumbNode([['Home', '/'], ['Hire me', '/hire/']])]}>
   <div class="wrap hr">

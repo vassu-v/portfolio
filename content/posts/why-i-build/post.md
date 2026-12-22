@@ -23,7 +23,7 @@ The permission to build doesn't come from outside. You just start, and then you'
 
 Kolkata is not Bangalore. There's no startup ecosystem I accidentally wandered into. No senior engineer who took me under their wing. No incubator that handed me resources. The infrastructure for a young person with an idea is mostly people telling you to focus on your boards.
 
-That turned out to be useful. When you don't have the ecosystem, you build differently. You build for real problems because you're surrounded by them. SarkarSathi came out of watching how civic complaints vanish into government systems that were never designed to respond. Buy4Chai came out of being an Indian developer who couldn't get paid by international supporters without a wall where Stripe should be. LiFi came out of thinking seriously about what happens to connectivity when the infrastructure fails.
+That turned out to be useful. When you don't have the ecosystem, you build differently. You build for real problems because you're surrounded by them. [SarkarSathi](/projects/sarkarsathi/) came out of watching how civic complaints vanish into government systems that were never designed to respond. [Buy4Chai](/projects/buy4chai/) came out of being an Indian developer who couldn't get paid by international supporters without a wall where Stripe should be. The [LiFi mesh](/projects/lifi-network/) came out of thinking seriously about what happens to connectivity when the infrastructure fails.
 
 ::: pull
 When you don't have the ecosystem, the only thing you have is the problem. Turns out that's enough.
@@ -33,7 +33,7 @@ When you don't have the ecosystem, the only thing you have is the problem. Turns
 
 The clearest thing three years of building has taught me isn't technical. It's that shipping something (actually deploying it, having real users, getting 33 comments from people who have the exact same problem) teaches you things no tutorial reaches. Tutorials teach you how to code. Real projects teach you what to build and why it matters. Those are different educations.
 
-I built SarkarSathi during board exams as the sole technical person on a 5-person remote team. It placed in the top 1,000 from 26,000+ India Innovates entries. I published AI planning research on Zenodo at 15. I open-sourced Buy4Chai and posted it back to the same Reddit thread where I'd confirmed the problem was real. None of this happened because I had extra time. It happened because I chose to use the time I had differently than I was supposed to.
+I built SarkarSathi during board exams as the sole technical person on a 5-person remote team. It placed in the top 1,000 from 26,000+ India Innovates entries. I published [AI planning research](/projects/planning-research/) on Zenodo at 16. I open-sourced Buy4Chai and posted it back to the same Reddit thread where I'd confirmed the problem was real. None of this happened because I had extra time. It happened because I chose to use the time I had differently than I was supposed to.
 
 ::: pull
 Time spent building is never wasted even when the project fails. Time spent waiting for permission to start is just gone.

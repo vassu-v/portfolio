@@ -1,5 +1,6 @@
 ---
 title: Gitling
+seoTitle: "Gitling: a GitHub client and extension you can restyle"
 tagline: The GitHub client you design yourself.
 summary: "A local-first GitHub client and browser extension for developers who want GitHub to look their way, with presets, custom themes and no Gitling account."
 status: wip

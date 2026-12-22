@@ -196,6 +196,7 @@ a.chip:hover,button.chip:hover{color:var(--green);border-color:var(--green)}
 [data-theme="dark"] .shiki span{color:var(--shiki-dark)}
 [data-theme="dark"] .shiki span[style*="#6A737D"]{color:#8b949e} /* comments: the theme's own grey is too dim on our background */
 [data-theme="light"] .shiki span{color:var(--shiki-light)}
+[data-theme="light"] .shiki span[style*="#E36209"]{color:#b04a00} /* parameters: the theme orange is too faint on white */
 .prose .cpy{position:absolute;top:9px;right:9px;font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--text2);opacity:0;transition:opacity .2s,color .2s,border-color .2s}
 .prose .code:hover .cpy,.prose .cpy:focus-visible{opacity:1}
 .prose .cpy:hover{color:var(--text);border-color:var(--text3)}

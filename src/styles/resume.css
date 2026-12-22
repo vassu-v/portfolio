@@ -21,7 +21,7 @@
 .s-sep{color:#999}
 
 /* sections */
-.sheet section{margin-top:6.5pt}
+.sheet section{margin-top:6pt}
 .sheet h2{font-size:9.8pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding-bottom:1.5pt;margin-bottom:3.5pt;border-bottom:.8pt solid var(--ink)}
 .s-sum{color:var(--ink)}
 .s-item+.s-item{margin-top:3pt}

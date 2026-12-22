@@ -1,16 +1,20 @@
 ---
 title: LiFi Mesh
+seoTitle: "LiFi mesh with ESP8266 and infrared: a tabletop prototype"
+description: "A tabletop infrared mesh that passes emergency messages between street-lamp nodes without phone networks. ESP8266 boards, up to 5 nodes, 20 cm range."
 tagline: Off-grid IR mesh that turns street lamps into emergency nodes.
-summary: "An off-grid infrared mesh that turns solar street lamps into message relays when phone towers fail, held stable across multiple hops in live testing."
+summary: "A tabletop prototype of an off-grid infrared mesh, built to show how solar street lamps could relay messages when phone towers fail. Tested with up to 5 nodes."
 question: What if street lamps carried messages when towers fail?
 year: 2025
 period: Dec 2025 – Jan 2026
 stack: [C, Arduino, ESP8266, IR]
 topics: [Hardware, Mesh networks]
+keywords: [ESP8266 mesh network, infrared communication Arduino, LiFi project, gradient routing, disaster communication]
+updated: 2026-12-22
 links:
   source: https://github.com/vassu-v/D-LiFi-Proto
 stats:
-  - { value: Multi-hop, label: Stable in live testing }
+  - { value: 5 nodes, label: Most tested at once, source: "https://github.com/vassu-v/D-LiFi-Proto#performance" }
   - { value: "2025", label: CBSE Regional Science Exhibition }
   - { value: "6", label: GitHub stars }
   - { value: "5", label: Forks }
@@ -33,30 +37,30 @@ home:
 
 ## The problem
 
-During disasters (floods, earthquakes, cyclones) power grids and mobile networks fail at the same time. Emergency coordination becomes impossible precisely when it's needed most. Battery-powered radios require infrastructure, and internet-dependent systems are the first to go.
+During disasters (floods, earthquakes, cyclones) power grids and mobile networks fail at the same time. Emergency coordination becomes impossible precisely when it's needed most. Anything that depends on the internet is the first to go.
 
-The street lamps are already there. Most of them run on solar. The question was whether you could turn them into a communication mesh without modifying the existing infrastructure permanently.
+Solar street lamps have a pole, a battery and a panel, and they don't need the grid. The question was whether you could turn them into a communication mesh without modifying the existing infrastructure permanently.
 
 ## What I built
 
-D-LiFi-Proto, a disaster-resilient LiFi network, retrofits solar street lamps with ESP8266 microcontrollers and IR transceivers. Each lamp becomes a mesh node. Messages hop between nodes using gradient-based routing, finding the optimal path through the network in real time, without any central server.
+A tabletop prototype. Each node is an ESP8266 board with infrared LEDs and a receiver, standing in for one street lamp. Nodes pass messages to each other with light, hop by hop, until they reach a headquarters node connected to a laptop.
 
-The system operates entirely off-grid. No power grid dependency. No mobile network. Just the solar panels that are already charging the lamps, and line-of-sight IR between nodes.
+It isn't fitted to any real lamp. On the table the nodes sat about 20 cm apart. Real poles are far further than that and would need amplifiers and focusing lenses, which this prototype doesn't have.
 
 ## How it works
 
 Hardware
-: ESP8266 microcontrollers with IR transceivers clipped to existing lamp fixtures. No permanent modification required.
+: A NodeMCU ESP8266, a TSOP38238 receiver and infrared LEDs facing four directions. The 38 kHz signal helps the receiver ignore sunlight. The [full parts list](https://github.com/vassu-v/D-LiFi-Proto#hardware) is in the readme.
 
 Routing
-: Gradient-based routing calculates the best path through the mesh dynamically. Nodes that fail simply get routed around.
+: Headquarters sends a message outward and every node remembers how many hops away it is. Replies then travel "downhill", always to a node with a smaller number. If a node fails or moves, headquarters has to send that first message again to redraw the map.
 
 Power
-: Each node draws from the lamp's existing solar battery. Works even if the grid is down and the lamp's LED circuit isn't.
+: USB or a small battery in the prototype. The lamp's own solar battery is the plan for a real one.
 
 Protocol
-: Custom hop-based messaging in C. Messages include priority levels so emergency alerts preempt normal traffic.
+: Five message types, from "redraw the map" to an SOS button on each node. Every message is sent two or three times, and nodes ignore the ones they've already seen.
 
 ## Results
 
-Stable multi-hop delivery in live testing, shown at the CBSE Regional Science Exhibition 2025–26. It grew directly out of [ChemX](/projects/chemx/), my first hardware project.
+Messages crossed up to 5 nodes reliably indoors, at one to two seconds per hop. There's no encryption yet. I showed it at the CBSE Regional Science Exhibition 2025–26. It grew directly out of [ChemX](/projects/chemx/), my first hardware project.

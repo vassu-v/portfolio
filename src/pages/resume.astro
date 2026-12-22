@@ -70,7 +70,7 @@ const PICKS: { slug: string; stack: string; points: string[] }[] = [
     'MCP server giving AI agents a real browser, guarded against clickjacking, dark patterns and prompt injection.',
   ] },
   { slug: 'lifi-network', stack: 'C, Arduino, ESP8266, infrared', points: [
-    'Off-grid emergency mesh on solar street lamps: IR nodes relay messages hop to hop; 6–7 nodes stable in tests.',
+    'Off-grid emergency mesh prototype for street lamps: IR nodes relay messages hop to hop; stable at 5 nodes.',
   ] },
 ]
 const all = await getProjects()
@@ -83,7 +83,7 @@ const projects = PICKS.map(pick => {
 
 const AWARDS: [what: string, result: string, when: string][] = [
   ['India Innovates 2026', 'National Top 1,000 of 26,000+ (SarkarSathi)', 'Mar 2026'],
-  ['ThinkStartup Youth Ideathon 2025', 'National Top 500 of 10,000+ (PickedIn)', 'Jan 2026'],
+  ['School Youth Ideathon 2025', 'National Top 500 of 10,000+ (PickedIn)', 'Jan 2026'],
   ['Quantum Qubit ’25, E-Bot Genesis hackathon', '3rd place, team lead', 'Aug 2025'],
   ['CBSE Regional Science Exhibition', 'LiFi/IR mesh exhibit', 'Dec 2025'],
   ['Google Cloud Arcade', 'Challenge Winner', 'Jan 2024'],
@@ -98,7 +98,7 @@ const SKILLS: [string, string][] = [
   ['Tools', 'Git, GitHub, Vercel, Cloudflare, Playwright, Razorpay; UI/UX design, technical writing, team leadership'],
 ]
 ---
-<Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta: AI agents, full-stack web apps and embedded hardware."
+<Page title="Résumé: Shoryavardhaan Gupta, developer in Kolkata" description="Résumé of Shoryavardhaan Gupta: AI agents, full-stack web apps and embedded hardware."
   path="/resume/" page="resume">
   <div class="cv-bar">
     <a class="btn solid" href="/resume.pdf" download="Shoryavardhaan-Gupta-Resume.pdf" data-cur="download">Download PDF<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg></a>

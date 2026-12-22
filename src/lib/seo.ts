@@ -44,7 +44,7 @@ export function personNode(): Node {
     jobTitle: `${ROLE[0]!.toUpperCase() + ROLE.slice(1)}: ${BUILDS}`,
     description: BIO,
     address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: REGION, addressCountry: 'IN' },
-    knowsAbout: ['AI agents', 'Web development', 'Embedded hardware', 'TypeScript', 'Python', 'Civic tech'],
+    knowsAbout: ['AI agents', 'AI agent security', 'Model Context Protocol', 'Web development', 'Embedded hardware', 'TypeScript', 'Python', 'Civic tech'],
     worksFor: { '@type': 'Organization', name: 'Kalaris Labs', url: 'https://kalarislabs.com' },
     hasOccupation: { '@type': 'Occupation', name: 'Head of Applied AI' },
     memberOf: [{ '@type': 'Organization', name: '4MQ.org', url: 'https://4mq.org' }, { '@type': 'Organization', name: 'Bits&Bytes', url: 'https://gobitsnbytes.org/fork' }],
@@ -65,7 +65,7 @@ export function breadcrumbNode(items: [string, string][]): Node {
  *  added to the same Person node by @id so crawlers can check each claim. */
 const PRESS = /times of india|hindustan times|indian express|the hindu|tribune|statesman|pioneer|news/i
 export function proofNode(hs: Highlight[]): Node {
-  const awards = hs.filter(h => !h.quote && h.title).map(h => `${h.title}, ${h.meta}`)
+  const awards = hs.filter(h => !h.quote && h.title && !/following/i.test(h.title)).map(h => `${h.title}, ${h.meta}`)
   const sources = hs.flatMap(h => h.sources.map(s => ({ ...s, about: h.quote ? 'Recommendation' : h.title })))
   return {
     '@type': 'Person', '@id': PERSON_ID, award: awards,

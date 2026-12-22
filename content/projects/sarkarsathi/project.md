@@ -116,7 +116,7 @@ One function for every AI call
 ## What isn't finished
 
 - It still uses Gemini. Meeting notes from a politician's office shouldn't leave the building, so a local model has to come before any real use.
-- The matching is loose. [The similarity bar is 0.35](https://github.com/vassu-v/india-innovates-CivicNTech/blob/562a0951a5d42b644a4a21fc6ace4c8ba3b2f894/Project/issue_engine.py#L13), which catches different wording but can also join two complaints that only sound alike. There's no way to split a group by hand yet.
+- The matching is loose. [The similarity bar is 0.35](https://github.com/vassu-v/india-innovates-CivicNTech/blob/562a0951a5d42b644a4a21fc6ace4c8ba3b2f894/Project/issue_engine.py#L13), which catches different wording but can also join two complaints that only sound alike. There's no way to split a group by hand yet. On 30 harder, made-up complaints it found only 28% of the true pairs, and [naming the problems worked far better](/blog/sqlite-vec-duplicate-complaints/). That change isn't in the project yet.
 - The embedding model is trained mostly on English, and a lot of complaints in Delhi won't be in English.
 - Uploads are text transcripts only. No audio.
 - There's no login. It was built to be demoed on one machine.

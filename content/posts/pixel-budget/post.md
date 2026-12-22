@@ -1,6 +1,6 @@
 ---
 title: A 3D room on a laptop with no graphics card
-summary: "How this site's 3D room went from 95 ms to 6.7 ms a frame on a laptop with no graphics card: merged meshes, idle rendering and a per-visitor pixel budget."
+summary: "How my old portfolio's 3D room went from 95 ms to 6.7 ms a frame on a laptop with no graphics card: merged meshes, idle rendering and a per-visitor pixel budget."
 subtitle: My portfolio's first 3D room took 95 ms to draw one frame on my own laptop. Here's how it got to 6.7 ms, and why every visitor now gets a pixel budget instead of a resolution.
 date: 2026-10-17
 category: Building
@@ -11,7 +11,7 @@ featured: false
 keywords: [three.js performance integrated graphics, react three fiber slow on laptop, reduce draw calls three.js, pixel budget device pixel ratio, 3D portfolio performance, webgl quality tiers for weak devices, render on demand three.js]
 ---
 
-The homepage of this site is a 3D room: a desk, a corkboard, a drawer of projects, a diary. I built it on the only computer I have, a Ryzen 5 7430U laptop with AMD Radeon integrated graphics and 16 GB of RAM. No graphics card.
+The homepage of my last portfolio was a 3D room: a desk, a corkboard, a drawer of projects, a diary. This site has since replaced it. I built it on the only computer I have, a Ryzen 5 7430U laptop with AMD Radeon integrated graphics and 16 GB of RAM. No graphics card.
 
 The first version ran at about 11 frames a second on that laptop. At 1440×900 one frame took 95 ms to draw; at 1080p, 109 ms. On a phone with its CPU throttled 4× it was the same 95 ms. Under the hood it was making 2,156 draw calls for one view of the room, across 589 meshes.
 
@@ -35,7 +35,7 @@ Once draw calls were down, cost was all about fill rate: frame time scaled almos
 
 There are four tiers. High is for proper graphics cards and Apple silicon: ambient occlusion, bloom, anti-aliasing, 2k shadows, up to 3.6 megapixels. Mid is for laptops like mine: bloom and anti-aliasing, no ambient occlusion, 1k shadows, 1.6 megapixels. Low is for phones and machines with 4 GB of RAM or 4 cores or fewer: no post-processing, no dust, 0.9 megapixels. Poster is for devices with no WebGL2, data saver on, 2 GB of RAM or less, or a software GPU: they get a still image of the room with every section one tap away, and never download the 3D at all.
 
-The first guess comes from the GPU name, RAM, cores, touch and screen. After the intro, a short frame-rate probe steps down one tier if the device can't hold it, and the result is remembered for next time. You can force any tier yourself: here is the room on the low tier.
+The first guess comes from the GPU name, RAM, cores, touch and screen. After the intro, a short frame-rate probe steps down one tier if the device can't hold it, and the result is remembered for next time. You could also force any tier yourself.
 
 ## Where it landed
 
@@ -59,4 +59,4 @@ The slowest machines don't get a worse room. They get a different door: a still 
 
 For machines that can't run it at all, the room isn't the only way in. They're offered the text terminal version of the site first, which has every project, role and essay, and loads instantly.
 
-If you want to see the cost for yourself, open the room in roam mode. You can fly around the whole setup, and an inspector shows the frame rate, draw calls, triangles and render resolution live, with a switch for every tier.
+The room also had a roam mode, where you could fly around the whole setup while an inspector showed the frame rate, draw calls, triangles and render resolution live, with a switch for every tier.

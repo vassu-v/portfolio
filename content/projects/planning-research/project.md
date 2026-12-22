@@ -1,5 +1,6 @@
 ---
 title: Planning Research
+seoTitle: "Why high success rates can hide brittle AI agent planning"
 tagline: Exposing brittle AI reasoning that high success rates hide.
 summary: "An open research preprint for people building AI agents, showing how a high planning success rate can hide brittle reasoning, published on Zenodo in 2026."
 question: Does a high success rate mean the agent understood?
@@ -56,5 +57,9 @@ Implication
 : High-level success rates are insufficient diagnostics. Object commitment as a forced step is a practical technique for surfacing latent planning failures before deployment.
 
 ## Results
+
+The same model planned multi-step tasks with 100% success when there were 4 objects to choose from, and scored 0% at picking the right object once there were more than 30. The plan was fine. It just couldn't tell which file it was talking about.
+
+More training data of the same kind made it worse: 100% success with 300 examples, 0% with 500 or more. The [full tables](https://github.com/vassu-v/action-vs-object-planning#key-findings) and the code to repeat them are in the repo.
 
 Published on Zenodo on 9 January 2026 as *Object Commitment as a Diagnostic Pressure Point in Grounded Planning*, with the code open under MIT.

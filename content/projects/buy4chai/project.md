@@ -1,12 +1,16 @@
 ---
 title: Buy4Chai
+seoTitle: "Buy4Chai: self-hosted Buy Me a Coffee alternative with UPI"
 tagline: Self-hosted supporter page for devs Stripe locked out of.
-summary: "A self-hosted supporter page for Indian developers whom Stripe won't onboard, with a 0% platform fee and about 10 minutes from fork to live."
+summary: "A self-hosted supporter page for developers Stripe won't onboard. No server, no platform fee, and you pick the payment gateway."
+description: "Buy4Chai is an open-source Buy Me a Coffee alternative you host yourself, with UPI, Razorpay payment links and no platform fee. How it works and its limits."
 question: How do Indian devs get paid when Stripe says no?
 year: 2026
-period: Early 2026
-stack: [JavaScript, Razorpay, UPI, Vercel]
+period: May 2026
+stack: [JavaScript, React, Razorpay, UPI, Vercel]
 topics: [Open source, Payments]
+keywords: [Buy Me a Coffee alternative, self-hosted tip jar, UPI payment page, Razorpay supporter page, accept donations India, Ko-fi alternative]
+updated: 2026-12-22
 license: MIT
 links:
   live: https://land-chai.vercel.app/
@@ -33,32 +37,76 @@ home:
   side: "15★ · 2026"
 ---
 
-## The problem
+You write open source and someone wants to send you two dollars. In a lot of countries there's no clean way to let them. Stripe is [invite-only for new businesses in India](https://docs.stripe.com/india-accept-international-payments), and most tip pages are built on Stripe.
 
-Stripe doesn't operate for most Indian developers. Buy Me a Coffee and Ko-fi don't support UPI or Razorpay natively. The workarounds people used (QR code screenshots, manual bank transfers, awkward PayPal setups) broke the supporter experience entirely.
+Buy4Chai is a tip page you host yourself. It's a static site, so there's no server to run and no platform between you and the person paying. You choose the payment gateway.
 
-A Reddit thread surfaced it clearly: 29 upvotes from developers who'd simply stopped trying to earn from their work. Not because the audience wasn't there, but because the infrastructure didn't exist.
+## Why the usual tip pages didn't fit
 
-## What I built
+A few weeks before shipping I asked about it on r/indiandevs. The thread got 29 upvotes, 33 comments and 9.4K views, and the replies were mostly workarounds.
 
-Buy4Chai is a self-hosted supporter page you deploy to Vercel in under 10 minutes. Razorpay and UPI work natively, so supporters in India can pay without friction. No platform cut. You own the data, the experience, and the URL.
+It has improved since. Buy Me a Coffee now [lists India among its payout countries](https://help.buymeacoffee.com/en/articles/6258038-supported-countries-for-payouts-on-buy-me-a-coffee), through Stripe. GitHub Sponsors has [taken Indian developers since 2022](https://github.blog/changelog/2022-05-23-github-sponsors-is-now-available-in-india), for support that happens on GitHub. If one of those works for you, it's less work than hosting your own page.
 
-The name is deliberately local. A cup of chai is what you actually get in Kolkata when someone wants to say thank you.
+Hosting your own still makes sense when you want UPI, your own domain, or a gateway those sites don't offer.
 
-## How it works
+## Four ways to get paid from a page with no server
 
-Setup
-: Fork the repo, drop in your Razorpay key and UPI ID, push to Vercel. Ten minutes including reading the README.
+A static page can't keep a secret. Anything that needs a private key is out, and [that one rule](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/docs/gateway.md#L10-L14) shaped the whole design. There are four levels, from least setup to most:
 
-Payments
-: Razorpay handles card + UPI + netbanking. Supporters pick what they want to send and check out without leaving your page.
+| Method | What you need | Any amount? | Can the page confirm it? |
+|---|---|---|---|
+| UPI | A UPI ID | Yes | No |
+| Payment links | A link per amount from your gateway | No | No |
+| Hosted product page | A product per amount | No | On return |
+| Gateway script | A public key | Yes | In the browser only |
 
-Zero fees
-: No platform cut. Razorpay charges their standard processing fee (1.9%), and that's it. No one else takes a slice.
+UPI needs no gateway account at all. The page [builds a payment link](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/src/gateways/upi-direct.js#L8-L15) with the amount already in it. A phone opens the UPI app, and a computer shows a QR code to scan:
 
-MIT licensed
-: Fork it, modify it, white-label it.
+```js
+return `upi://pay?pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&am=${amount}&tn=${encodeURIComponent(tn)}&cu=${cu}`;
+```
 
-## Results
+Everything else is [one config file](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/chai.config.js): your name, your projects, the amounts, the colours and the gateway.
 
-[15 GitHub stars and 9 forks](https://github.com/vassu-v/Buy4Chai), with one open issue being actively tracked. I posted it back to the same community where the problem first surfaced, and the response is in the screenshots below. The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).
+## Adding a gateway without knowing the codebase
+
+I can't test every payment company in every country. So the project describes [what a gateway file must do](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/docs/gateway.md) in enough detail that you can hand it to an AI coding tool along with your gateway's own documentation.
+
+Each file exports two things: what the gateway can do, and one function that starts a payment. [Payment links](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/src/gateways/manual-links.js) take 31 lines. The Razorpay and Dodo Payments files were both built this way.
+
+## Showing dollars, charging rupees
+
+A supporter in Berlin thinks in dollars and the gateway wants rupees. The page shows both and converts with a rate you set in the config. It's a fixed number, so it drifts. The page says so under the button, and you should update it now and then.
+
+## Check this before you use the Razorpay button
+
+The direct Razorpay checkout opens [without an order ID](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/src/gateways/razorpay.js#L39-L45), because creating one needs a secret key and a server. Razorpay's documentation now says that [payments made without an order ID can't be captured and are refunded automatically](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/troubleshooting-faqs/).
+
+So don't rely on that button for real money yet. Use Razorpay payment links or UPI, which don't have this problem.
+
+## What it doesn't do yet
+
+- No receipts and no supporter list. There's no database to keep them in.
+- UPI can't tell the page whether you paid. The thank-you message is a matter of trust.
+- The setup screen is hidden by a key that sits in the page's own code. Turn it off when you're done. It can't change your live site either way.
+- One page layout. More are [planned](https://github.com/vassu-v/Buy4Chai/issues/10).
+
+## Common questions
+
+### Is there a self-hosted alternative to Buy Me a Coffee?
+
+Buy4Chai is one. You fork it, edit one config file and put it on Vercel, Netlify or GitHub Pages. It's MIT licensed and takes no cut. If you already have a payment account or a UPI ID, setup takes about ten minutes.
+
+### How can developers in India accept support without Stripe?
+
+The quickest way is UPI, which only needs a UPI ID and works for supporters in India. For cards, create payment links in Razorpay or a similar gateway and connect them to fixed amounts on the page. For supporters abroad, check that your gateway account allows international payments first.
+
+### What fees do I pay?
+
+Buy4Chai takes nothing. Your gateway still charges: Razorpay [lists 2% on domestic payments](https://razorpay.com/pricing/) and up to 3% on international ones, plus GST, as of December 2026.
+
+### Do I need a backend?
+
+No, and that's the trade. With no server there's nothing to maintain or leak, but the page can't prove that a payment arrived. For tips that's fine. For selling something, use a proper checkout.
+
+The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).

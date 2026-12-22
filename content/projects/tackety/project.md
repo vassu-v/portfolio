@@ -1,5 +1,6 @@
 ---
 title: Tackety
+seoTitle: "Tackety: self-hosted support tickets ranked by impact"
 tagline: Support tickets, ranked by impact.
 summary: "An open-source support engine for small teams that sorts complaints into bugs or requests and ranks them by impact, running on one SQLite file."
 status: paused

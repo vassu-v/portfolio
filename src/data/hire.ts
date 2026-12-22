@@ -37,7 +37,7 @@ export const HIRE_LINE = 'I build AI automations, internal tools and landing pag
 /** short proof lines under the intro; each links to an independent page */
 export const PROOF: HireLink[] = [
   { label: 'Head of Applied AI at Kalaris Labs', url: 'https://github.com/KalarisLabs/research-agent-skills' },
-  { label: 'Consultant and Youth Partner at 4MQ.org', url: 'https://4mq.org' },
+  { label: 'Youth Partner at 4MQ.org, looking after its tech', url: 'https://4mq.org' },
   { label: 'Top 1,000 of 26,000+ at India Innovates 2026', url: 'https://timesofindia.indiatimes.com/city/delhi/youth-innovators-should-contribute-to-building-delhi-2-0-cm-rekha-gupta/articleshow/129871895.cms' },
 ]
 
@@ -67,7 +67,7 @@ export const SERVICES: Service[] = [
         built: [
           'An MCP server that gives any agent a real, visible browser with a guard in the path of every action.',
           'Deterministic rules, no AI in the loop: it checks what is actually under the click, what is visible, and what a form will submit.',
-          'Blocks clickjacking, dark patterns and hidden prompt injection before the agent acts, the same way every time.',
+          'Checks pages and clicks for invisible overlays, pre-ticked boxes and hidden text, with fixed rules and known limits.',
           'Works with any CLI-capable agent, with or without its own browser tool.',
         ],
         outcome: 'Passed 27 of 27 checks in a real browser on test pages built to trick it, and stopped a hidden-overlay click in a live agent run. Web tasks can be automated without handing an agent a blind browser.',

@@ -10,7 +10,22 @@ import { FULL_NAME, SAME_AS, PROFILE_NOTE } from './seo'
 
 export const plain = (h: string): string => h.replace(/<[^>]+>/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, x) => String.fromCodePoint(parseInt(x, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/\s([.,;:!?)])/g, '$1').trim()
-const paras = (h: string): string[] => h.split(/<\/(?:p|li|h[1-6]|blockquote|figcaption)>/).map(plain).filter(Boolean)
+/** Rendered HTML to Markdown-ish paragraphs: code stays fenced and unflattened, table cells and definition
+ *  terms stay apart, and headings sit below the ## used for each project or post. */
+const paras = (h: string): string[] => {
+  const code: string[] = []
+  return h
+    .replace(/<button[\s\S]*?<\/button>|<a[^>]*class="[^"]*\banc\b[\s\S]*?<\/a>/g, '')
+    .replace(/<pre[\s\S]*?<\/pre>/g, m => {
+      const t = m.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(?:39|x27);/gi, "'").replace(/&#x3C;/gi, '<').replace(/&#x26;|&amp;/gi, '&')
+      return `<p>@@code${code.push('```\n' + t.trim() + '\n```') - 1}@@</p>`
+    })
+    .replace(/<h[1-6][^>]*>/g, m => m + '### ')
+    .replace(/<\/t[dh]>\s*(?=<t[dh])/g, ' | ')
+    .replace(/<\/dt>/g, ': ')
+    .split(/<\/(?:p|li|tr|dd|h[1-6]|blockquote|figcaption)>/).map(plain).filter(Boolean)
+    .map(t => t.replace(/@@code(\d+)@@/, (_, i) => code[+i]!))
+}
 
 /** How I write (from my posts and LinkedIn; also in docs/minimal-redesign/ABOUT-COPY.md). */
 export const VOICE = [

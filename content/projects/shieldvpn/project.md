@@ -1,5 +1,6 @@
 ---
 title: ShieldVPN
+seoTitle: "ShieldVPN: no-root Android ad blocker in Kotlin and Rust"
 tagline: System-wide ad and tracker blocking for Android.
 summary: "System-wide ad and tracker blocking for Android, using Brave's adblock-rust engine behind a local DNS-only VPN, with no root and one toggle."
 status: personal

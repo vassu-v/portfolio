@@ -1,5 +1,6 @@
 ---
 title: ChemX
+seoTitle: "ChemX: a chemical reaction simulator on an Arduino"
 tagline: Physical chemistry simulator controlled from a browser.
 summary: "A physical chemistry simulator for students, controlled from a browser and running on an Arduino with 2 KB of RAM."
 question: What if you could slow a reaction down and touch it?
