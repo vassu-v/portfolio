@@ -5,6 +5,7 @@ import { initThemeToggle } from '../theme'
 import { startClock } from '../clock'
 import { initOrb } from '../orb'
 import { initSound } from '../sound'
+import { initFeel } from '../feel'
 import { startReveals } from '../reveal'
 import { initCursor } from '../cursor'
 import { initFieldCrt } from '../crt'
@@ -27,4 +28,5 @@ export function initPageShell(): void {
   initProse(reduce)
   initLightbox(reduce)
   initOrb(reduce)
+  initFeel(reduce)
 }

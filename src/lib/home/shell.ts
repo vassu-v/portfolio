@@ -8,6 +8,7 @@ import { initGridCrt } from '../crt'
 import { startClock } from '../clock'
 import { initOrb } from '../orb'
 import { initSound } from '../sound'
+import { initFeel } from '../feel'
 
 export const introRunning = () => document.documentElement.classList.contains('intro-on')
 
@@ -22,4 +23,5 @@ export function initHomeShell(): void {
   startClock()
   initGridCrt(reduce)
   initOrb(reduce)
+  initFeel(reduce)
 }

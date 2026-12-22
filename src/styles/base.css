@@ -95,6 +95,9 @@ html:active-view-transition-type(page)::view-transition-group(site-header){anima
 /* ---------- masked rise: headings come up from behind their own bottom edge (lib/reveal.ts adds .in) ---------- */
 .rv.rise,.js .rv.rise{opacity:1;filter:none;transform:translateY(100%);clip-path:inset(-1em -1em 100% -1em);transition:transform var(--t-rise) var(--ease-out),clip-path var(--t-rise) var(--ease-out)}
 .rv.rise.in,.js .rv.rise.in{transform:none;clip-path:inset(-1em -1em -1em -1em)}
+/* one word of a heading, behind its own edge (lib/feel.ts) */
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .18em 0;margin:-.08em -.06em -.18em 0}
+.mw>span{display:inline-block;transform-origin:0 100%}
 @media (prefers-reduced-motion:reduce){.rv.rise,.js .rv.rise{transform:none!important;clip-path:none!important}}
 
 /* ---------- presses: everything you click gives a little ---------- */

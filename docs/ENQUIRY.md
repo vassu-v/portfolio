@@ -40,12 +40,14 @@ Done on 22 December 2026:
 - Turnstile widget "Project brief", for `shoryavardhaan.com` only. It loads on `/hire/brief/` and nowhere else. The rest of the site has no bot checks, on purpose: search engines and AI assistants should read it.
 - Worker secrets `TURNSTILE_SECRET` and `ENQUIRY_TO` (the inbox `hello@` forwards to). A test email from `forms@` arrived there.
 
-Left, in the dashboard (Security > Security rules):
+- A second Turnstile widget, "Local testing", that only works on `localhost`.
+- Two firewall rules (Security > Security rules), both only for addresses that start with `/api/`:
 
 1. Custom rule, action Block: `starts_with(http.request.uri.path, "/api/") and not (http.request.method eq "POST" and http.request.uri.path eq "/api/enquiry") and not (http.request.method eq "GET" and http.request.uri.path eq "/api/health")`
-2. Rate limiting rule, action Block: `starts_with(http.request.uri.path, "/api/")`, 20 requests per 10 seconds per IP.
-3. Leave Bot Fight Mode off: it covers the whole site, and it can block GitHub's daily question.
+2. Rate limiting rule, action Block for 10 seconds: `starts_with(http.request.uri.path, "/api/")`, 20 requests per 10 seconds per IP.
+
+Bot Fight Mode is off and should stay off: it covers the whole site, and it can block GitHub's daily question.
 
 After the first deploy: send one real brief from a phone and see it arrive, then run the "Form health" action by hand an hour later. Never press "Report spam" on these mails: Cloudflare may then stop sending to that inbox.
 
-Run it locally: `npx wrangler d1 migrations apply DB --local`, then `npx wrangler dev`, with a `.dev.vars` copied from `.dev.vars.example` and a build made with `PUBLIC_TURNSTILE_SITEKEY=1x00000000000000000000AA`.
+Run it locally: `npx wrangler d1 migrations apply DB --local`, then `npx wrangler dev`, with a `.dev.vars` copied from `.dev.vars.example` and a build made with `PUBLIC_TURNSTILE_SITEKEY` set to the "Local testing" widget's site key.

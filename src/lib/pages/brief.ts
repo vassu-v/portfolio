@@ -286,8 +286,9 @@ export function initBrief(): void {
       widget = t.render($('bfTs'), {
         sitekey: root!.dataset.key, action: 'enquiry', appearance: 'always', size: 'flexible',
         theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
-        callback: (v: string) => { token = v; box = false; if (nudged) err('bfSendE', '') },
-        'expired-callback': () => { token = '' }, 'error-callback': () => { token = ''; off = true; return true },
+        callback: (v: string) => { token = v; box = false; off = false; $('bfTs').hidden = false; if (nudged) err('bfSendE', '') },
+        'expired-callback': () => { token = '' }, // a broken check is our problem, not the visitor's: its error box goes, and the brief is accepted without it
+        'error-callback': () => { token = ''; off = true; box = false; $('bfTs').hidden = true; return true },
         'before-interactive-callback': () => { box = true }, 'after-interactive-callback': () => { box = false },
       })
     } catch { off = true }

@@ -74,38 +74,38 @@ const CHORD = [293.66, 369.99, 440, 554.37] // D F# A C#
 const CUES: Record<Cue, (c: AudioContext, t: number, arg?: number) => void> = {
   // a soft key: a narrow click of noise on top of a short, damped knock
   tick: (c, t) => {
-    burst(c, t, .03, 'bandpass', jitter(3200), 1800, 1.4, env(c, t, .5, .002, .03))
-    tone(c, t, jitter(520), .05, env(c, t, .18, .002, .05), 'triangle')
+    burst(c, t, .03, 'bandpass', jitter(3200), 1800, 1.4, env(c, t, .85, .002, .03))
+    tone(c, t, jitter(520), .05, env(c, t, .32, .002, .05), 'triangle')
   },
   // two clicks a beat apart, like a real switch; pitched by direction
   toggle: (c, t, up = 1) => {
     const f = up ? 1.25 : .8
-    burst(c, t, .025, 'bandpass', 2600 * f, 1600 * f, 1.6, env(c, t, .45, .002, .025))
-    burst(c, t + .055, .03, 'bandpass', 3400 * f, 2000 * f, 1.6, env(c, t + .055, .35, .002, .03))
-    tone(c, t + .055, jitter(440 * f), .07, env(c, t + .055, .12, .003, .07), 'triangle')
+    burst(c, t, .025, 'bandpass', 2600 * f, 1600 * f, 1.6, env(c, t, .85, .002, .025))
+    burst(c, t + .055, .03, 'bandpass', 3400 * f, 2000 * f, 1.6, env(c, t + .055, .7, .002, .03))
+    tone(c, t + .055, jitter(440 * f), .07, env(c, t + .055, .3, .003, .07), 'triangle')
   },
   // airy swish, rising for open, falling for close
-  open: (c, t) => burst(c, t, .16, 'bandpass', 700, 2600, .9, env(c, t, .22, .03, .14)),
-  close: (c, t) => burst(c, t, .14, 'bandpass', 2400, 650, .9, env(c, t, .2, .02, .13)),
+  open: (c, t) => burst(c, t, .16, 'bandpass', 700, 2600, .9, env(c, t, .6, .03, .14)),
+  close: (c, t) => burst(c, t, .14, 'bandpass', 2400, 650, .9, env(c, t, .55, .02, .13)),
   // a longer breath of low-passed air
-  whoosh: (c, t) => burst(c, t, .38, 'lowpass', 400, 3200, .7, env(c, t, .26, .12, .28)),
+  whoosh: (c, t) => burst(c, t, .38, 'lowpass', 400, 3200, .7, env(c, t, .7, .12, .28)),
   // two soft bell partials, a fifth apart, the second a hair later
   chime: (c, t) => {
     const f = jitter(1318.5, .01)
-    tone(c, t, f, .55, env(c, t, .16, .006, .55))
+    tone(c, t, f, .55, env(c, t, .32, .006, .55))
     tone(c, t, f * 2.76, .3, env(c, t, .04, .004, .3))
-    tone(c, t + .07, f * 1.5, .6, env(c, t + .07, .12, .006, .6))
+    tone(c, t + .07, f * 1.5, .6, env(c, t + .07, .24, .006, .6))
   },
   // a cork: the pitch falls fast, each choice a step higher than the last
   pop: (c, t, i = 0) => {
-    const f = [587.33, 659.25, 739.99, 880, 987.77][i % 5]!, o = c.createOscillator(), g = env(c, t, .95, .003, .11)
+    const f = [587.33, 659.25, 739.99, 880, 987.77][i % 5]!, o = c.createOscillator(), g = env(c, t, 1.7, .003, .13)
     o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .035)
     o.connect(g); o.start(t); o.stop(t + .13); g.connect(space(c))
   },
   // a firm press with some wood in it
   pick: (c, t) => {
-    burst(c, t, .035, 'bandpass', jitter(2400), 1200, 1.2, env(c, t, 1.1, .001, .035))
-    const o = c.createOscillator(), g = env(c, t, .7, .002, .13); o.type = 'triangle'
+    burst(c, t, .035, 'bandpass', jitter(2400), 1200, 1.2, env(c, t, 2.6, .001, .04))
+    const o = c.createOscillator(), g = env(c, t, 1.9, .002, .14); o.type = 'triangle'
     o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(165, t + .09); o.connect(g); o.start(t); o.stop(t + .16)
   },
   // a quiet keyboard; deleting sounds lower
@@ -139,6 +139,8 @@ const CUES: Record<Cue, (c: AudioContext, t: number, arg?: number) => void> = {
 
 export function play(cue: Cue, arg?: number): void {
   if (!on) return
+  // phones stay silent until the first touch anyway, so don't build the sound engine while the page loads
+  if (!ctx && navigator.userActivation && !navigator.userActivation.hasBeenActive && matchMedia('(pointer: coarse)').matches) return
   const c = audio(); if (!c) return
   if (c.state === 'suspended') void c.resume()
   const now = performance.now()
@@ -165,12 +167,7 @@ export function initSound(): void {
   if (!on && !btn) return
   // the page was opened with sound on: the context may only start inside a gesture
   addEventListener('pointerdown', () => { if (on) void audio()?.resume() }, { once: true, capture: true })
-  // presses: buttons and pill links, not plain text links and not the switches that have their own cue
-  document.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return
-    const el = (e.target as Element).closest?.('.btn,.hp,.pill button,.pill a,.seg button,.tool,.fbox,[data-hire]')
-    if (el && !el.matches('#sound,#theme')) play('tick')
-  })
+  // what each press sounds like: lib/feel.ts
   // read the theme before the click flips it: going light sounds higher
   document.getElementById('theme')?.addEventListener('pointerdown', () => play('toggle', document.documentElement.dataset.theme === 'light' ? 0 : 1))
 }

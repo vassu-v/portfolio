@@ -1,6 +1,7 @@
 // `.rv` elements blur/fade up the first time they scroll into view. Elements that enter together are
 // staggered 60 ms apart (max 8 steps). The stagger delay is removed once the reveal has finished, so it
 // never leaks into later transitions (hover backgrounds, slides) on the same element.
+import { riseWords } from './feel'
 let io: IntersectionObserver | null = null
 /** Long article bodies: a share of their height can be more than a whole phone screen, so these show as
  *  soon as they pass the bottom edge. */
@@ -19,6 +20,7 @@ export function startReveals(threshold = .08): void {
       if (!e.isIntersecting) continue
       o.unobserve(e.target)
       const el = proxyOf.get(e.target) ?? (e.target as HTMLElement), delay = Math.min(i++, 8) * 60
+      if (el.classList.contains('rise') && !matchMedia('(prefers-reduced-motion: reduce)').matches) riseWords(el)
       el.style.transitionDelay = delay + 'ms'
       el.classList.add('in')
       if (soft && !el.classList.contains('rise') && el.offsetHeight < innerHeight)
