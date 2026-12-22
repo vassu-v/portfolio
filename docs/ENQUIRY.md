@@ -28,7 +28,7 @@ Per day: 20 separate emails (3 per network), then hourly digests of up to 200, o
 ## What it can't do
 
 - Tell a good AI agent from a bad one. It limits what any sender can cost, whoever they are.
-- Stop a convincing lie, or make an AI assistant ignore one. The mail marks every stranger's line with `>` and breaks links (not bare names like `evil.example`, because `Next.js` looks the same), but the real protection is an assistant that can't send, pay or open things on its own.
+- Stop a convincing lie, or make an AI assistant ignore one. The mail marks every stranger's line with `>` and says where each link really goes (not bare names like `evil.example`, because `Next.js` looks the same), but the real protection is an assistant that can't send, pay or open things on its own.
 - Stay open through a big paid attack: 300 solved checks fill the day. The email address on the page still works.
 - Protect the Worker's daily quota on its own. That's the firewall rule's job.
 

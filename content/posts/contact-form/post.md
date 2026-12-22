@@ -1,5 +1,5 @@
 ---
-title: "Four questions, 67 tests: securing a contact form in 2026"
+title: "Four questions, 68 tests: securing a contact form in 2026"
 summary: "A contact form is the one place on my site where a stranger can write to my server. How I designed it for spam bots, AI agents and my own mistakes."
 subtitle: The form was the quick part. Working out how it could quietly cost me a client wasn't.
 date: 2026-12-22
@@ -89,7 +89,9 @@ const HIDDEN = /[\p{Cc}\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff\u{e000
 
 Two are missing from that list on purpose. `U+200C` and `U+200D` are invisible too, but Hindi and Bengali use them for spelling, and a lot of emoji are held together by them. Copy a "strip everything invisible" snippet from the internet and you break Hindi.
 
-Then the email itself. The subject never contains the sender's words. Every line they typed starts with `>`, under a note saying a stranger wrote it. Links are broken so nothing follows them by accident.
+Then the email itself. The subject never contains the sender's words. Every line they typed starts with `>`, under a note saying a stranger wrote it.
+
+I also had every link broken on purpose, so nothing would follow one by accident. Then I looked at the finished email and asked how I was supposed to open a client's website. Fair question. Links work now, and the mail says where each one really goes. `google.com@evil.example` goes to `evil.example`. That's the part you needed to know.
 
 None of that is a wall. A convincing lie is still convincing. The real protection is not giving an assistant the power to send, pay or delete because of something it read. The formatting just makes the lie easier to spot.
 
@@ -115,7 +117,7 @@ I sent the rebuild back to the same reviewer, feeling fairly good about it. Stil
 
 The third one is my favourite, in a bad way. So now the form also emails me once a week to say it's alive. If that email stops, the silence is the alarm.
 
-It's at 67 tests now. I've broken the code 38 different ways, and the tests catch all of them.
+It's at 68 tests now. I've broken the code 39 different ways, and the tests catch all of them.
 
 ## What it still can't do
 
