@@ -6,10 +6,9 @@ import { EXPERIENCE } from '../../../data/experience'
 import { assignLanes, logEvents, span, vGutter } from '../../../lib/home/lower/graph'
 
 const { lanes } = assignLanes()
+const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
 const byKey = new Map(EXPERIENCE.map(b => [b.k, b]))
 const events = logEvents().map(e => ({ ...e, b: byKey.get(e.k)! }))
-import { CAL } from '../../../data/site'
-import { mailto } from '../../../lib/hire'
 ---
 <section class="sec" id="experience"><div class="sec-h rv rise"><h2>Experience</h2></div>
   <div class="hg rv" id="hg">
@@ -18,5 +17,5 @@ import { mailto } from '../../../lib/hire'
   </div>
   <div class="vg rv" id="vg"><svg class="vgsvg" id="vgsvg" aria-hidden="true"></svg><div class="vrows" id="vrows" style={`margin-left:${vGutter(lanes)}px`}><div class="vr head" data-row="head"><div class="vt">HEAD → main · now</div></div>{events.map(({ b, kind }) => kind === 'end'
     ? <div class="vr merge" data-k={b.k} data-kind="end" aria-hidden="true"></div>
-    : <div class="vr start" data-k={b.k} data-kind="start"><div class="vt"><b style={`color:${b.col}`}>{b.name}</b>{' '}<span class="va">{span(b)}</span>{' '}<span class="vs">{b.roles.at(-1)![0]} · {b.type}</span></div><div class="vm"><div><div class="roles">{b.roles.map(([r, p]) => <span><b>{r}</b> · {p}</span>)}</div><p>{b.desc}</p>{b.type === 'freelance' && <div class="hp-row"><a class="hp solid" href={CAL} target="_blank" rel="noopener">Book a call</a><a class="hp" href={mailto()} data-email="" target="_blank" rel="noopener">Email me</a></div>}</div></div></div>)}</div></div></section>
+    : <div class="vr start" data-k={b.k} data-kind="start"><div class="vt"><b style={`color:${b.col}`}>{b.name}</b>{' '}<span class="va">{span(b)}</span>{' '}<span class="vs">{b.roles.at(-1)![0]} · {b.type}</span></div><div class="vm"><div><div class="roles">{b.roles.map(([r, p]) => <span><b>{r}</b> · {p}</span>)}</div><p>{b.desc}</p>{b.links && <div class="xp-lk">{b.links.map(([l, u]) => <a class="hl-src" href={u} target="_blank" rel="noopener" data-cur="open">{l}<Fragment set:html={ARW} /></a>)}</div>}{b.type === 'freelance' && <div class="hp-row"><a class="hp solid" href="/hire/" data-cur="hire">Hire me</a></div>}</div></div></div>)}</div></div></section>
 

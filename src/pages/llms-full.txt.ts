@@ -1,7 +1,7 @@
 // /llms-full.txt: everything on the site as one Markdown file: about, every case study and every post
 // in full, experience, highlights, stack, structure. Generated from lib/dossier.ts at build.
 import type { APIRoute } from 'astro'
-import { getDossier, STRUCTURE, VOICE } from '../lib/dossier'
+import { getDossier, STRUCTURE, VOICE, HIRE } from '../lib/dossier'
 import { PROFILE_NOTE } from '../lib/seo'
 import { SITE } from '../data/site'
 
@@ -26,8 +26,13 @@ export const GET: APIRoute = async () => {
       x.subtitle, ...(x.summary ? ['', `Summary: ${x.summary}`] : []), '', ...x.body.flatMap(t => [t, '']),
     ]),
     '# Experience', '',
-    ...d.experience.flatMap(x => [`## ${x.name} (${x.type}${x.ongoing ? ', ongoing' : ''})`, '', ...x.roles.map(r => `- ${r.role}, ${r.period}`), '', x.desc, '']),
-    '# Highlights', '', ...d.highlights.map(x => `- ${x.title} (${x.meta}): ${x.text}${x.stat ? ` ${x.stat}.` : ''}${x.url ? ` ${x.url}` : ''}`), '',
+    ...d.experience.flatMap(x => [`## ${x.name} (${x.type}${x.ongoing ? ', ongoing' : ''})`, '', ...x.roles.map(r => `- ${r.role}, ${r.period}`), '', x.desc, ...(x.links.length ? ['', ...x.links.map(l => `- Proof: ${l.label} ${l.url}`)] : []), '']),
+    '# Hire me', '', `${HIRE.line} Page: ${HIRE.url}`, '',
+    ...HIRE.services.flatMap(s => [`## ${s.title}`, '', s.line, '', ...s.includes.map(g => `- Includes: ${g}`), '',
+      ...s.work.flatMap(w => [`### ${w.name} (${w.kind})${'note' in w && w.note ? ` · ${w.note}` : ''}`, '', `Problem: ${w.problem}`, '', 'Built:', ...w.built.map(pt => `- ${pt}`), '', `Outcome: ${w.outcome}`, `Stack: ${w.stack.join(', ')}`, ...(w.canAdd ? [`Can be added: ${w.canAdd.join('; ')}`] : []), ...(w.versions ?? []).map(v => `- ${v.name} (${v.edition}): ${v.what} ${v.url}`), ...w.links.map(l => `- ${l.label}: ${l.url}`), ''])]),
+    '## How a project runs', '', ...HIRE.process.map((x, i) => `${i + 1}. ${x.step}: ${x.what}`), '',
+    '## Questions', '', ...HIRE.faq.flatMap(x => [`- ${x.q} ${x.a}`]), '',
+    '# Highlights', '', ...d.highlights.map(x => `- ${x.title} (${x.meta}): ${x.text}${x.stat ? ` ${x.stat}.` : ''}${x.url ? ` ${x.url}` : ''}${x.sources.length ? ` Sources: ${x.sources.map(s => `${s.label} ${s.url}`).join('; ')}.` : ''}`), '',
     '# Stack', '', ...d.stack.map(x => `- ${x.name}: ${x.line}`), `- Tools: ${d.tools.join(', ')}`, '',
     '# How I write', '', ...VOICE.map(v => `- ${v}`), '',
     '# Site structure', '', ...STRUCTURE.map(([path, what]) => `- ${SITE}${path.startsWith('/') ? path : '/' + path}: ${what}`), '',

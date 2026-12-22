@@ -106,3 +106,8 @@ html:active-view-transition-type(page)::view-transition-group(site-header){anima
 #sound .wv,#sound .mute{transition:opacity var(--t-ui) var(--ease-out)}
 #sound .wv{opacity:0}#sound .mute{opacity:1}
 #sound.on{color:var(--text)}#sound.on .wv{opacity:1}#sound.on .mute{opacity:0}
+
+/* first Tab stop on every page */
+.skip{position:fixed;left:12px;top:-60px;z-index:300;padding:8px 14px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:500;transition:top .3s var(--ease)}
+.skip:focus{top:12px}
+#main:focus{outline:none}

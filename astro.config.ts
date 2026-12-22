@@ -6,9 +6,10 @@ import { remarkContainers } from './src/lib/markdown/remark-containers'
 import { rehypeSite } from './src/lib/markdown/rehype-site'
 import { githubCache } from './src/integrations/github-cache'
 import { contentMedia } from './src/integrations/content-media'
-import { lastmodMap } from './src/integrations/sitemap-lastmod'
+import { lastmodMap, thinTagPaths } from './src/integrations/sitemap-lastmod'
 
 const LASTMOD = await lastmodMap()
+const THIN_TAGS = thinTagPaths()
 import { SITE } from './src/data/site'
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -25,7 +26,7 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'Geist Mono', cssVariable: '--font-geist-mono', weights: ['400 500'], styles: ['normal'], subsets: ['latin'], fallbacks: ['ui-monospace', 'monospace'] },
   ],
   integrations: [contentMedia(), sitemap({
-    filter: page => !page.includes('/resume/'),
+    filter: page => !THIN_TAGS.has(new URL(page).pathname),
     // real per-page dates (post dates, git history), never the build time
     serialize: item => { const d = LASTMOD.get(new URL(item.url).pathname); return d ? { ...item, lastmod: d } : item },
   }), githubCache()],

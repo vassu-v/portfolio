@@ -9,7 +9,7 @@ import { SPRING_SOFT, lerp, wait } from '../../motion'
 import { startReveals } from '../../reveal'
 import { revealAvatar } from './portrait'
 
-const HELLOS = ['Hello', 'नमस्ते', 'নমস্কার', 'Hola', 'Bonjour', 'Ciao', 'こんにちは', '안녕하세요', 'Hallo', 'Olá']
+const HELLOS = ['Hello', 'नमस्ते', 'নমস্কার', 'Hola', 'こんにちは']
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 let done = false
 
@@ -40,7 +40,7 @@ function glide(pairs: [HTMLElement, HTMLElement][], duration: number): Promise<v
 
 /** The line under the name slides down out from behind it (clipped at the name's bottom edge). */
 function dropSubline(): void {
-  const sub = document.querySelector<HTMLElement>('.idrow p')
+  const sub = document.querySelector<HTMLElement>('.idrow .sl')
   sub?.animate([{ transform: 'translateY(-100%)', clipPath: 'inset(100% 0 -6px 0)' }, { transform: 'none', clipPath: 'inset(0 0 -6px 0)' }],
     { duration: SPRING_SOFT.duration, easing: SPRING_SOFT.easing })
 }
@@ -86,11 +86,11 @@ export async function runIntro(): Promise<void> {
   addEventListener('keydown', onKey); intro.addEventListener('click', skip, { once: true }); setTimeout(skip, 15000)
   const unhook = () => { removeEventListener('wheel', fastForward); removeEventListener('touchmove', fastForward); removeEventListener('keydown', onKey) }
 
-  await pause(800)
-  for (const w of HELLOS.slice(1)) { if (done || hurry) break; setWord(word, w); await pause(270) }
+  await pause(500)
+  for (const w of HELLOS.slice(1)) { if (done || hurry) break; setWord(word, w); await pause(230) }
   if (done) return unhook()
-  setWord(word, "Hi, I'm Shorya.", true); await (hurry ? wait(380) : pause(1200))
-  avI.classList.add('in'); await (hurry ? wait(620) : pause(1100))
+  setWord(word, "Hi, I'm Shorya.", true); await (hurry ? wait(320) : pause(750))
+  avI.classList.add('in'); await (hurry ? wait(520) : pause(650))
   unhook()
   if (done) return
 

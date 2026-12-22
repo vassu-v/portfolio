@@ -21,6 +21,7 @@ const description = clip(`${posts.length === 1 ? 'One post' : `${posts.length} p
 ---
 <Page title={`${tag} · ${AUTHOR}`} description={description} path={`/blog/tags/${slugify(tag)}/`} active="blog" page="blog-list"
   schema={[listNode(`Posts about ${tag}`, `/blog/tags/${slugify(tag)}/`, posts.map(p => ({ name: p.title, url: p.url }))), breadcrumbNode([['Home', '/'], ['Writing', '/blog/'], [tag, `/blog/tags/${slugify(tag)}/`]])]}>
+  {posts.length < 2 && <meta slot="head" name="robots" content="noindex, follow">}
   <div class="wrap">
     <section class="ph">
       <a class="back rv" href="/blog/" data-cur="back"><Icon name="back" />Writing</a>

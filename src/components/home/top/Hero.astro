@@ -1,6 +1,6 @@
 ---
 import { CAL, ROLE, CITY, COUNTRY } from '../../../data/site'
-// OWNER: home-top. Hero: id row, bio (age set on the client), Book a call, Résumé (toast), portrait
+// OWNER: home-top. Hero: id row, bio (age set on the client), Hire me (-> /hire/), Résumé (toast), Book a call, portrait
 // (cut-out canvas, src/lib/home/top/portrait.ts). The days counter is home-bento's, via the "days" slot.
 // The bio paragraph comes from content/about/about.md (`hero:`).
 import { getAbout } from '../../../lib/content'
@@ -8,11 +8,11 @@ const { hero } = await getAbout()
 ---
 <section class="hero">
   <div class="copy">
-    <div class="idrow" id="idrow"><div class="av" id="avT"><img src="/img/me.webp" alt="Shoryavardhaan"></div><div><h1 id="hiT">Hi, I'm Shorya.</h1><p><span class="fullname">Shoryavardhaan Gupta · </span>{ROLE} in {CITY}, {COUNTRY}</p></div></div>
+    <div class="idrow" id="idrow"><div class="av" id="avT"><img src="/img/me.webp" alt="Shoryavardhaan" width="96" height="96"></div><h1 class="idh"><span id="hiT">Hi, I'm Shorya.</span>{' '}<span class="sl"><span class="fullname">Shoryavardhaan Gupta · </span>{ROLE} in {CITY}, {COUNTRY}</span></h1></div>
     <div class="fade">
       <p class="bio" set:html={hero}></p>
       <div class="ctas">
-        <button class="btn solid" type="button" data-hire aria-haspopup="menu" aria-expanded="false" data-cur="hire">Hire me</button>
+        <a class="btn solid" href="/hire/" data-cur="hire">Hire me</a>
         <a class="btn" href="/resume.pdf" target="_blank" rel="noopener" data-cur="pdf" id="resume">Résumé<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
         <a class="btn" href={CAL} target="_blank" rel="noopener" data-cur="book">Book a call<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>

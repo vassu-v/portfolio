@@ -9,8 +9,12 @@ export const TOOLS: Record<ToolKey, Tool> = {
   ui: { name: 'UI design', line: 'Landing pages and design systems for clients.', tags: ['react', 'javascript'], proj: [['Buy4Chai', 'https://land-chai.vercel.app/']] },
   llm: { name: 'LLM agents', line: 'Agents that do real work, and research on where they break.', tags: ['llm', 'claude', 'python', 'node'], proj: [['Switchyard', 'https://github.com/vassu-v/agent-supervisor-multiprovider_mcp'], ['SarkarSathi', 'https://github.com/vassu-v/india-innovates-CivicNTech'], ['Planning Research', 'https://zenodo.org/records/18196407']] },
 }
-/** [data-t, label] in display order */
-export const CHIPS: [string, string][] = [
-  ['javascript', 'javascript'], ['react', 'react'], ['python', 'python'], ['node', 'node'], ['three.js', 'three.js'], ['vercel', 'vercel'],
-  ['arduino', 'arduino'], ['embedded', 'embedded c'], ['llm', 'llm agents'], ['claude', 'claude code'],
+import { siJavascript, siReact, siPython, siNodedotjs, siThreedotjs, siVercel, siArduino, siC, siClaude } from 'simple-icons'
+/** a plain spark for "llm agents", which has no brand mark */
+const SPARK = 'M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'
+/** [data-t, label, 24x24 icon path] in display order; icons are inlined at build time */
+export const CHIPS: [string, string, string][] = [
+  ['javascript', 'javascript', siJavascript.path], ['react', 'react', siReact.path], ['python', 'python', siPython.path],
+  ['node', 'node', siNodedotjs.path], ['three.js', 'three.js', siThreedotjs.path], ['vercel', 'vercel', siVercel.path],
+  ['arduino', 'arduino', siArduino.path], ['embedded', 'embedded c', siC.path], ['llm', 'llm agents', SPARK], ['claude', 'claude code', siClaude.path],
 ]

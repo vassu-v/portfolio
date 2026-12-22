@@ -47,6 +47,12 @@ function postDates(): PostDate[] {
   return out
 }
 
+/** Tag pages holding a single post: noindexed on the page, and left out of the sitemap. */
+export function thinTagPaths(): Set<string> {
+  const posts = postDates()
+  return new Set([...new Set(posts.flatMap(p => p.tags))].filter(t => posts.filter(p => p.tags.includes(t)).length < 2).map(t => `/blog/tags/${slugify(t)}/`))
+}
+
 /** path ("/blog/x/") -> "YYYY-MM-DD" */
 export async function lastmodMap(): Promise<Map<string, string>> {
   const m = new Map<string, string>()

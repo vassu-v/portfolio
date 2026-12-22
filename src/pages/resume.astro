@@ -31,6 +31,10 @@ const CONTACT: [href: string | null, text: string][] = [
 const SUMMARY = 'Developer shipping AI agents, full-stack web apps and embedded hardware: open-source products, a published AI-planning preprint, and sole technical lead of a National Top 1,000 (of 26,000+) civic AI build. Youth Partner (equity) at 4MQ. Open to roles and freelance work in AI systems, internal tools and web apps.'
 
 const EXPERIENCE: { org: string; role: string; when: string; points: string[] }[] = [
+  { org: 'Kalaris Labs', role: 'Head of Applied AI; Applied AI Intern', when: 'Nov 2026 – Present', points: [
+    'Promoted from intern to Head of Applied AI in a month; ship platform features and own development and maintenance.',
+    'Contributor to the open-source Research Agent Skills (github.com/KalarisLabs/research-agent-skills); built internal workflows.',
+  ] },
   { org: '4MQ.org', role: 'Youth Partner (equity); Consultant; Guest Fellow', when: 'Jan 2026 – Present', points: [
     'Own the Antigravity Workflow, the AI knowledge system behind how 4MQ researches and writes course content.',
     'Rewrote Level 3 chapters; co-authored the 4 Pillars of Capital Deployment framework with the founder.',
@@ -53,7 +57,7 @@ const EXPERIENCE: { org: string; role: string; when: string; points: string[] }[
 // name, stack (ATS keywords), 1–2 bullets (problem -> result). Links come from the case study.
 const PICKS: { slug: string; stack: string; points: string[] }[] = [
   { slug: 'sarkarsathi', stack: 'Python, FastAPI, Gemini, vector database', points: [
-    'AI co-pilot for municipal accountability: clusters citizen complaints by district, tracks representatives’ promises.',
+    'AI co-pilot for municipal accountability: groups citizen complaints by ward, tracks representatives’ promises.',
     'National Top 1,000 of 26,000+ at India Innovates 2026; sole technical lead of a 5-person remote team.',
   ] },
   { slug: 'buy4chai', stack: 'JavaScript, Razorpay, UPI, Vercel', points: [
@@ -96,7 +100,6 @@ const SKILLS: [string, string][] = [
 ---
 <Page title={`Résumé · ${AUTHOR}`} description="Résumé of Shoryavardhaan Gupta: AI agents, full-stack web apps and embedded hardware."
   path="/resume/" page="resume">
-  <meta slot="head" name="robots" content="noindex">
   <div class="cv-bar">
     <a class="btn solid" href="/resume.pdf" download="Shoryavardhaan-Gupta-Resume.pdf" data-cur="download">Download PDF<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg></a>
   </div>

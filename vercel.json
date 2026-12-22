@@ -75,6 +75,15 @@
           "value": "*"
         }
       ]
+    },
+    {
+      "source": "/(llms|llms-full|robots).txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     }
   ]
 }

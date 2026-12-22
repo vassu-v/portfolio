@@ -1,0 +1,27 @@
+---
+// A piece of proof you can see: a still, or a recording of the live thing with that still as poster.
+// With a domain it sits in a plain browser frame. lib/previews.ts plays the recording on screen.
+import type { Case } from '../../data/hire'
+interface Props { media: NonNullable<Case['media']>; /** cut to 16:10 so mixed shapes line up in a grid */ crop?: boolean }
+const { media: m, crop = false } = Astro.props
+---
+<span class:list={['clip', m.type, { crop }]}>
+  {!crop && m.domain && <span class="clip-bar" aria-hidden="true"><i></i><i></i><i></i><span>{m.domain}</span></span>}
+  <span class="clip-v">
+    <img src={`/img/hire/${m.k}.webp`} alt={m.alt} loading="lazy" decoding="async" width={m.domain ? 1280 : 384} height={m.domain ? 800 : 575} />
+    {m.type === 'clip' && <video muted loop playsinline preload="none" data-prev={`/video/hire/${m.k}.scroll.mp4`} aria-hidden="true" tabindex="-1"></video>}
+  </span>
+</span>
+
+<style>
+  .clip{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2)}
+  .clip-bar{display:flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--text2)}
+  .clip-bar i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+  .clip-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .clip-v{position:relative;display:block}
+  .clip img{display:block;width:100%;height:auto}
+  .crop .clip-v{aspect-ratio:16/10}
+  .crop img{height:100%;object-fit:cover;object-position:50% 58%}
+  .clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+  .clip video.rolling{opacity:1}
+</style>

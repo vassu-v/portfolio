@@ -24,7 +24,7 @@ const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1)
 export const ROLE_PLACE = `${cap(ROLE)} in ${CITY}, ${COUNTRY}`
 export const BLOG_DESCRIPTION = `Essays on building, money, AI and starting early, from a ${ROLE} in ${CITY}.`
 /** localStorage keys (shared with the old site so returning visitors keep their choice). */
-export const STORAGE = { theme: 'v4.theme', mode: 'v4.mode', sound: 'v4.sound' } as const
+export const STORAGE = { theme: 'v4.theme', mode: 'v4.mode', sound: 'v4.sound', intro: 'v4.intro' } as const
 /** The inline favicon the old index.html used on every page. */
 export const FAVICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2339d353'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='24' fill='%2306140a'%3Es%3C/text%3E%3C/svg%3E"

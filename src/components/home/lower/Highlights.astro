@@ -4,6 +4,7 @@
 // card's corner and straighten on hover (always visible, so touch gets them too).
 import { getHighlights } from '../../../lib/content'
 import { smallUrl } from '../../../lib/media'
+import { dims } from '../../../lib/img-size'
 const HIGHLIGHTS = await getHighlights()
 const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
 ---
@@ -13,21 +14,21 @@ const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentCol
     {HIGHLIGHTS.map((h, i) => {
       // a card with its own source links can't be one big <a> (links don't nest), so its title link
       // stretches over the card instead and the source links sit above it
-      const inner = !!(h.source || h.stats.some(s => s.source))
+      const inner = !!(h.sources.length || h.stats.some(s => s.source))
       const Tag = h.href && !inner ? 'a' : 'div'
       const ext = h.href?.startsWith('http')
       const go = { href: h.href ?? undefined, target: ext ? '_blank' : undefined, rel: ext ? 'noopener' : undefined, 'data-cur': h.href ? (ext ? 'open' : 'read') : undefined }
       return (
         <Tag class:list={['hl-c', 'rv', { wide: h.wide, q: h.quote, pic: h.img, link: h.href }]}
           {...(Tag === 'a' ? go : {})} style={`--tilt:${i % 2 ? 4 : -5}deg`}>
-          {h.img && <img class="hl-pic" src={smallUrl(h.img.src)} alt={h.img.alt} loading="lazy" decoding="async" />}
+          {h.img && <img class="hl-pic" src={smallUrl(h.img.src)} alt={h.img.alt} {...dims(h.img.src)} loading="lazy" decoding="async" />}
           <span class="hl-meta">{h.meta}</span>
           {h.quote
-            ? <blockquote><p>“{h.quote.text}”</p><footer><b>{h.quote.by}</b> · {h.quote.role}</footer></blockquote>
+            ? <blockquote><p>“{h.quote.text}”</p><footer><b>{h.quote.by}</b> · {h.quote.role}{h.href && <Fragment set:html={ARW} />}</footer></blockquote>
             : <>
-                <h3>{Tag === 'div' && h.href ? <a class="hl-go" {...go}>{h.title}</a> : h.title}{h.href && <Fragment set:html={ARW} />}</h3>
+                <h3>{Tag === 'div' && h.href ? <a class="hl-go" {...go}>{h.title}<Fragment set:html={ARW} /></a> : <>{h.title}{h.href && <Fragment set:html={ARW} />}</>}</h3>
                 <Fragment set:html={h.html} />
-                {h.source && <a class="hl-src" href={h.source.url} target="_blank" rel="noopener" data-cur="open">{h.source.label}<Fragment set:html={ARW} /></a>}
+                {h.sources.length > 0 && <div class="hl-srcs">{h.sources.map(s => <a class="hl-src" href={s.url} target="_blank" rel="noopener" data-cur="open">{s.label}<Fragment set:html={ARW} /></a>)}</div>}
                 {h.stat && <span class="hl-stat">{h.stat}</span>}
                 {h.stats.length > 0 && <div class="hl-stats">{h.stats.map(s => <span><b>{s.value}</b>{' '}{s.source ? <a class="hl-src" href={s.source} target="_blank" rel="noopener" data-cur="open">{s.label}<Fragment set:html={ARW} /></a> : s.label}</span>)}</div>}
               </>}

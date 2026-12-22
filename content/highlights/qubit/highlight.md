@@ -1,6 +1,6 @@
 ---
 order: 2
-meta: Quantum Qubit '25 · Aug 2025
+meta: Quantum Qubit '25, Don Bosco Park Circus · Aug 2025
 title: 3rd place, E-Bot Genesis
 image: qubit.webp
 imageAlt: Receiving the 3rd place trophy on stage at Quantum Qubit

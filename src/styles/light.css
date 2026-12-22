@@ -85,6 +85,9 @@ html[data-theme="light"] .hg-in .sw[style*="#f778ba"]{background:#c03a86!importa
 html[data-theme="light"] .hg-in .sw[style*="#58a6ff"]{background:#0a62c9!important}
 html[data-theme="light"] .hg-in .sw[style*="#e3b341"]{background:#9a6100!important}
 html[data-theme="light"] .hg-in .sw[style*="#39d353"]{background:#0b7330!important}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [stroke="#ff9a5a"]{stroke:#b4501a}
+html[data-theme="light"] :is(#hgsvg,.vgsvg) [fill="#ff9a5a"]{fill:#b4501a}
+html[data-theme="light"] .hg-in .sw[style*="#ff9a5a"]{background:#b4501a!important}
 
 /* ---------- blog / projects ---------- */
 html[data-theme="light"] .search,

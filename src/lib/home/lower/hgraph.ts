@@ -51,33 +51,62 @@ export function initHGraph(): void {
     svg!.querySelectorAll('.hit').forEach(h => h.setAttribute('data-cur', 'details'))
   }
 
-  function showCard(k: string | null): void {
-    if (k === 'main') {
-      card!.innerHTML = `<div><div class="hg-in"><span class="sw" style="background:var(--text2)"></span><h4>main<span>me</span></h4><span class="per">building since 2022</span>
-    <p>${ROLE[0]!.toUpperCase() + ROLE.slice(1)} from ${CITY}. Every role branches off here, and what I learn there merges back into what I build next.</p></div></div>`
-      card!.classList.add('on'); return
-    }
-    const b = branches.find(x => x.k === k)
-    if (!b) { card!.classList.remove('on'); return }
-    card!.innerHTML = `<div><div class="hg-in" style="border-color:${b.col}55"><span class="sw" style="background:${b.col}"></span><h4>${b.name}<span>${b.type}</span></h4>
+  function cardHTML(k: string): string {
+    if (k === 'main') return `<div class="hg-in"><span class="sw" style="background:var(--text2)"></span><h3>main<span>me</span></h3><span class="per">building since 2022</span>
+    <p>${ROLE[0]!.toUpperCase() + ROLE.slice(1)} from ${CITY}. Every role branches off here, and what I learn there merges back into what I build next.</p></div>`
+    const b = branches.find(x => x.k === k)!
+    return `<div class="hg-in" style="border-color:${b.col}55"><span class="sw" style="background:${b.col}"></span><h3>${b.name}<span>${b.type}</span></h3>
     <span class="per">${b.to ? `${ago(b.from)} · ended ${ago(b.to)}` : `since ${ago(b.from).replace(' ago', '')} · ongoing`}</span>
-    <div class="roles">${b.roles.map(([r, p]) => `<span><b>${r}</b> · ${p}</span>`).join('')}</div><p>${b.desc}</p>${b.type === 'freelance' ? hirePills() : ''}</div></div>`
-    card!.classList.add('on')
+    <div class="roles">${b.roles.map(([r, p]) => `<span><b>${r}</b> · ${p}</span>`).join('')}</div><p>${b.desc}</p>${b.links?.length ? `<div class="xp-lk">${b.links.map(([l, u]) => `<a class="hl-src" href="${u}" target="_blank" rel="noopener" data-cur="open">${l}<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>`).join('')}</div>` : ''}${b.type === 'freelance' ? hirePills() : ''}</div>`
   }
 
+  // The card keeps the height of its tallest entry from the start, so hovering never resizes the
+  // section; only the content inside it changes.
+  const keys = ['main', ...branches.map(b => b.k)]
+  function size(): void {
+    const m = document.createElement('div')
+    m.className = 'hg-measure'
+    card!.append(m)
+    let max = 0
+    keys.forEach(k => { m.innerHTML = cardHTML(k); max = Math.max(max, m.offsetHeight) })
+    m.remove()
+    card!.style.minHeight = max + 'px'
+  }
+
+  let shown = ''
+  function showCard(k: string): void {
+    if (k === shown) return
+    shown = k
+    card!.innerHTML = `<div class="hg-cur">${cardHTML(k)}</div>`
+  }
+
+  let hot: string | null = null
   function focus(k: string | null): void {
+    hot = k
     svg!.classList.toggle('focus', !!k)
     svg!.querySelectorAll<SVGElement>('[data-b]').forEach(e => e.classList.toggle('hi', e.dataset.b === k))
-    showCard(k)
+    showCard(k ?? 'main')
   }
 
+  // Click pins a branch: while pinned, hovering other branches changes nothing. Click it again,
+  // or click empty space in the graph, to unpin.
   const target = (e: Event) => (e.target as Element).closest<SVGElement>('[data-b]')
-  svg.addEventListener('pointerover', e => { const t = target(e); if (t) focus(t.dataset.b!) })
+  svg.addEventListener('pointerover', e => { if (locked) return; const t = target(e); if (t) focus(t.dataset.b!) })
   hg.addEventListener('pointerleave', () => focus(locked))
-  svg.addEventListener('click', e => { const t = target(e); locked = t && locked !== t.dataset.b ? t.dataset.b! : null; focus(locked) })
+  svg.addEventListener('click', e => { const t = target(e); locked = t && locked !== t.dataset.b ? t.dataset.b! : null; focus(locked ?? t?.dataset.b ?? null) })
+  // A click anywhere outside the graph and its card unpins too.
+  document.addEventListener('click', e => { if (locked && !hg.contains(e.target as Node)) { locked = null; focus(null) } })
 
   build()
-  new ResizeObserver(() => { build(); if (hg.dataset.drawn) svg.classList.add('drawn'); focus(locked) }).observe(scroll)
+  size()
+  document.fonts?.ready.then(size)
+  focus(null)
+  let lastW = card.clientWidth
+  new ResizeObserver(() => {
+    build(); if (hg.dataset.drawn) svg.classList.add('drawn')
+    if (card.clientWidth !== lastW) { lastW = card.clientWidth; size() }
+    focus(hot)
+  }).observe(scroll)
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !hg.dataset.drawn) {
       hg.dataset.drawn = '1'

@@ -8,3 +8,13 @@
 
 /agents.json
   Access-Control-Allow-Origin: *
+
+# text files carry no charset by default, so browsers guessed Windows-1252 and showed Â· / RÃ©sumÃ©
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8

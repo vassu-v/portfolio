@@ -74,6 +74,11 @@ export interface Project {
   slug: string
   url: string
   title: string
+  /** search-result title ('' = "<title> · <author>") */
+  seoTitle: string
+  keywords: string[]
+  /** "YYYY-MM-DD" of the last rewrite, or null */
+  updated: string | null
   tagline: string
   question: string
   year: string | null
@@ -96,6 +101,8 @@ export interface Project {
   description: string
   html: string
   toc: TocItem[]
+  /** long case studies get the same contents list as posts */
+  showToc: boolean
   text: string
 }
 
@@ -138,7 +145,7 @@ function toProject(e: ProjectEntry): Project {
   for (const [k] of LINKS) if (d.links[k]) links[k] = d.links[k]
   return {
     entry: e, slug: e.id, url: `/projects/${e.id}/`,
-    title: d.title, tagline: d.tagline, question: d.question,
+    title: d.title, seoTitle: d.seoTitle ?? '', keywords: d.keywords, updated: d.updated ?? null, tagline: d.tagline, question: d.question,
     year: d.year, period: d.period, role: d.role, status: d.status, license: d.license,
     stack: d.stack, topics: d.topics, links,
     stats: d.stats.map(s => ({ ...s, source: s.source ?? (GH_STAT.test(s.label) && links.source?.includes('github.com') ? links.source : undefined) })),
@@ -147,6 +154,7 @@ function toProject(e: ProjectEntry): Project {
     featured: d.featured, order: d.order, draft: d.draft, summary: d.summary ?? '',
     description: d.description || d.summary || metaDescription(d.tagline, plainTokens(m.text)),
     html: liveTokens(e.rendered?.html ?? ''), toc: m.toc, text: plainTokens(m.text),
+    showToc: m.toc.filter(h => h.level === 2).length >= 3 && m.words > 700,
   }
 }
 
@@ -194,7 +202,7 @@ export async function getHomeWork(): Promise<WorkItem[]> {
 
 export interface Highlight {
   slug: string; order: number; meta: string; title: string; wide: boolean; href: string | null
-  stat: string | null; stats: Stat[]; source: { url: string; label: string } | null; quote: { text: string; by: string; role: string } | null
+  stat: string | null; stats: Stat[]; sources: { url: string; label: string }[]; quote: { text: string; by: string; role: string } | null
   img: { src: string; alt: string } | null
   /** the card text, rendered from the Markdown body */
   html: string
@@ -207,7 +215,7 @@ export async function getHighlights(): Promise<Highlight[]> {
     return {
       slug: e.id, order: d.order, meta: d.meta, title: d.title, wide: d.wide, href: d.href ?? null,
       stat: d.stat ?? null, stats: d.stats, quote: d.quote ?? null,
-      source: d.source ? { url: d.source, label: d.sourceLabel || new URL(d.source).hostname.replace(/^www\./, '') } : null,
+      sources: [...(d.source ? [{ url: d.source, label: d.sourceLabel || new URL(d.source).hostname.replace(/^www\./, '') }] : []), ...d.sources],
       img: d.image ? { src: mediaUrl('highlights', e.id, d.image)!, alt: d.imageAlt } : null,
       html: liveTokens(e.rendered?.html ?? ''),
     }

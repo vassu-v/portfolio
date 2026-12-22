@@ -70,8 +70,9 @@ export function initFieldCrt(reduce: boolean): void {
   const seed = seedField()
   // reading pages: the field sits behind the title and dims away once you're reading
   const fade = () => (soft ? clamp(1 - scrollY / (innerHeight * .75), .0, 1) : 1)
-  // ~20 fps on a timer (see initGridCrt); hidden tabs just skip the draw
-  const next = () => setTimeout(() => requestAnimationFrame(frame), 50)
+  // ~20 fps on a timer (see initGridCrt), ~8 on phones, where a full-screen canvas costs the most and there
+  // is no pointer to follow; hidden tabs just skip the draw
+  const next = () => setTimeout(() => requestAnimationFrame(frame), innerWidth < 600 ? 125 : 50)
   function frame(now: number) {
     next()
     if (!vis || (reduce && drawn)) return
@@ -92,5 +93,7 @@ export function initFieldCrt(reduce: boolean): void {
       cx!.fillStyle = `rgba(${g},${Math.min(maxA, f * maxA * 1.4)})`; cx!.fillRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4)
     }
   }
-  requestAnimationFrame(frame)
+  // decoration waits its turn: the first draw comes once the page has loaded and gone quiet
+  const begin = () => ('requestIdleCallback' in window ? requestIdleCallback(() => requestAnimationFrame(frame), { timeout: 1500 }) : setTimeout(() => requestAnimationFrame(frame), 200))
+  document.readyState === 'complete' ? begin() : addEventListener('load', begin, { once: true })
 }

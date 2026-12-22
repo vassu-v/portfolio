@@ -4,6 +4,7 @@
 import { getAbout, getHighlights, getPosts, getProjects, ageAt, statusLabel, type Post, type Project } from './content'
 import { EXPERIENCE } from '../data/experience'
 import { TOOLS, CHIPS } from '../data/stack'
+import { HIRE_LINE, SERVICES, STEPS, FAQ } from '../data/hire'
 import { AUTHOR, SHORT, SITE, EMAIL, CAL, GITHUB_USER, DEFAULT_OG, ROLE, CITY, REGION, COUNTRY, BUILDS, STATUS, STATUS_DETAIL } from '../data/site'
 import { FULL_NAME, SAME_AS, PROFILE_NOTE } from './seo'
 
@@ -47,7 +48,8 @@ export const BRAND = {
 
 /** Every route on the site and what it is. */
 export const STRUCTURE: [path: string, what: string][] = [
-  ['/', 'Home: hero, Experience (git-graph of roles), Work (featured projects), About, Writing (newest posts with a reading panel), Highlights, contact. A "machine" toggle (or the m key) shows the same site as text.'],
+  ['/', 'Home: hero, Experience (git-graph of roles), Work (selected pieces from /hire/), Projects (featured projects), About, Writing (newest posts with a reading panel), Highlights, contact. A "machine" toggle (or the m key) shows the same site as text.'],
+  ['/hire/', 'Hire me: three services (AI agents and automations, internal tools and web apps, landing pages and UI), selected work with outcomes, how a project runs, questions, and the one action: book a call.'],
   ['/projects/', 'All projects: featured case studies and side projects, filterable by stack.'],
   ['/projects/<slug>/', 'One case study: the question, links, facts, the write-up, screenshots, related writing.'],
   ['/blog/', 'All writing, grouped by year, with search, categories and topics.'],
@@ -69,11 +71,22 @@ export interface Dossier {
   about: string[]
   projects: (Pick<Project, 'slug' | 'title' | 'tagline' | 'question' | 'year' | 'period' | 'role' | 'status' | 'license' | 'stack' | 'topics' | 'links' | 'stats' | 'featured'> & { url: string; statusLabel: string | null; body: string[] })[]
   posts: (Pick<Post, 'slug' | 'title' | 'subtitle' | 'summary' | 'date' | 'dateLabel' | 'category' | 'tags' | 'readMinutes' | 'external' | 'platform'> & { url: string; body: string[] })[]
-  experience: { name: string; type: string; ongoing: boolean; roles: { role: string; period: string }[]; desc: string }[]
-  highlights: { meta: string; title: string; text: string; stat: string | null; url: string | null }[]
+  experience: { name: string; type: string; ongoing: boolean; roles: { role: string; period: string }[]; desc: string; links: { label: string; url: string }[] }[]
+  highlights: { meta: string; title: string; text: string; stat: string | null; url: string | null; sources: { url: string; label: string }[] }[]
   stack: { name: string; line: string; tags: string[] }[]
   tools: string[]
   updated: string
+}
+
+/** /hire/ as plain data: absolute URLs, so it reads the same anywhere */
+export const HIRE = {
+  url: SITE + '/hire/', line: HIRE_LINE,
+  services: SERVICES.map(s => ({
+    title: s.title, line: s.line, includes: s.gets,
+    work: s.cases.map(c => ({ name: c.name, kind: c.kind, ...(c.note ? { note: c.note } : {}), problem: c.problem, built: c.built, outcome: c.outcome, stack: c.stack, ...(c.extras ? { canAdd: c.extras.items } : {}), ...(c.versions ? { versions: c.versions.map(v => ({ name: v.name, edition: v.tag, what: v.what, url: v.link.url })) } : {}), links: c.links.map(l => ({ label: l.label, url: l.url.startsWith('/') ? SITE + l.url : l.url })) })),
+  })),
+  process: STEPS.map(([step, what]) => ({ step, what })),
+  faq: FAQ.map(([q, a]) => ({ q, a })),
 }
 
 export async function getDossier(): Promise<Dossier> {
@@ -97,12 +110,13 @@ export async function getDossier(): Promise<Dossier> {
       slug: p.slug, url: SITE + p.url, title: p.title, subtitle: p.subtitle, summary: p.summary, date: p.date, dateLabel: p.dateLabel, category: p.category,
       tags: p.tags, readMinutes: p.readMinutes, external: p.external, platform: p.platform, body: paras(p.html),
     })),
-    experience: EXPERIENCE.map(b => ({ name: b.name, type: b.type, ongoing: !b.to, roles: b.roles.map(([role, period]) => ({ role, period: period.replace('→', 'present') })), desc: b.desc }))
+    experience: EXPERIENCE.map(b => ({ name: b.name, type: b.type, ongoing: !b.to, roles: b.roles.map(([role, period]) => ({ role, period: period.replace('→', 'present') })), desc: b.desc, links: (b.links ?? []).map(([label, url]) => ({ label, url })) }))
       .sort((a, b) => Number(b.ongoing) - Number(a.ongoing)),
     highlights: highlights.map(h => ({
       meta: h.meta, title: h.quote ? `Recommendation from ${h.quote.by}, ${h.quote.role}` : h.title,
       text: h.quote ? `"${h.quote.text}"` : plain(h.html), stat: h.stat ?? (h.stats.length ? h.stats.map(s => `${s.value} ${s.label}`).join(', ') : null),
       url: h.href ? (h.href.startsWith('/') ? SITE + h.href : h.href) : null,
+      sources: h.sources,
     })),
     stack: Object.values(TOOLS).map(t => ({ name: t.name, line: t.line, tags: t.tags })),
     tools: CHIPS.map(([, l]) => l),

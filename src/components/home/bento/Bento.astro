@@ -4,8 +4,6 @@
 // contributions load. Behaviour: src/lib/home/bento/graph.ts and stack.ts.
 import { CHIPS, TOOLS } from '../../../data/stack'
 const EMPTY_GRAPH = '<i></i>'.repeat(53 * 7)
-import { CAL } from '../../../data/site'
-import { mailto } from '../../../lib/hire'
 // the cached total (npm run build:github) is in the HTML, so crawlers and no-JS readers see a real
 // number; graph.ts still counts up to the live figure on load
 import gh from '../../../../public/data/github.json'
@@ -25,7 +23,7 @@ const CACHED_TOTAL = (gh as { total: number }).total.toLocaleString('en-IN')
     <div class="card c-now now rv" id="now"><h2><span class="live"></span>Now</h2><ul>
       <li><i></i><div>Leading the <a class="src" href="https://gobitsnbytes.org/fork" target="_blank" rel="noopener" data-cur="open">Bits&amp;Bytes Kolkata fork</a> <span>hackathons and builder nights for Eastern India</span></div></li>
       <li><i></i><div>Youth Partner at 4MQ.org <span>running the Antigravity Workflow, co-writing on money and behaviour</span></div></li>
-      <li class="hire-li" tabindex="0" data-cur="hire"><i></i><div>Open for roles and freelance <span>AI systems, internal tools, UI and web apps</span></div><div class="hx"><div><div class="hp-row"><a class="hp solid" href={CAL} target="_blank" rel="noopener" data-cur="book">Book a call</a>{' '}<a class="hp" href={mailto()} data-email="" target="_blank" rel="noopener" data-cur="email">Email me</a></div></div></div></li>
+      <li class="hire-li" tabindex="0" data-cur="hire"><i></i><div>Open for roles and freelance <span>AI systems, internal tools, UI and web apps</span></div><div class="hx"><div><div class="hp-row"><a class="hp solid" href="/hire/" data-cur="hire">Hire me</a></div></div></div></li>
       <li><i></i><div>Writing it up <span id="lastpost">last post: the pixel budget</span></div></li>
     </ul></div>
     <div class="card c-stack rv"><h2>Stack</h2>
@@ -40,7 +38,7 @@ const CACHED_TOTAL = (gh as { total: number }).total.toLocaleString('en-IN')
         </div>
         <div class="big" id="stkBig" aria-live="polite"><div class="bvis" id="bvis"></div><div class="binfo"><b id="bname"></b><small id="bline"></small><div class="btags" id="btags"></div><div class="bproj" id="bproj"></div></div></div>
       </div>
-      <div class="chips" id="chips">{CHIPS.map(([t, label]) => <span data-t={t}>{label}</span>)}</div>
+      <div class="chips" id="chips">{CHIPS.map(([t, label, icon]) => <span data-t={t}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>{label}</span>)}</div>
     </div>
   </div>
 </div>

@@ -5,6 +5,11 @@ title: National semi-finalist
 wide: true
 href: /projects/sarkarsathi/
 stat: Top 1,000 of 26,000+
+sources:
+  - url: https://timesofindia.indiatimes.com/city/delhi/youth-innovators-should-contribute-to-building-delhi-2-0-cm-rekha-gupta/articleshow/129871895.cms
+    label: Times of India
+  - url: https://github.com/vassu-v/india-innovates-CivicNTech
+    label: GitHub
 image: sarkarsathi_cm.webp
 imageAlt: The Chief Minister of Delhi watching a SarkarSathi demo
 ---

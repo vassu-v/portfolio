@@ -4,13 +4,13 @@
 // the analytics note linking to /privacy/, and the name set huge and cut off by the page edge
 // (each letter turns green under the cursor). `wrap` = the blog/projects page width.
 import { FULL_NAME } from '../../lib/seo'
-import { EMAIL, CAL } from '../../data/site'
+import { EMAIL } from '../../data/site'
 interface Props { wrap?: boolean }
 const { wrap = false } = Astro.props
 const year = new Date().getFullYear()
 type Lk = [text: string, href: string, external?: boolean]
 const cols: [string, Lk[]][] = [
-  ['Site', [['Projects', '/projects/'], ['Writing', '/blog/'], ['Résumé', '/resume/'], ['Book a call', CAL, true]]],
+  ['Site', [['Projects', '/projects/'], ['Writing', '/blog/'], ['Résumé', '/resume/'], ['Hire me', '/hire/']]],
   ['Elsewhere', [['GitHub', 'https://github.com/vassu-v', true], ['LinkedIn', 'https://www.linkedin.com/in/shoryavardhaan', true], ['X', 'https://x.com/shoryavardhaan', true], ['Instagram', 'https://www.instagram.com/let_shorya.be/', true], ['Instagram, rough side', 'https://www.instagram.com/sooraj.ka.dhan/', true]]],
   ['For machines', [['For agents', '/agents/'], ['llms.txt', '/llms.txt'], ['RSS', '/blog/feed.xml']]],
 ]

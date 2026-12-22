@@ -3,7 +3,7 @@
 // The hero paragraph (same file, `hero:`) stays about me; projects get named here.
 // Left of the text, a sticky vertical column: "ask an AI who I am" (each logo opens that assistant
 // with the question filled in, data/ask.ts); bare logos, hover draws the oval and the ↗.
-// Bottom-right corner: GitHub and Instagram as logo boxes, plus the second, rougher Instagram in a
+// Bottom-right corner: Book a call, GitHub and Instagram as logo boxes, plus the second, rougher Instagram in a
 // dashed box; the name rises above the box on hover.
 // Phones: the column becomes a row above the text, the boxes sit below it.
 // As the page scrolls on, the boxes fly down into the bottom-right corner (#fdock) and stay docked,
@@ -22,16 +22,16 @@ const { html } = await getAbout()
           <svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><Icon name="arw" />
         </a>)}
     </div>
-    <div class="about rv" set:html={html} />
+    <div class="about rv"><Fragment set:html={html} /></div>
     <div class="find rv">{FIND_ME.map(a =>
-      <a class:list={['fbox', { rough: a.rough }]} href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.rough ? 'rough side' : a.name.toLowerCase()}>
+      <a class:list={['fbox', { rough: a.rough, call: a.call }]} href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.rough ? 'rough side' : a.name.toLowerCase()}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.rough ? 'Rough side' : a.name}<Icon name="arw" /></span>
       </a>)}
     </div>
   </div>
 </section>
 <div class="fdock" id="fdock" inert>{FIND_ME.map(a =>
-  <a class:list={['fbox', { rough: a.rough }]} href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.rough ? 'rough side' : a.name.toLowerCase()}>
+  <a class:list={['fbox', { rough: a.rough, call: a.call }]} href={a.href} target="_blank" rel="noopener" aria-label={a.name} data-cur={a.rough ? 'rough side' : a.name.toLowerCase()}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.path} /></svg><span class="fname">{a.rough ? 'Rough side' : a.name}<Icon name="arw" /></span>
   </a>)}
 </div>

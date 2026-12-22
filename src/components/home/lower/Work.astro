@@ -1,12 +1,46 @@
 ---
-// OWNER: home-lower. Work rows from the projects with a `home:` block (content/projects/*/project.md),
-// rendered at build time; the row data is also serialised into #rows[data-work] for lib/home/lower/work.ts. A row click opens its
-// case study; hovering a row shows the screenshot fan (Fan.astro, outside main).
-import { getHomeWork } from '../../../lib/content'
+// OWNER: home-lower. Work: client-type pieces from /hire/ (HOME_WORK in data/hire.ts) as tiles that lead
+// with the result. Each opens its case on /hire/. No website or UI work here; that lives on /hire/.
+// Projects (below it) is the longer list of things I build for myself.
+import { SERVICES, HOME_WORK, VIDEOS, caseId } from '../../../data/hire'
 import Icon from '../../icons/Icon.astro'
 
-const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
-const WORK = await getHomeWork()
----
-<section class="sec" id="work"><div class="sec-h rv rise"><h2>Work</h2><a href="/projects/" class="more-lk" data-cur="open">All projects<Icon name="arw" /></a></div><ul class="rows" id="rows" data-work={JSON.stringify(WORK)}>{WORK.map((p, i) => <li class="row rv" data-p={i} data-cur="read"><div class="nm">{p.name} <span class="meta">{p.side}</span></div><div class="q">{p.q}</div><div class="ln"><a href={`/projects/${p.slug}/`} data-cur="read">Case study<Icon name="arw" /></a>{p.links.map(([t, u]) => <a href={u} target="_blank" rel="noopener" data-cur={`open ${t}`}>{cap(t)}<Icon name="arw" /></a>)}</div></li>)}</ul></section>
+const all = SERVICES.flatMap(s => s.cases)
+const PICKS = HOME_WORK.map(w => {
+  const c = all.find(x => x.name === w.name)
+  if (!c) throw new Error(`HOME_WORK: "${w.name}" is not a case in data/hire.ts`)
+  return { ...w, kind: c.kind, media: c.media }
+})
+const REELS = VIDEOS.filter(v => v.tall)
 
+// meetbst: three calls recorded at once, each starting at its own time (x offset, number of bars)
+const CALLS = [[0, 30], [44, 22], [112, 14]]
+const bar = (row: number, i: number) => 5 + Math.round(Math.abs(Math.sin(i * 1.7 + row * 2.1) + Math.sin(i * .6 + row)) * 8)
+---
+<section class="sec" id="work">
+  <div class="sec-h rv rise"><h2>Work</h2><a href="/hire/" class="more-lk" data-cur="open">See all work<Icon name="arw" /></a></div>
+  <ul class="wk">{PICKS.map(c => (
+    <li class:list={['rv', c.art]}><a href={`/hire/#${caseId(c.name)}`} data-cur="read">
+      <span class="wk-l">{c.line}</span>
+      {c.art === 'reels' && <span class="wk-a" aria-hidden="true">{REELS.map(v => (
+        <span><img src={`/video/hire/${v.k}.poster.webp`} alt="" loading="lazy" decoding="async" width="270" height="480" /><video muted loop playsinline preload="none" data-prev={`/video/hire/${v.k}.prev.mp4`} tabindex="-1"></video></span>
+      ))}</span>}
+      {c.art === 'photo' && c.media && <span class="wk-a"><img src={`/img/hire/${c.media.k}.webp`} alt={c.media.alt} loading="lazy" decoding="async" width="384" height="575" /></span>}
+      {c.art === 'calls' && <span class="wk-a" aria-hidden="true"><svg viewBox="0 0 240 108" preserveAspectRatio="xMinYMid meet">
+        {CALLS.map(([x, n], r) => Array.from({ length: n }, (_, i) => { const h = bar(r, i); return <rect class:list={{ rec: i > n - 5 }} x={x + i * 7} y={18 + r * 36 - h} width="3" height={h * 2} rx="1.5" /> }))}
+      </svg></span>}
+      {c.art === 'formats' && <span class="wk-a" aria-hidden="true"><svg viewBox="0 0 240 108" preserveAspectRatio="xMinYMid meet">
+        <g class="ln"><path d="M12 54C80 54 90 16 150 16" /><path d="M12 54H150" /><path d="M12 54C80 54 90 92 150 92" /></g>
+        <circle cx="12" cy="54" r="6" />
+        <g class="bx"><rect x="156" y="6" width="36" height="21" rx="4" /><rect x="156" y="37" width="20" height="34" rx="4" /><rect x="156" y="80" width="25" height="25" rx="4" /></g>
+        <g class="tx"><path d="M202 12h34M202 21h22M186 49h50M186 59h36M191 87h45M191 97h28" /></g>
+      </svg></span>}
+      <span class="wk-t"><b>{c.name}</b><Icon name="arw" /></span>
+      <span class="wk-k">{c.kind}</span>
+    </a></li>
+  ))}</ul>
+  <script>
+    import { initPreviews } from '../../../lib/previews'
+    initPreviews(document.getElementById('work')!)
+  </script>
+</section>

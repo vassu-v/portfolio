@@ -3,7 +3,7 @@
 // site's structure, its look (colours, fonts, assets) and how I write. Same data as /agents.json,
 // /llms.txt and /llms-full.txt (lib/dossier.ts), so it is never out of date.
 import Page from '../layouts/Page.astro'
-import { getDossier, STRUCTURE, VOICE, BRAND } from '../lib/dossier'
+import { getDossier, STRUCTURE, VOICE, BRAND, HIRE } from '../lib/dossier'
 import { AUTHOR, SITE } from '../data/site'
 import { breadcrumbNode, PROFILE_NOTE } from '../lib/seo'
 
@@ -62,12 +62,18 @@ const ENDPOINTS: [string, string][] = [
 
     <section class="ag-s rv">
       <h2>Experience</h2>
-      <ul class="ag-l">{d.experience.map(x => <li><b>{x.name}</b> <span class="ag-m">· {x.type}{x.ongoing ? ' · ongoing' : ''}</span><p class="ag-m">{x.roles.map(r => `${r.role} (${r.period})`).join(' · ')}</p><p>{x.desc}</p></li>)}</ul>
+      <ul class="ag-l">{d.experience.map(x => <li><b>{x.name}</b> <span class="ag-m">· {x.type}{x.ongoing ? ' · ongoing' : ''}</span><p class="ag-m">{x.roles.map(r => `${r.role} (${r.period})`).join(' · ')}</p><p>{x.desc}</p>{x.links.length > 0 && <p class="ag-m">Proof: {x.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} rel="noopener">{l.label}</a></>)}</p>}</li>)}</ul>
+    </section>
+
+    <section class="ag-s rv">
+      <h2>Hire me</h2>
+      <p>{HIRE.line} <a href="/hire/">The hire page</a> has the services, selected work and how a project runs.</p>
+      <ul class="ag-l">{HIRE.services.map(s => <li><b>{s.title}</b><p>{s.line}</p><p class="ag-m">Work: {s.work.map(w => w.name).join(' · ')}</p></li>)}</ul>
     </section>
 
     <section class="ag-s rv">
       <h2>Highlights</h2>
-      <ul class="ag-l">{d.highlights.map(x => <li><b>{x.title}</b> <span class="ag-m">· {x.meta}</span><p>{x.text}{x.stat && <> <span class="ag-g">{x.stat}</span></>}</p></li>)}</ul>
+      <ul class="ag-l">{d.highlights.map(x => <li><b>{x.title}</b> <span class="ag-m">· {x.meta}</span><p>{x.text}{x.stat && <> <span class="ag-g">{x.stat}</span></>}</p>{x.sources.length > 0 && <p class="ag-m">Proof: {x.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener">{s.label}</a></>)}</p>}</li>)}</ul>
     </section>
 
     <section class="ag-s rv">

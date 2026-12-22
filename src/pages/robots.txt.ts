@@ -1,6 +1,6 @@
 // robots.txt, generated at build (lib/seo.ts). Rules:
 // - search engines and AI assistants are welcome everywhere public (that's how people find me);
-// - the noindexed résumé page and the generated JSON/data plumbing are not for search results;
+// - the generated JSON/data plumbing is not for search results (CSS/JS in /_astro/ stays open so pages render);
 // - a few aggressive scrapers that ignore rate limits are shut out entirely;
 // - preview builds (NOINDEX=1) block everything so a preview copy never competes with the real site.
 import type { APIRoute } from 'astro'
@@ -11,7 +11,7 @@ const SEARCH = ['Googlebot', 'Bingbot', 'DuckDuckBot', 'Applebot', 'YandexBot', 
 const AI = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'anthropic-ai',
   'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Meta-ExternalAgent', 'MistralAI-User', 'cohere-ai', 'DuckAssistBot', 'YouBot']
 const BLOCKED = ['Bytespider', 'MJ12bot', 'DotBot', 'BLEXBot', 'DataForSeoBot', 'PetalBot', 'SeekportBot', 'Barkrowler']
-const PRIVATE = ['/resume/', '/data/', '/_astro/']
+const PRIVATE = ['/data/']
 
 const group = (bots: string[], lines: string[]) => [...bots.map(b => `User-agent: ${b}`), ...lines, ''].join('\n')
 
@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
     '# search engines',
     group(SEARCH, ['Allow: /', ...PRIVATE.map(p => `Disallow: ${p}`)]),
     '# AI search and assistants',
-    group(AI, ['Allow: /', 'Allow: /llms.txt', 'Allow: /llms-full.txt', 'Allow: /agents.json', 'Allow: /data/', ...PRIVATE.filter(p => p !== '/data/').map(p => `Disallow: ${p}`)]),
+    group(AI, ['Allow: /', 'Allow: /llms.txt', 'Allow: /llms-full.txt', 'Allow: /agents.json', 'Allow: /data/', ]),
     '# scrapers that ignore crawl limits',
     group(BLOCKED, ['Disallow: /']),
     '# everyone else',

@@ -27,7 +27,7 @@ const top = [...freq].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[
     <div class="ctl rv">
       <div class="seg" id="stackSeg" role="group" aria-label="Filter by stack"><span class="thumb" aria-hidden="true"></span><button type="button" class="on" data-stack="" aria-pressed="true" data-cur="filter">All</button>{top.map(s => <button type="button" data-stack={slugify(s)} aria-pressed="false" data-cur="filter">{s}</button>)}<button type="button" class="extra" data-stack="" hidden data-cur="filter"></button></div>
     </div>
-    <section class="grp" id="featured"><ol class="cases">
+    <section class="grp" id="featured"><h2 class="sr">Main projects</h2><ol class="cases">
       {feat.map(p => <CaseRow project={p} />)}
     </ol></section>
     {side.length > 0 && <section class="grp" id="side"><h2 class="gh rv">Side projects</h2><ul class="sides">

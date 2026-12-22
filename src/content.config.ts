@@ -56,6 +56,12 @@ const projects = defineCollection({
   loader: glob({ base: './content/projects', pattern: '[^_]*/project.md', generateId: folderId }),
   schema: z.object({
     title: str,
+    /** the browser-tab and search-result title; defaults to "<title> · <author>" */
+    seoTitle: str.optional(),
+    /** phrases people search for that the page really answers (structured data only) */
+    keywords: strList.default([]),
+    /** last real rewrite of the text; shown in the facts row and used as dateModified */
+    updated: isoDate.optional(),
     tagline: str.default(''),
     question: str.default(''),
     year: str.nullable().default(null),
@@ -108,6 +114,8 @@ const highlights = defineCollection({
      *  `sourceLabel` names it (default: the site's hostname) */
     source: z.url().optional(),
     sourceLabel: str.optional(),
+    /** more public proof, each with its own label (a LinkedIn post, the GitHub repo) */
+    sources: z.array(z.object({ url: z.url(), label: str })).default([]),
     /** an image file in the folder, shown as a tilted print */
     image: str.optional(),
     imageAlt: str.default(''),

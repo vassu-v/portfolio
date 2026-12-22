@@ -1,8 +1,8 @@
-// "Hire me" everywhere: one floating menu (Book a call / Email me) opened by any [data-hire] button,
-// plus inline pill rows used on freelance items (Experience card, phone Experience row, Now card).
+// "Hire me" everywhere leads to /hire/ (one primary action). The floating menu (Book a call / Email me)
+// still opens from any [data-hire] element; inline pill rows on freelance items link to /hire/.
 // Email opens Gmail's composer on desktop and the mail app on touch devices.
 import { play } from './sound'
-import { CAL, EMAIL } from '../data/site'
+import { EMAIL } from '../data/site'
 
 const SUBJECT = 'Freelance project'
 const gmail = (s = SUBJECT) => `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(s)}`
@@ -11,9 +11,7 @@ const touch = () => matchMedia('(hover: none)').matches
 const emailHref = (s?: string) => (touch() ? mailto(s) : gmail(s))
 
 /** inline pill row as an HTML string, for script-rendered markup */
-export const hirePills = (s?: string) =>
-  `<div class="hp-row"><a class="hp solid" href="${CAL}" target="_blank" rel="noopener" data-cur="book">Book a call</a>` +
-  `<a class="hp" href="${emailHref(s)}" target="_blank" rel="noopener" data-cur="email">Email me</a></div>`
+export const hirePills = () => `<div class="hp-row"><a class="hp solid" href="/hire/" data-cur="hire">Hire me</a></div>`
 
 export function initHire(): void {
   // static markup ships a mailto: link; upgrade it to Gmail on desktop

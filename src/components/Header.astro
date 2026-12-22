@@ -23,10 +23,10 @@ const NAV = [['blog', '/blog/', 'read'], ['projects', '/projects/', 'open']] as 
 <header><div class="wrap pills">
   <nav class="pill nav">
     <a href="#top" class="logo" data-cur="top">shorya</a>
-    <a href="#experience" data-cur="go">experience</a><a href="#work" class="hide-s" data-cur="go">work</a><a href="#writing" class="hide-s" data-cur="go">writing</a><a href="#now" class="hide-s" data-cur="go">now</a>
+    <a href="#experience" data-cur="go">experience</a><a href="#work" class="hide-s" data-cur="go">work</a><a href="#projects" class="hide-s" data-cur="go">projects</a><a href="#writing" class="hide-s" data-cur="go">writing</a><a href="#now" class="hide-s" data-cur="go">now</a>
   </nav>
   <div class="right">
-    <button class="pill mail" id="mail" data-cur="click to copy" aria-label="Copy email address"><span class="em">{EMAIL}</span><span class="cp"><Icon name="env" /><span class="cpt">Copy</span></span></button>
+    <button class="pill mail" id="mail" data-cur="click to copy" aria-label={`${EMAIL} Copy email address`}><span class="em">{EMAIL}</span><span class="cp"><Icon name="env" /><span class="cpt">Copy</span></span></button>
     <div class="pill duo"><button id="sound" class="on" type="button" aria-pressed="true" aria-label="Turn sound off" data-cur="sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="theme" aria-label="Toggle theme" data-cur="theme"><ThemeIcon /></button></div>
     <div class="pill hm" role="group" aria-label="View mode"><span class="thumb" aria-hidden="true"></span>
       <button data-mode="human" aria-label="Human view" data-cur="human"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20.2c.9-4 3.7-6.2 7.2-6.2s6.3 2.2 7.2 6.2"/></svg><span class="lbl">human</span></button>
