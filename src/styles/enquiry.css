@@ -49,7 +49,7 @@ html.cur-on .enq button:not(:disabled),html.cur-on .enq a{cursor:pointer!importa
 .enq-left:not(:empty){margin-top:8px}
 .enq .btn{padding:12px 20px;font-size:16px}
 .enq .btn[aria-disabled="true"]{opacity:.6;cursor:default}
-.enq-ts:not(:empty){margin-top:24px;max-width:360px}
+.enq-ts:not(:empty){margin-top:24px;max-width:360px;min-height:65px}
 .enq-s{margin-top:16px;font-size:18px;color:var(--text2);overflow-wrap:anywhere}
 .enq-ok{width:56px;height:56px;margin:0 0 20px -6px;fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;animation:enq-ok .7s .15s var(--ease-out) backwards}
 @keyframes enq-ok{from{stroke-dashoffset:46}to{stroke-dashoffset:0}}

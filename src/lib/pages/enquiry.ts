@@ -145,7 +145,7 @@ export function initEnquiry(): void {
       off = false
       if (widget) { if (renew || !token) { token = ''; box = false; t.reset(widget) } return }
       widget = t.render($('enqTs'), {
-        sitekey: dlg!.dataset.key, action: 'enquiry', appearance: 'interaction-only', size: 'flexible',
+        sitekey: dlg!.dataset.key, action: 'enquiry', appearance: 'always', size: 'flexible',
         theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
         callback: (v: string) => { token = v; box = false; if (nudged) err('enqSendE', '') },
         'expired-callback': () => { token = '' }, 'error-callback': () => { token = ''; off = true; return true },
