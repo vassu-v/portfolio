@@ -42,7 +42,8 @@ export function initEnquiry(): void {
 
   /* ---------- the brief ---------- */
   const value = (i: number) => [KIND[d.kind] ?? '', d.need, [WHEN[d.when], d.budget && `Budget: ${d.budget}`].filter(Boolean).join('. '), d.name && d.email ? `${d.name}, ${d.email}` : ''][i]!
-  const asText = () => `Project brief\n\nWhat: ${value(0)}\n\n${d.need}\n\nWhen: ${value(2) || 'Not said'}\n\n${d.name}\n${d.email}`
+  // the words come last, so a cut-off copy still says who is writing
+  const asText = () => `Project brief\n\nFrom: ${d.name}, ${d.email}\nWhat: ${value(0)}\nWhen: ${value(2) || 'Not said'}\n\n${d.need}`
   const paint = () => lines.forEach((b, i) => {
     const reached = d.step > i, v = reached ? value(i) || (i === 2 ? 'Not decided' : '') : ''
     const out = b.querySelector('span')!
@@ -85,7 +86,10 @@ export function initEnquiry(): void {
   /** straight on, or back to the finished brief when one line was being changed */
   const complete = () => !!(d.kind && d.need.length >= 10 && d.name && MAIL.test(d.email))
   let editing = false
-  const next = () => { const to = editing && complete() ? REVIEW : d.step + 1; editing = false; show(to) }
+  /** every question is a step in the browser's history, so the phone's Back button goes back one question */
+  const depth = () => (history.state?.brief ? (history.state.depth as number) : 0)
+  const go = (step: number) => { history.pushState({ brief: true, step, depth: depth() + 1 }, '', HASH); show(step) }
+  const next = () => { const to = editing && complete() ? REVIEW : d.step + 1; editing = false; go(to) }
   const whenUi = () => {
     dlg!.querySelectorAll('[data-when]').forEach(b => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.when === d.when)))
     $('enqWhenGo').textContent = d.when || budget.value.trim() ? 'Continue' : 'Skip'
@@ -100,6 +104,7 @@ export function initEnquiry(): void {
   }))
   dlg.querySelectorAll<HTMLButtonElement>('[data-when]').forEach(b => b.addEventListener('click', () => { play('tick'); d.when = d.when === b.dataset.when ? '' : b.dataset.when!; save(); whenUi() }))
   budget.addEventListener('input', whenUi)
+  need.addEventListener('input', () => { const left = need.maxLength - need.value.length; $('enqLeft').textContent = left < 200 ? `${left} characters left` : '' })
   for (const f of [need, budget, name, email]) f.addEventListener('input', () => { read(); if (f.getAttribute('aria-invalid') === 'true') clearErr() })
   need.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $<HTMLFormElement>('enqForm').requestSubmit() } })
   email.addEventListener('blur', () => {
@@ -107,8 +112,8 @@ export function initEnquiry(): void {
     fix.hidden = !good
     if (good) { fix.textContent = `Did you mean ${who}@${good}?`; fix.onclick = () => { email.value = `${who}@${good}`; read(); fix.hidden = true; email.focus() } }
   })
-  back.addEventListener('click', () => { if (busy) return; play('tick'); read(); editing = false; show(d.step - 1) })
-  lines.forEach((b, i) => b.addEventListener('click', () => { if (busy) return; play('tick'); read(); editing = complete(); show(i) }))
+  back.addEventListener('click', () => { if (busy) return; play('tick'); read(); editing = false; if (depth() > 1) history.back(); else show(d.step - 1) })
+  lines.forEach((b, i) => b.addEventListener('click', () => { if (busy) return; play('tick'); read(); editing = complete(); go(i) }))
 
   $('enqForm').addEventListener('submit', e => {
     e.preventDefault(); read()
@@ -152,8 +157,11 @@ export function initEnquiry(): void {
   const fail = (text: string) => {
     err('enqSendE', text)
     $('enqAlt').hidden = false
-    const chars = Array.from(asText()), cut = chars.length > 1400
-    const body = encodeURIComponent(chars.slice(0, 1400).join('') + (cut ? '\n\n[Cut short. The whole brief is copied: paste it here.]' : '')), s = encodeURIComponent('Project brief')
+    // long links are refused by many mail apps, and one Hindi letter takes nine characters in a link
+    const all = Array.from(asText()), note = '\n\n[Cut short. The whole brief is copied: paste it here.]', s = encodeURIComponent('Project brief')
+    let n = all.length
+    while (encodeURIComponent(all.slice(0, n).join('')).length > 1600) n = Math.floor(n * .9)
+    const body = encodeURIComponent(all.slice(0, n).join('') + (n < all.length ? note : ''))
     $<HTMLAnchorElement>('enqMail').href = touch.matches ? `mailto:${EMAIL}?subject=${s}&body=${body}` : `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${s}&body=${body}`
   }
   const post = async (t: string): Promise<{ ok?: boolean; error?: string }> => {
@@ -169,7 +177,9 @@ export function initEnquiry(): void {
     if (busy) return
     // the check wants a tick: say so once; a second press sends without it
     if (box && !token && !nudged) { nudged = true; err('enqSendE', 'There’s a small check above. Tick it, or press Send again to skip it.'); return }
+    if (!navigator.onLine) { fail('You’re offline, so it wasn’t sent. Your brief is kept here: try again when you’re back.'); return }
     working(true); err('enqSendE', '')
+    const slow = setTimeout(() => fail('Still sending. If you’d rather not wait, email it instead.'), 9000)
     try {
       for (let i = 0; !token && !off && !box && i < 80; i++) await wait(100)
       const t = token; token = '' // a pass works once
@@ -181,15 +191,16 @@ export function initEnquiry(): void {
         : r.error === 'invalid' ? 'Something in the brief didn’t look right. Check the lines, or email it.'
         : 'It didn’t send. Your brief is still here: try again, or email it.')
     } catch { fail('It didn’t send. Your brief is still here: try again, or email it.') }
-    finally { working(false); if (d.step === REVIEW) void guard(true) }
+    finally { clearTimeout(slow); working(false); if (d.step === REVIEW) void guard(true) }
   }
   function done(): void {
     $('enqSent').textContent = `Thanks, ${d.name}. I’ll read it and reply to ${d.email}.`
     show(SENT); play('chime')
     try { sessionStorage.removeItem(KEY) } catch {}
   }
+  const copy = () => `To: ${EMAIL}\n\n${asText()}`
   $('enqMail').addEventListener('click', () => { void navigator.clipboard?.writeText(asText()).catch(() => {}) })
-  $('enqCopy').addEventListener('click', () => { navigator.clipboard.writeText(asText()).then(() => { $('enqCopy').textContent = 'Copied'; setTimeout(() => { $('enqCopy').textContent = 'Copy the brief' }, 1500) }, () => toast('Copy didn’t work')) })
+  $('enqCopy').addEventListener('click', () => { navigator.clipboard.writeText(copy()).then(() => { $('enqCopy').textContent = 'Copied'; setTimeout(() => { $('enqCopy').textContent = 'Copy the brief' }, 1500) }, () => toast('Copy didn’t work')) })
 
   /* ---------- opening and closing; the back button closes it too ---------- */
   let from: HTMLElement | null = null
@@ -199,18 +210,24 @@ export function initEnquiry(): void {
     need.value = d.need; budget.value = d.budget; name.value = d.name; email.value = d.email
     $('enqAlt').hidden = true; editing = false; nudged = false
     from = document.activeElement as HTMLElement
-    if (push) history.pushState({ brief: 1 }, '', HASH)
+    if (push) history.pushState({ brief: true, step: d.step, depth: 1 }, '', HASH)
     dlg.showModal(); document.documentElement.classList.add('enq-on'); play('open')
     show(Math.min(d.step, d.step === REVIEW && !complete() ? 3 : REVIEW))
   }
   dlg.addEventListener('close', () => {
     if (d.step >= SENT) d = fresh(); else { read() }
     document.documentElement.classList.remove('enq-on'); play('close')
-    if (location.hash === HASH) { if (history.state?.brief) history.back(); else history.replaceState(null, '', location.pathname) }
+    if (location.hash === HASH) { const n = depth(); if (n) history.go(-n); else history.replaceState(null, '', location.pathname) }
     from?.focus?.({ preventScroll: true })
   })
   dlg.addEventListener('cancel', e => { if (busy) e.preventDefault() })
-  addEventListener('popstate', () => { if (location.hash === HASH) open(false); else if (dlg.open) dlg.close() })
+  addEventListener('popstate', () => {
+    if (location.hash !== HASH) { if (dlg.open) dlg.close(); return }
+    if (!dlg.open) { open(false); return }
+    if (d.step >= SENT) { dlg.close(); return }
+    if (busy) return
+    read(); editing = false; show(Math.min(history.state?.step ?? 0, REVIEW))
+  })
   $('enqClose').addEventListener('click', () => { if (!busy) dlg.close() })
   $('enqDone').addEventListener('click', () => dlg.close())
   document.querySelectorAll<HTMLElement>('[data-brief]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open() }))

@@ -44,6 +44,8 @@ The code reviewer came back with "do not launch yet". And proof:
 - Fix a typo in your budget, send again, and the server said "Sent" and kept the old one.
 - It broke my code in 15 different ways and ran my tests. Nine of the broken versions passed.
 
+The one playing the client found my favourite. When sending failed, the page said "email it instead". It never said to which address.
+
 26 green ticks. All of that underneath.
 
 ## One sentence fixed most of it

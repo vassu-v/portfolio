@@ -27,6 +27,7 @@ const { sitekey } = Astro.props
       <section data-step="1" aria-labelledby="enq1" hidden>
         <h2 id="enq1" tabindex="-1">What should it do?</h2>
         <textarea id="enqNeed" name="need" rows="5" maxlength="2000" aria-labelledby="enq1" aria-describedby="enqNeedE"></textarea>
+        <p class="enq-left" id="enqLeft"></p>
         <p class="enq-e" id="enqNeedE" role="alert"></p>
         <div class="enq-n"><button type="submit" class="btn solid">Continue</button></div>
       </section>
@@ -57,7 +58,7 @@ const { sitekey } = Astro.props
         <p class="sr" id="enqSay" role="status"></p>
         <div class="enq-n">
           <button type="submit" class="btn solid" id="enqSend">Send it</button>
-          <span class="enq-alt" id="enqAlt" hidden><a class="btn" id="enqMail" href={`mailto:${EMAIL}`} target="_blank" rel="noopener">Email it instead</a><button type="button" class="btn" id="enqCopy">Copy the brief</button></span>
+          <span class="enq-alt" id="enqAlt" hidden><a class="btn" id="enqMail" href={`mailto:${EMAIL}`} target="_blank" rel="noopener">Email it instead</a><button type="button" class="btn" id="enqCopy">Copy the brief</button><small>My address is {EMAIL}</small></span>
         </div>
       </section>
 
