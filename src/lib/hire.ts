@@ -11,7 +11,7 @@ const touch = () => matchMedia('(hover: none)').matches
 const emailHref = (s?: string) => (touch() ? mailto(s) : gmail(s))
 
 /** inline pill row as an HTML string, for script-rendered markup */
-export const hirePills = () => `<div class="hp-row"><a class="hp solid" href="/hire/" data-cur="hire">Hire me</a></div>`
+export const hirePills = () => `<div class="hp-row"><a class="hp solid" href="/hire/" data-cur="hire">Hire me</a><a class="hp" href="/hire/brief/" data-cur="write">Send a brief</a></div>`
 
 export function initHire(): void {
   // static markup ships a mailto: link; upgrade it to Gmail on desktop
