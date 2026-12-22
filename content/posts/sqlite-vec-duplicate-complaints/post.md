@@ -1,9 +1,10 @@
 ---
-title: "Overflowing is a drain word"
+title: "Thirty complaints, five problems: teaching a database to spot duplicates"
 seoTitle: "Grouping duplicate complaints with sqlite-vec"
 summary: "I measured the similarity threshold in my complaint matcher. No value worked well. Comparing each complaint with a named problem got 26 of 30 right."
-subtitle: "Six people. One blocked drain. Six different sentences."
-date: 2026-12-22
+subtitle: "People describe one blocked drain in six different ways. The number I was relying on caught about a quarter of the matches."
+date: 2026-12-13
+updated: 2026-12-22
 category: Building
 tags: [sqlite, embeddings, python, ai]
 featured: false
