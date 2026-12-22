@@ -10,7 +10,7 @@ const { wrap = false } = Astro.props
 const year = new Date().getFullYear()
 type Lk = [text: string, href: string, external?: boolean]
 const cols: [string, Lk[]][] = [
-  ['Site', [['Projects', '/projects/'], ['Writing', '/blog/'], ['Résumé', '/resume/'], ['Hire me', '/hire/']]],
+  ['Site', [['Projects', '/projects/'], ['Writing', '/blog/'], ['Résumé', '/resume/'], ['Hire me', '/hire/'], ['Send a brief', '/hire/brief/']]],
   ['Elsewhere', [['GitHub', 'https://github.com/vassu-v', true], ['LinkedIn', 'https://www.linkedin.com/in/shoryavardhaan', true], ['X', 'https://x.com/shoryavardhaan', true], ['Instagram', 'https://www.instagram.com/let_shorya.be/', true], ['Instagram, rough side', 'https://www.instagram.com/sooraj.ka.dhan/', true]]],
   ['For machines', [['For agents', '/agents/'], ['llms.txt', '/llms.txt'], ['RSS', '/blog/feed.xml']]],
 ]

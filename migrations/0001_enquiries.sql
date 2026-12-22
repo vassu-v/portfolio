@@ -6,8 +6,9 @@ CREATE TABLE IF NOT EXISTS enquiries (
   lane TEXT NOT NULL,            -- checked | unchecked: decides how it is announced, never whether it is kept
   solo INTEGER NOT NULL,         -- 1 = gets its own email at once, 0 = waits for the hourly digest
   notes TEXT NOT NULL,           -- why it looked odd, for the reader
-  kind TEXT NOT NULL, need TEXT NOT NULL, timing TEXT NOT NULL, budget TEXT NOT NULL,
-  name TEXT NOT NULL, email TEXT NOT NULL,
+  kind TEXT NOT NULL, need TEXT NOT NULL, timing TEXT NOT NULL,
+  budget TEXT NOT NULL, currency TEXT NOT NULL, -- whole units, digits only, or empty
+  name TEXT NOT NULL, company TEXT NOT NULL, email TEXT NOT NULL,
   sent_at INTEGER,               -- NULL until an email carrying it was accepted
   tries INTEGER NOT NULL DEFAULT 0 -- times it was refused on its own; high ones go to the back
 );

@@ -1,6 +1,6 @@
 ---
-import { CAL, ROLE, CITY, COUNTRY } from '../../../data/site'
-// OWNER: home-top. Hero: id row, bio (age set on the client), Hire me (-> /hire/), Résumé (toast), Book a call, portrait
+import { ROLE, CITY, COUNTRY } from '../../../data/site'
+// OWNER: home-top. Hero: id row, bio (age set on the client), Hire me (-> /hire/), Résumé, portrait
 // (cut-out canvas, src/lib/home/top/portrait.ts). The days counter is home-bento's, via the "days" slot.
 // The bio paragraph comes from content/about/about.md (`hero:`).
 import { getAbout } from '../../../lib/content'
@@ -14,7 +14,6 @@ const { hero } = await getAbout()
       <div class="ctas">
         <a class="btn solid" href="/hire/" data-cur="hire">Hire me</a>
         <a class="btn" href="/resume.pdf" target="_blank" rel="noopener" data-cur="pdf" id="resume">Résumé<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-        <a class="btn" href={CAL} target="_blank" rel="noopener" data-cur="book">Book a call<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
     <slot name="days" />
     </div>

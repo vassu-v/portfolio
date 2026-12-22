@@ -1,5 +1,5 @@
 ---
-title: "Four questions, 64 tests: securing a contact form in 2026"
+title: "Four questions, 67 tests: securing a contact form in 2026"
 summary: "A contact form is the one place on my site where a stranger can write to my server. How I designed it for spam bots, AI agents and my own mistakes."
 subtitle: The form was the quick part. Working out how it could quietly cost me a client wasn't.
 date: 2026-12-22
@@ -115,7 +115,7 @@ I sent the rebuild back to the same reviewer, feeling fairly good about it. Stil
 
 The third one is my favourite, in a bad way. So now the form also emails me once a week to say it's alive. If that email stops, the silence is the alarm.
 
-It's at 64 tests now. I've broken the code 38 different ways, and the tests catch all of them.
+It's at 67 tests now. I've broken the code 38 different ways, and the tests catch all of them.
 
 ## What it still can't do
 

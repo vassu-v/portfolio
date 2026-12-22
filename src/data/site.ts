@@ -6,7 +6,7 @@ export const SHORT = 'Shorya'
 export const EMAIL = 'hello@shoryavardhaan.com'
 /** Public key of the Turnstile widget (Cloudflare dashboard > Turnstile). While it is empty, /hire/ offers
  *  email instead of the project brief. PUBLIC_TURNSTILE_SITEKEY overrides it, for local tests. */
-export const TURNSTILE_SITEKEY = ''
+export const TURNSTILE_SITEKEY = '0x4AAAAAAG8gmXzfQXd0Kyrj'
 /** The cal.com profile with every meeting type; CAL_30 is the 30-minute one (only where a button says 30 min). */
 export const CAL = 'https://cal.com/shoryavardhaan'
 export const CAL_30 = 'https://cal.com/shoryavardhaan/30min?overlayCalendar=true'

@@ -32,15 +32,20 @@ Per day: 20 separate emails (3 per network), then hourly digests of up to 200, o
 - Stay open through a big paid attack: 300 solved checks fill the day. The email address on the page still works.
 - Protect the Worker's daily quota on its own. That's the firewall rule's job.
 
-## Before the first deploy
+## Setup on Cloudflare
 
-1. Cloudflare > Email Service: make sure `shoryavardhaan.com` can send, and that the inbox is a verified destination address.
-2. Create the database, put its id in `wrangler.jsonc`, and run `migrations/0001_enquiries.sql` on it.
-3. Turnstile: a widget for `shoryavardhaan.com`. The site key goes in `src/data/site.ts`.
-4. Worker secrets: `TURNSTILE_SECRET` and `ENQUIRY_TO`.
-5. Security rules for the domain: block `/api/` except `POST /api/enquiry` and `GET /api/health`; rate limit `/api/` per IP.
-6. Leave Bot Fight Mode off: it can block GitHub's daily question, and the free plan has no exception for it.
-7. Send one real brief from a phone, and see it arrive. Mark it as not spam if needed. Never press "Report spam" on these: Cloudflare may then stop sending to you.
-8. Run the "Form health" action by hand once, an hour after the deploy.
+Done on 22 December 2026:
+
+- Database `shoryavardhaan-enquiries`, with `migrations/0001_enquiries.sql` applied.
+- Turnstile widget "Project brief", for `shoryavardhaan.com` only. It loads on `/hire/brief/` and nowhere else. The rest of the site has no bot checks, on purpose: search engines and AI assistants should read it.
+- Worker secrets `TURNSTILE_SECRET` and `ENQUIRY_TO` (the inbox `hello@` forwards to). A test email from `forms@` arrived there.
+
+Left, in the dashboard (Security > Security rules):
+
+1. Custom rule, action Block: `starts_with(http.request.uri.path, "/api/") and not (http.request.method eq "POST" and http.request.uri.path eq "/api/enquiry") and not (http.request.method eq "GET" and http.request.uri.path eq "/api/health")`
+2. Rate limiting rule, action Block: `starts_with(http.request.uri.path, "/api/")`, 20 requests per 10 seconds per IP.
+3. Leave Bot Fight Mode off: it covers the whole site, and it can block GitHub's daily question.
+
+After the first deploy: send one real brief from a phone and see it arrive, then run the "Form health" action by hand an hour later. Never press "Report spam" on these mails: Cloudflare may then stop sending to that inbox.
 
 Run it locally: `npx wrangler d1 migrations apply DB --local`, then `npx wrangler dev`, with a `.dev.vars` copied from `.dev.vars.example` and a build made with `PUBLIC_TURNSTILE_SITEKEY=1x00000000000000000000AA`.

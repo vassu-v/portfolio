@@ -8,7 +8,7 @@ import { EASE, SPRING, prefersReducedMotion, wait } from '../motion'
 import { wave } from '../crt'
 import { EMAIL } from '../../data/site'
 
-interface Draft { id: string; step: number; max: number; kind: string; need: string; when: string; budget: string; name: string; email: string }
+interface Draft { id: string; step: number; max: number; kind: string; need: string; when: string; budget: string; currency: string; name: string; company: string; email: string }
 interface Turnstile { render(el: HTMLElement, o: Record<string, unknown>): string; reset(id: string): void }
 
 const KEY = 'v4.brief', REVIEW = 4, SENT = 5
@@ -31,13 +31,21 @@ const TYPOS: Record<string, string> = { 'gmial.com': 'gmail.com', 'gmai.com': 'g
 const MAIL = /^(?!.*\.\.)(?!\.)[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}(?<!\.)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/i
 const OUT = 'cubic-bezier(.5,0,.75,0)', IN = 'cubic-bezier(.16,1,.3,1)'
 
-const fresh = (): Draft => ({ id: crypto.randomUUID(), step: 0, max: 0, kind: '', need: '', when: '', budget: '', name: '', email: '' })
+const SIGN: Record<string, string> = { USD: '$', INR: '₹', GBP: '£' }
+/** what was typed or pasted -> whole units, digits only. "40k" is 40000, "1.5 lakh" is 150000, cents are dropped */
+const digits = (s: string): string => {
+  const times = /lakh|lac/i.test(s) ? 1e5 : /\d\s*k/i.test(s) ? 1e3 : 1, [whole = '', part = ''] = s.replace(/[^\d.]/g, '').split('.')
+  return (times > 1 ? String(Math.round(Number(`${whole || 0}.${part || 0}`) * times)) : whole).replace(/^0+/, '').slice(0, 9)
+}
+const group = (n: string, cur: string) => (n ? Number(n).toLocaleString(cur === 'INR' ? 'en-IN' : 'en-US') : '')
+
+const fresh = (): Draft => ({ id: crypto.randomUUID(), step: 0, max: 0, kind: '', need: '', when: '', budget: '', currency: 'USD', name: '', company: '', email: '' })
 
 export function initBrief(): void {
   const root = document.getElementById('brief') as HTMLFormElement | null
   if (!root) return
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
-  const need = $<HTMLTextAreaElement>('bfNeed'), budget = $<HTMLInputElement>('bfBudget'), name = $<HTMLInputElement>('bfName'), email = $<HTMLInputElement>('bfEmail')
+  const need = $<HTMLTextAreaElement>('bfNeed'), budget = $<HTMLInputElement>('bfBudget'), name = $<HTMLInputElement>('bfName'), company = $<HTMLInputElement>('bfCompany'), cur = $<HTMLSelectElement>('bfCur'), email = $<HTMLInputElement>('bfEmail')
   const send = $<HTMLButtonElement>('bfSend'), fix = $<HTMLButtonElement>('bfFix'), bar = $('bfBar'), letter = $('letter')
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')], lines = [...root.querySelectorAll<HTMLElement>('[data-line]')]
   const calm = prefersReducedMotion(), touch = matchMedia('(hover: none)').matches
@@ -45,8 +53,10 @@ export function initBrief(): void {
   let d = fresh(), busy = false, moving = false, editing = false
   try { const s = JSON.parse(sessionStorage.getItem(KEY) ?? 'null'); if (s?.id && s.step < SENT) d = { ...d, ...s } } catch {}
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(d)) } catch {} }
-  const read = () => { d.need = need.value.trim(); d.budget = budget.value.trim(); d.name = name.value.trim(); d.email = email.value.trim(); save() }
+  const read = () => { d.need = need.value.trim(); d.budget = digits(budget.value); d.currency = cur.value; d.name = name.value.trim(); d.company = company.value.trim(); d.email = email.value.trim(); save() }
   const complete = () => !!(d.kind && d.need.length >= 10 && d.name && MAIL.test(d.email))
+
+  const money = () => SIGN[d.currency]! + group(d.budget, d.currency)
 
   /* ---------- the letter ---------- */
   const has = (i: number) => d.max > i && [!!d.kind, d.need.length >= 10, true, !!d.name && MAIL.test(d.email)][i]!
@@ -62,14 +72,14 @@ export function initBrief(): void {
     if (d.kind) put(0, KIND[d.kind]!)
     put(1, [(ASK[d.kind] ?? ASK.unsure!)[2], d.need])
     const w = WHEN[d.when]!
-    put(2, [w[0], w[1], d.budget ? `, and my budget is ${d.budget}.` : '.'])
+    put(2, [w[0], w[1], d.budget ? `, and my budget is ${money()}.` : '.'])
     put(3, ['', d.email])
     lines.forEach((p, i) => { p.hidden = !has(i); p.classList.toggle('on', i === d.step) })
-    $('outName').hidden = !has(3); $('outName').textContent = d.name
+    $('outName').hidden = !has(3); $('outName').textContent = d.company ? `${d.name}, ${d.company}` : d.name
   }
   const asText = () => {
     const w = WHEN[d.when]!
-    return `Project brief\n\nFrom: ${d.name}, ${d.email}\nWhat: ${KIND[d.kind]?.[1] ?? ''}\nWhen: ${w[1]}${d.budget ? `\nBudget: ${d.budget}` : ''}\n\n${d.need}`
+    return `Project brief\n\nFrom: ${d.name}${d.company ? `, ${d.company}` : ''}, ${d.email}\nWhat: ${KIND[d.kind]?.[1] ?? ''}\nWhen: ${w[1]}${d.budget ? `\nBudget: ${money()}` : ''}\n\n${d.need}`
   }
 
   /* ---------- motion ---------- */
@@ -119,7 +129,7 @@ export function initBrief(): void {
     const r = s.getBoundingClientRect()
     s.classList.add('out'); s.style.cssText = `top:${r.top}px;left:${r.left}px;width:${r.width}px`
     s.querySelectorAll('.m > span').forEach((w, i) => w.animate({ transform: ['none', `translateY(${-115 * dir}%)`] }, { duration: 210, delay: i * 12, easing: OUT, fill: 'forwards' }))
-    const rest = [...s.querySelectorAll('.bf-o button,.bf-w,.bf-f > span,.bf-n > *,.bf-ts,.bf-e,.bf-left')]
+    const rest = [...s.querySelectorAll('p.bf-h,.bf-o button,.bf-w,.bf-f > span,.bf-f > label,.bf-n > *,.bf-ts,.bf-e,.bf-left')]
     rest.forEach((x, i) => x.animate(x === keep ? { opacity: [1, 0] } : { opacity: [1, 0], transform: ['none', `translateY(${x.matches('.bf-o button') ? 26 : 14}px) scale(.94)`] }, { duration: x === keep ? 1 : 200, delay: x === keep ? 0 : Math.min(i, 7) * 14, easing: OUT, fill: 'forwards' }))
     setTimeout(() => { if (!s.classList.contains('out')) return; s.hidden = true; s.classList.remove('out'); s.style.cssText = ''; s.getAnimations({ subtree: true }).forEach(a => a.cancel()) }, 520)
   }
@@ -136,7 +146,7 @@ export function initBrief(): void {
     s.querySelectorAll('.bf-w').forEach((w, i) => {
       w.animate({ clipPath: ['inset(0 100% 0 0)', 'inset(0 -2% 0 0)'] }, { duration: 900, delay: from + chips.length * 40 + i * 110, easing: IN, fill: 'backwards' })
     })
-    s.querySelectorAll('.bf-f > span,.bf-n > *,.bf-ts,.bf-s').forEach((x, i) => x.animate({ opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, { duration: 620, delay: from + 160 + i * 60, easing: IN, fill: 'backwards' }))
+    s.querySelectorAll('p.bf-h,.bf-f > span,.bf-f > label,.bf-n > *,.bf-ts,.bf-s').forEach((x, i) => x.animate({ opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, { duration: 620, delay: from + 160 + i * 60, easing: IN, fill: 'backwards' }))
   }
 
   /* ---------- moving between questions ---------- */
@@ -201,7 +211,20 @@ export function initBrief(): void {
     if (!calm) b.animate({ transform: ['none', 'scale(.93)', 'none'] }, { duration: 220, easing: 'ease-out' })
   }))
   const grow = () => { if (!CSS.supports('field-sizing', 'content')) { need.style.height = 'auto'; need.style.height = `${need.scrollHeight}px` } }
-  for (const f of [need, budget, name, email]) f.addEventListener('input', e => {
+  // numbers only, grouped as you type, with the caret kept after the same digit
+  budget.addEventListener('input', () => {
+    const raw = budget.value, before = raw.slice(0, budget.selectionStart ?? raw.length).replace(/\D/g, '').length, end = (budget.selectionStart ?? raw.length) >= raw.length
+    // a half-typed "4000.5" keeps its tail until the field is left, or the cents would join the number
+    const tail = /lakh|lac|\d\s*k/i.test(raw) ? '' : /\.\d{0,2}/.exec(raw)?.[0] ?? ''
+    const out = group(digits(raw), cur.value) + tail
+    budget.value = out
+    let at = 0, n = 0; while (at < out.length && n < before) { if (/\d/.test(out[at]!)) n++; at++ }
+    if (end) at = out.length
+    budget.setSelectionRange(at, at)
+  })
+  budget.addEventListener('blur', () => { budget.value = group(digits(budget.value), cur.value) })
+  cur.addEventListener('change', () => { play('pick'); $('bfSign').textContent = SIGN[cur.value]!; budget.value = group(digits(budget.value), cur.value); read(); if (!calm) $('bfSign').animate({ transform: ['translateY(60%)', 'none'], opacity: [0, 1] }, { duration: 420, easing: IN }) })
+  for (const f of [need, budget, name, company, email]) f.addEventListener('input', e => {
     play('key', (e as InputEvent).inputType?.startsWith('delete') ? 1 : 0)
     read(); if (f.getAttribute('aria-invalid') === 'true') clearErr()
   })
@@ -284,7 +307,7 @@ export function initBrief(): void {
   const post = async (t: string): Promise<{ ok?: boolean; error?: string }> => {
     const r = await fetch('/api/enquiry', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({ id: d.id, kind: d.kind, need: d.need, when: d.when, budget: d.budget, name: d.name, email: d.email, website: $<HTMLInputElement>('bfWebsite').value, token: t }),
+      body: JSON.stringify({ id: d.id, kind: d.kind, need: d.need, when: d.when, budget: d.budget, currency: d.currency, name: d.name, company: d.company, email: d.email, website: $<HTMLInputElement>('bfWebsite').value, token: t }),
     })
     const j = await r.json() as { ok?: boolean; error?: string }
     return r.ok ? j : { error: j.error ?? 'failed' }
@@ -332,7 +355,10 @@ export function initBrief(): void {
   $('bfCopy').addEventListener('click', () => { navigator.clipboard.writeText(`To: ${EMAIL}\n\n${asText()}`).then(() => { play('pick'); $('bfCopy').textContent = 'Copied'; setTimeout(() => { $('bfCopy').textContent = 'Copy the brief' }, 1500) }, () => toast('Copy didn’t work')) })
 
   /* ---------- start, or carry on where they were ---------- */
-  need.value = d.need; budget.value = d.budget; name.value = d.name; email.value = d.email; grow()
+  if (/mac/i.test(navigator.platform)) $('bfMod').textContent = '⌘'
+  if (!SIGN[d.currency]) d.currency = 'USD'
+  cur.value = d.currency; $('bfSign').textContent = SIGN[d.currency]!; d.budget = digits(d.budget)
+  need.value = d.need; budget.value = group(d.budget, d.currency); name.value = d.name; company.value = d.company ?? ''; email.value = d.email; grow()
   if (d.step === REVIEW && !complete()) d.step = 3
   steps.forEach((s, i) => { s.hidden = i !== d.step })
   history.replaceState({ ...history.state, step: d.step }, '')

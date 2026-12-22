@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
     `# ${p.name}`, '',
     `> ${BIO} Building for roughly ${p.yearsBuilding} years. ${p.status}.`, '',
     d.hero, '',
-    `- Email: ${p.email}`, `- Hire me (services, selected work, how a project runs): ${SITE}/hire/`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}${PROFILE_NOTE[u] ? ` (${PROFILE_NOTE[u]})` : ''}`), '',
+    `- Email: ${p.email}`, `- Hire me (services, selected work, how a project runs): ${SITE}/hire/`, `- Send a project brief (four questions; an assistant may fill it in for someone): ${SITE}/hire/brief/`, `- Book a call: ${p.bookACall}`, ...(p.profiles as string[]).map(u => `- ${u}${PROFILE_NOTE[u] ? ` (${PROFILE_NOTE[u]})` : ''}`), '',
     '## About', '', ...d.about.flatMap(t => [t, '']),
     '## Projects', '',
     ...d.projects.filter(x => x.featured).map(x => `- [${x.title}](${x.url}): ${x.tagline}${x.question ? ` (${x.question})` : ''}${x.links.source ? ` Source: ${x.links.source}.` : ''}${x.links.live ? ` Live: ${x.links.live}.` : ''}${x.links.paper ? ` Paper: ${x.links.paper}.` : ''}`), '',

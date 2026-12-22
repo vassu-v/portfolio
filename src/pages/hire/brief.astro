@@ -29,6 +29,7 @@ const WHENS = [['soon', 'This month'], ['months', 'In one to three months'], ['o
     <div class="bf-q">
       <section data-step="0">
         <h1 tabindex="-1">What do you need built?</h1>
+        <p class="bf-h">Four short questions. You can change any answer before it’s sent.</p>
         <div class="bf-o">{KINDS.map(([k, l]) => <button type="button" data-kind={k} aria-pressed="false" data-cur="pick">{l}</button>)}</div>
         <div class="bf-n"><a class="bf-back" href="/hire/" data-cur="back">Back to the work</a></div>
       </section>
@@ -38,20 +39,22 @@ const WHENS = [['soon', 'This month'], ['months', 'In one to three months'], ['o
         <div class="bf-w"><textarea id="bfNeed" name="need" rows="1" maxlength="2000" aria-labelledby="bfAsk" aria-describedby="bfNeedE"></textarea></div>
         <p class="bf-left" id="bfLeft"></p>
         <p class="bf-e" id="bfNeedE" role="alert"></p>
-        <div class="bf-n"><button type="submit" class="btn solid">Continue</button><button type="button" class="bf-back" data-back>Back</button></div>
+        <div class="bf-n"><button type="submit" class="btn solid">Continue</button><button type="button" class="bf-back" data-back>Back</button><span class="bf-key"><kbd id="bfMod">Ctrl</kbd> <kbd>Enter</kbd></span></div>
       </section>
 
       <section data-step="2" hidden>
         <h1 tabindex="-1">When do you need it?</h1>
         <div class="bf-o">{WHENS.map(([k, l]) => <button type="button" data-when={k} aria-pressed="false" data-cur="pick">{l}</button>)}</div>
-        <label class="bf-f"><span>Budget, if you have one in mind</span><div class="bf-w"><input id="bfBudget" name="budget" type="text" maxlength="80" autocomplete="off" /></div></label>
+        <div class="bf-f"><label for="bfBudget">Budget, if you have one in mind</label><div class="bf-w bf-m"><span class="bf-cur"><select id="bfCur" name="currency" aria-label="Currency" data-cur="currency"><option value="USD" selected>$ dollars</option><option value="INR">₹ rupees</option><option value="GBP">£ pounds</option></select><b id="bfSign" aria-hidden="true">$</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span><input id="bfBudget" name="budget" type="text" inputmode="numeric" autocomplete="off" placeholder="0" /></div></div>
         <div class="bf-n"><button type="submit" class="btn solid" id="bfWhenGo">Skip</button><button type="button" class="bf-back" data-back>Back</button></div>
       </section>
 
       <section data-step="3" hidden>
         <h1 tabindex="-1">Where should I reply?</h1>
+        <p class="bf-h">I only use this to write back to you.</p>
         <div class="bf-2">
           <div><label class="bf-f"><span>Your name</span><div class="bf-w"><input id="bfName" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="bfNameE" /></div></label><p class="bf-e" id="bfNameE" role="alert"></p></div>
+          <label class="bf-f"><span>Company, if there is one</span><div class="bf-w"><input id="bfCompany" name="company" type="text" maxlength="80" autocomplete="organization" /></div></label>
           <div><label class="bf-f"><span>Email</span><div class="bf-w"><input id="bfEmail" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="bfEmailE" /></div></label><p class="bf-e" id="bfEmailE" role="alert"></p></div>
         </div>
         <button type="button" class="bf-fix" id="bfFix" hidden></button>
@@ -67,6 +70,7 @@ const WHENS = [['soon', 'This month'], ['months', 'In one to three months'], ['o
         <p class="sr" id="bfSay" role="status"></p>
         <div class="bf-n">
           <button type="submit" class="btn solid" id="bfSend">Send it</button>
+          <span class="bf-h">Press any underlined answer to change it.</span>
           <span class="bf-alt" id="bfAlt" hidden><a class="btn" id="bfMail" href={`mailto:${EMAIL}`} target="_blank" rel="noopener">Email it instead</a><button type="button" class="btn" id="bfCopy">Copy the brief</button><small>My address is {EMAIL}</small></span>
         </div>
       </section>

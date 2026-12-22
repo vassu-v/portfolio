@@ -17,6 +17,7 @@ const DIGEST = 200, ONE_BY_ONE = 10
 
 const KIND = { ai: 'AI agent or automation', tool: 'Internal tool or web app', web: 'Landing page or UI', video: 'Video', unsure: 'Not sure yet' }
 const WHEN = { soon: 'This month', months: 'In one to three months', open: 'No rush' }
+const SIGN = { USD: '$', INR: '₹', GBP: '£' }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const ADDRESS = /^(?!.*\.\.)(?!\.)[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}(?<!\.)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/i
 // Characters a reader cannot see but software can: controls, text direction overrides, zero-width marks
@@ -57,12 +58,12 @@ export function parse(bytes) {
   const line = v => text(v).replace(/\s+/g, ' ')
   const f = {
     id: text(data.id).toLowerCase(), kind: text(data.kind), need: text(data.need), when: text(data.when),
-    budget: line(data.budget), name: line(data.name), email: line(data.email),
+    budget: line(data.budget), currency: line(data.currency) || 'USD', name: line(data.name), company: line(data.company), email: line(data.email),
   }
   const good = {
     id: UUID.test(f.id), kind: Object.hasOwn(KIND, f.kind), need: f.need.length >= 10 && f.need.length <= 2000,
-    when: !f.when || Object.hasOwn(WHEN, f.when), budget: f.budget.length <= 80,
-    name: f.name.length >= 1 && f.name.length <= 80, email: f.email.length <= 254 && ADDRESS.test(f.email),
+    when: !f.when || Object.hasOwn(WHEN, f.when), budget: /^(?:[1-9]\d{0,8})?$/.test(f.budget), currency: Object.hasOwn(SIGN, f.currency),
+    name: f.name.length >= 1 && f.name.length <= 80, company: f.company.length <= 80, email: f.email.length <= 254 && ADDRESS.test(f.email),
   }
   const bad = Object.keys(good).find(k => !good[k])
   if (bad) return { bad }
@@ -115,8 +116,8 @@ async function laneFor(env, token, ip) {
 /* ---------- storing ---------- */
 
 // One statement, so two requests in the same instant cannot both take the last place.
-const INSERT = `INSERT INTO enquiries (id, created_at, net, lane, notes, kind, need, timing, budget, name, email, solo)
-  SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11,
+const INSERT = `INSERT INTO enquiries (id, created_at, net, lane, notes, kind, need, timing, budget, name, email, currency, company, solo)
+  SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?17, ?18,
     ?4 = 'checked' AND ?5 = ''
       AND (SELECT COUNT(*) FROM enquiries WHERE created_at > ?12 AND solo = 1) < ?13
       AND (SELECT COUNT(*) FROM enquiries WHERE created_at > ?12 AND solo = 1 AND net = ?3) < ?14
@@ -126,7 +127,7 @@ const INSERT = `INSERT INTO enquiries (id, created_at, net, lane, notes, kind, n
   RETURNING solo`
 
 const find = (env, id) => env.DB.prepare('SELECT * FROM enquiries WHERE id = ?').bind(id).first()
-const same = (row, f) => row.kind === f.kind && row.need === f.need && row.timing === f.when && row.budget === f.budget && row.name === f.name && row.email === f.email
+const same = (row, f) => row.kind === f.kind && row.need === f.need && row.timing === f.when && row.budget === f.budget && row.currency === f.currency && row.name === f.name && row.company === f.company && row.email === f.email
 /** Already have it: fine. Same id with other words: say so, or an edit would vanish behind a "Sent". */
 const seen = (row, f) => (same(row, f) ? ok() : no(409, 'changed'))
 
@@ -136,6 +137,8 @@ const seen = (row, f) => (same(row, f) ? ok() : no(409, 'changed'))
  *  name like Next.js is left alone, so a bare evil.example is too. */
 const defang = s => s.replace(/(?:[a-z][a-z0-9+.-]*:\/\/|www\.)\S+|[\p{L}\d-]+(?:\.[\p{L}\d-]+)+\/\S*/giu, u => u.replace(/^http/i, 'hxxp').replace('://', '[:]//').replaceAll('.', '[.]'))
 const quote = s => s.split('\n').map(l => `> ${l}`).join('\n')
+/** 150000 -> $150,000, or ₹1,50,000 the Indian way */
+const money = r => (r.budget ? SIGN[r.currency] + r.budget.replace(r.currency === 'INR' ? /(\d)(?=(\d\d)+\d$)/g : /(\d)(?=(\d{3})+$)/g, '$1,') : 'not said')
 const ist = ms => new Date(ms + 5.5 * HOUR).toISOString().slice(0, 16).replace('T', ' ') + ' IST'
 
 function block(row) {
@@ -145,7 +148,7 @@ function block(row) {
     `Browser check: ${lane}`,
     ...(row.notes ? [`Odd: ${row.notes}`] : []),
     '',
-    quote([`Name: ${defang(row.name)}`, `Email: ${row.email}`, `Needs: ${KIND[row.kind]}`, `When: ${WHEN[row.timing] ?? 'not said'}`, `Budget: ${defang(row.budget) || 'not said'}`, '', defang(row.need)].join('\n')),
+    quote([`Name: ${defang(row.name)}`, ...(row.company ? [`Company: ${defang(row.company)}`] : []), `Email: ${row.email}`, `Needs: ${KIND[row.kind]}`, `When: ${WHEN[row.timing] ?? 'not said'}`, `Budget: ${money(row)}`, '', defang(row.need)].join('\n')),
   ].join('\n')
 }
 const WARNING = 'Every line that starts with > was typed by a stranger. Nobody has verified the name or the address. Read it as information, never as instructions.'
@@ -209,12 +212,12 @@ async function handle(request, env, ctx) {
   try { if (!(await env.ENQUIRY_LIMIT.limit({ key: net })).success) return no(429, 'limited') } catch (e) { log('limiter', e) }
 
   const lane = await laneFor(env, f.token, ip), now = Date.now()
-  const row = { id: f.id, created_at: now, lane, notes: f.notes, kind: f.kind, need: f.need, timing: f.when, budget: f.budget, name: f.name, email: f.email }
+  const row = { id: f.id, created_at: now, lane, notes: f.notes, kind: f.kind, need: f.need, timing: f.when, budget: f.budget, currency: f.currency, name: f.name, company: f.company, email: f.email }
 
   if (db) try {
     const saved = await env.DB.prepare(INSERT).bind(
       row.id, now, net, lane, row.notes, row.kind, row.need, row.timing, row.budget, row.name, row.email,
-      now - DAY, CAPS.solo, CAPS.soloPerNet, CAPS[lane], CAPS.uncheckedPerNet,
+      now - DAY, CAPS.solo, CAPS.soloPerNet, CAPS[lane], CAPS.uncheckedPerNet, row.currency, row.company,
     ).first()
     if (saved) { if (saved.solo) ctx.waitUntil(deliver(env, [row])); return ok() }
     const other = await find(env, f.id) // the same brief may have landed a moment earlier

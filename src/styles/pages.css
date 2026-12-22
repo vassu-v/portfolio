@@ -328,6 +328,7 @@ a.chip:hover,button.chip:hover{color:var(--green);border-color:var(--green)}
 .status.paused:before{background:var(--text3);border-color:var(--text3)}
 .status.personal:before{border-radius:2px}
 .hire{margin-top:80px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 22px 22px 24px;border-radius:16px;border:1px solid var(--line2);background:var(--glass);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.hire-go{display:flex;flex-wrap:wrap;gap:10px}
 .hire b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .hire p{font-size:15px;color:var(--text2)}
 .post .hire{margin-top:56px}
@@ -420,6 +421,7 @@ a.chip:hover,button.chip:hover{color:var(--green);border-color:var(--green)}
   .facts{gap:12px 26px}
   .extnote,.hire{padding:16px}
   .extnote .btn,.hire .btn{width:100%;justify-content:center}
+  .hire-go{width:100%}
   .more{margin-top:64px}
 }
 @media (hover:none){

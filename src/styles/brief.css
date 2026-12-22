@@ -46,9 +46,22 @@ body[data-page="brief"] main{min-height:100dvh}
 .bf textarea::placeholder{color:var(--text3);opacity:1}
 [data-theme="light"] .bf textarea::placeholder{color:#666}
 .bf-f{display:block;margin-top:34px;max-width:420px}
-.bf-f>span{display:block;font-size:16px;color:var(--text2)}
+.bf-f>span,.bf-f>label{display:block;font-size:16px;color:var(--text2)}
+/* the currency: a sign you can press, with the real dropdown lying invisibly on top of it */
+.bf-m{display:flex;align-items:center;gap:14px}
+.bf-cur{position:relative;flex:none;display:flex;align-items:center;gap:5px;padding:4px 10px 4px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);transition:border-color .2s}
+.bf-cur b{min-width:.7em;font-size:clamp(20px,2.1vw,26px);font-weight:500;line-height:1.35;text-align:center}
+.bf-cur svg{width:16px;height:16px;fill:none;stroke:var(--text2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bf-cur select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.bf-cur select option{background:var(--bg2);color:var(--text)}
+.bf-cur:focus-within{border-color:var(--green)}
+@media (hover:hover){.bf-cur:hover{border-color:var(--text)}}
+.bf-m input{font-variant-numeric:tabular-nums}
+.bf-m input::placeholder{color:var(--text3)}
+[data-theme="light"] .bf-m input::placeholder{color:#666}
 .bf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;max-width:760px}
 .bf-2 .bf-f{max-width:none}
+.bf-2>:last-child{grid-column:1/-1}
 .bf-left{margin-top:8px;font-size:14px;color:var(--text2)}
 .bf-e{font-size:16px;color:#ff7b72}
 .bf-e:not(:empty){margin-top:10px}
@@ -58,6 +71,13 @@ body[data-page="brief"] main{min-height:100dvh}
 .bf-n{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:36px}
 .bf-n .btn{padding:13px 22px;font-size:16.5px}
 .bf-n .btn[aria-disabled="true"]{opacity:.6}
+.bf-h{font-size:17px;color:var(--text2)}
+p.bf-h{margin-top:18px}
+[data-step="0"] .bf-o{margin-top:26px}
+[data-step="3"] .bf-2 .bf-f{margin-top:26px}
+.bf-key{margin-left:4px;font-size:14px;color:var(--text2)}
+.bf-key kbd{display:inline-block;padding:3px 8px;border:1px solid var(--line2);border-radius:7px;background:var(--bg);font:500 13px/1.4 var(--sans)}
+@media (hover:none){.bf-key{display:none}}
 .bf-back{padding:12px 6px;font-size:16px;color:var(--text2);transition:color .2s}
 .bf-back:hover{color:var(--text)}
 .bf-alt{display:contents}

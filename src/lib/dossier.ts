@@ -64,7 +64,8 @@ export const BRAND = {
 /** Every route on the site and what it is. */
 export const STRUCTURE: [path: string, what: string][] = [
   ['/', 'Home: hero, Experience (git-graph of roles), Work (selected pieces from /hire/), Projects (featured projects), About, Writing (newest posts with a reading panel), Highlights, contact. A "machine" toggle (or the m key) shows the same site as text.'],
-  ['/hire/', 'Hire me: three services (AI agents and automations, internal tools and web apps, landing pages and UI), selected work with outcomes, how a project runs, questions, and the one action: book a call.'],
+  ['/hire/', 'Hire me: three services (AI agents and automations, internal tools and web apps, landing pages and UI), selected work with outcomes, how a project runs, questions, and how to start: a call or a brief.'],
+  ['/hire/brief/', 'Send a project brief: what is needed, a description, when and an optional budget, name and email. An assistant may fill it in for someone, once per project.'],
   ['/projects/', 'All projects: featured case studies and side projects, filterable by stack.'],
   ['/projects/<slug>/', 'One case study: the question, links, facts, the write-up, screenshots, related writing.'],
   ['/blog/', 'All writing, grouped by year, with search, categories and topics.'],

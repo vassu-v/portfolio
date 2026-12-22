@@ -21,6 +21,7 @@ export function machineLines(d: Dossier, site: string): string[] {
     k('status', `<span class="g">● ${e(String(p.status))}</span>`),
     k('email', `<a href="#" data-copy data-cur="click to copy">${e(String(p.email))}</a>  ${c('(click to copy)')}`),
     k('hire', a('/hire/', 'services, selected work, how a project runs', 'hire')),
+    k('brief', a('/hire/brief/', 'four questions, no call needed', 'write')),
     k('call', a(String(p.bookACall), 'cal.com/shoryavardhaan', 'book')),
     ...(p.profiles as string[]).map((u, i) => k(i ? '' : 'profiles', a(u, u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')))), '',
     h('## about'), e(d.hero), '', ...d.about.flatMap(t => [e(t), '']),
