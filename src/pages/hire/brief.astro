@@ -1,0 +1,89 @@
+---
+// /hire/brief/: a project brief that writes itself as a letter. One question at a time; each answer
+// flies into its place in the letter above, and any answered part can be clicked to change it.
+// Behaviour: lib/pages/brief.ts. Server: worker/enquiry.js (docs/ENQUIRY.md).
+import Page from '../../layouts/Page.astro'
+import '../../styles/brief.css'
+import { EMAIL, TURNSTILE_SITEKEY } from '../../data/site'
+import { FULL_NAME } from '../../lib/seo'
+
+const sitekey: string = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || TURNSTILE_SITEKEY
+const KINDS = [['ai', 'An AI agent or automation'], ['tool', 'An internal tool or web app'], ['web', 'A landing page or UI'], ['video', 'A video'], ['unsure', 'Not sure yet']]
+const WHENS = [['soon', 'This month'], ['months', 'In one to three months'], ['open', 'No rush']]
+---
+<Page title={`Send a brief · ${FULL_NAME}`} description="Four short questions about your project. No call needed: I'll read it and reply by email." path="/hire/brief/" page="brief">
+  <meta slot="head" name="robots" content="noindex, follow">
+  {sitekey ? (
+  <form class="wrap bf" id="brief" data-key={sitekey} novalidate>
+    <div class="bf-bar" id="bfBar" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><i></i></div>
+
+    <div class="bf-l" id="letter" role="group" aria-label="Your brief so far">
+      <p>Hi Shorya,</p>
+      <p data-line="0" hidden><span></span><button type="button" data-edit="0" data-cur="change"></button><span></span></p>
+      <p data-line="1" hidden><span></span><button type="button" data-edit="1" data-cur="change"></button></p>
+      <p data-line="2" hidden><span></span><button type="button" data-edit="2" data-cur="change"></button><span></span></p>
+      <p data-line="3" hidden>Write back to <button type="button" data-edit="3" data-cur="change" id="outMail"></button>.</p>
+      <p class="bf-sign" id="outName" hidden></p>
+    </div>
+
+    <div class="bf-q">
+      <section data-step="0">
+        <h1 tabindex="-1">What do you need built?</h1>
+        <div class="bf-o">{KINDS.map(([k, l]) => <button type="button" data-kind={k} aria-pressed="false" data-cur="pick">{l}</button>)}</div>
+        <div class="bf-n"><a class="bf-back" href="/hire/" data-cur="back">Back to the work</a></div>
+      </section>
+
+      <section data-step="1" hidden>
+        <h1 tabindex="-1" id="bfAsk">What should it do?</h1>
+        <div class="bf-w"><textarea id="bfNeed" name="need" rows="1" maxlength="2000" aria-labelledby="bfAsk" aria-describedby="bfNeedE"></textarea></div>
+        <p class="bf-left" id="bfLeft"></p>
+        <p class="bf-e" id="bfNeedE" role="alert"></p>
+        <div class="bf-n"><button type="submit" class="btn solid">Continue</button><button type="button" class="bf-back" data-back>Back</button></div>
+      </section>
+
+      <section data-step="2" hidden>
+        <h1 tabindex="-1">When do you need it?</h1>
+        <div class="bf-o">{WHENS.map(([k, l]) => <button type="button" data-when={k} aria-pressed="false" data-cur="pick">{l}</button>)}</div>
+        <label class="bf-f"><span>Budget, if you have one in mind</span><div class="bf-w"><input id="bfBudget" name="budget" type="text" maxlength="80" autocomplete="off" /></div></label>
+        <div class="bf-n"><button type="submit" class="btn solid" id="bfWhenGo">Skip</button><button type="button" class="bf-back" data-back>Back</button></div>
+      </section>
+
+      <section data-step="3" hidden>
+        <h1 tabindex="-1">Where should I reply?</h1>
+        <div class="bf-2">
+          <div><label class="bf-f"><span>Your name</span><div class="bf-w"><input id="bfName" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="bfNameE" /></div></label><p class="bf-e" id="bfNameE" role="alert"></p></div>
+          <div><label class="bf-f"><span>Email</span><div class="bf-w"><input id="bfEmail" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="bfEmailE" /></div></label><p class="bf-e" id="bfEmailE" role="alert"></p></div>
+        </div>
+        <button type="button" class="bf-fix" id="bfFix" hidden></button>
+        {/* people never see this one; form-filling bots do */}
+        <div class="bf-trap" aria-hidden="true"><label>Leave this empty<input id="bfWebsite" name="website_url_2" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="bf-n"><button type="submit" class="btn solid">Continue</button><button type="button" class="bf-back" data-back>Back</button></div>
+      </section>
+
+      <section data-step="4" hidden>
+        <h1 tabindex="-1">Ready to send?</h1>
+        <div class="bf-ts" id="bfTs"></div>
+        <p class="bf-e" id="bfSendE" role="alert"></p>
+        <p class="sr" id="bfSay" role="status"></p>
+        <div class="bf-n">
+          <button type="submit" class="btn solid" id="bfSend">Send it</button>
+          <span class="bf-alt" id="bfAlt" hidden><a class="btn" id="bfMail" href={`mailto:${EMAIL}`} target="_blank" rel="noopener">Email it instead</a><button type="button" class="btn" id="bfCopy">Copy the brief</button><small>My address is {EMAIL}</small></span>
+        </div>
+      </section>
+
+      <section data-step="5" hidden>
+        <h1 tabindex="-1">Sent.</h1>
+        <p class="bf-s" id="bfSent"></p>
+        <div class="bf-n"><a class="btn solid" href="/hire/" data-cur="back">Back to the work</a></div>
+      </section>
+    </div>
+    <noscript><p class="bf-s">This form needs JavaScript. Or just write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p></noscript>
+  </form>
+  ) : (
+  <div class="wrap bf"><h1>Write to me</h1><p class="bf-s">The form isn't open yet. Send a line to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I'll reply by email.</p></div>
+  )}
+  <script>
+    import { initBrief } from '../../lib/pages/brief'
+    initBrief()
+  </script>
+</Page>

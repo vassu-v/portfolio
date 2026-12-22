@@ -26,7 +26,7 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'Geist Mono', cssVariable: '--font-geist-mono', weights: ['400 500'], styles: ['normal'], subsets: ['latin'], fallbacks: ['ui-monospace', 'monospace'] },
   ],
   integrations: [contentMedia(), sitemap({
-    filter: page => !THIN_TAGS.has(new URL(page).pathname),
+    filter: page => !THIN_TAGS.has(new URL(page).pathname) && !page.endsWith('/hire/brief/'),
     // real per-page dates (post dates, git history), never the build time
     serialize: item => { const d = LASTMOD.get(new URL(item.url).pathname); return d ? { ...item, lastmod: d } : item },
   }), githubCache()],

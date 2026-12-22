@@ -123,4 +123,4 @@ It's at 64 tests now. I've broken the code 38 different ways, and the tests catc
 - Survive someone with money and a grudge. Three hundred solved bot checks fill the day. My email address is still on the page.
 - Promise it's secure. The reviewers were AI too, and nobody human has attacked it yet.
 
-If you'd like to be the first, be gentle and [tell me what you find](mailto:hello@shoryavardhaan.com). If you'd rather just use it, it's on the [hire page](/hire/). It asks four questions.
+If you'd like to be the first, be gentle and [tell me what you find](mailto:hello@shoryavardhaan.com). If you'd rather just use it, it's [here](/hire/brief/). It asks four questions.

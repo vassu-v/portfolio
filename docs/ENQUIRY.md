@@ -1,6 +1,6 @@
-# The project brief on /hire/
+# The project brief, /hire/brief/
 
-Page: `src/components/hire/Enquiry.astro`, `src/lib/pages/enquiry.ts`. Server: `worker/enquiry.js`. Tests: `node --test worker/enquiry.test.mjs`.
+Page: `src/pages/hire/brief.astro`, `src/lib/pages/brief.ts`. Server: `worker/enquiry.js`. Tests: `node --test worker/enquiry.test.mjs`.
 
 ## The rules it is built on
 

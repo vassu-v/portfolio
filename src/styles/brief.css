@@ -1,0 +1,83 @@
+/* /hire/brief/ (pages/hire/brief.astro): a letter that writes itself. No boxes: the letter, the question
+   and the fields all sit straight on the grid. */
+body[data-page="brief"] main{min-height:100dvh}
+.bf{position:relative;padding-top:clamp(76px,11vh,132px);padding-bottom:96px}
+.bf [hidden]{display:none!important}
+.bf-bar{position:fixed;left:0;right:0;top:0;z-index:60;height:3px;pointer-events:none}
+.bf-bar i{display:block;height:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease)}
+
+/* the letter */
+.bf-l{max-width:760px;font-size:clamp(19px,2vw,24px);line-height:1.45;letter-spacing:-.02em;color:var(--text2)}
+.bf-l p+p{margin-top:.25em}
+.bf-l button{display:inline;padding:0;text-align:left;letter-spacing:inherit;line-height:inherit;color:var(--text);overflow-wrap:anywhere;white-space:pre-line;
+  background:linear-gradient(var(--green),var(--green)) 0 100%/100% 2px no-repeat;transition:background-size .5s var(--ease-out)}
+.bf-l button.wet{background-size:0 2px;color:transparent;transition:none}
+@media (hover:hover){.bf-l button:hover{color:var(--green)}}
+.bf-l .on button{color:var(--green)}
+.bf-l [data-line="1"] button{background:none}
+/* while there are questions left, a long description shows its first lines */
+.bf:not([data-at="4"]) .bf-l [data-line="1"] button{max-height:4.35em;overflow:hidden;vertical-align:top;-webkit-mask:linear-gradient(#000 3em,transparent 4.35em);mask:linear-gradient(#000 3em,transparent 4.35em)}
+.bf-sign{color:var(--text);font-weight:500}
+.bf[data-at="4"] .bf-l{color:var(--text2)}
+.bf-fly{position:absolute;left:0;top:0;z-index:70;pointer-events:none;white-space:nowrap;letter-spacing:-.02em;line-height:1.5;color:var(--text);transform-origin:0 0;will-change:transform}
+.bf-fly i{position:absolute;inset:-.34em -.8em;z-index:-1;border-radius:99px;background:var(--green)}
+
+/* the question */
+.bf-q{position:relative;margin-top:clamp(28px,5vh,52px)}
+.bf-q section{max-width:900px}
+.bf-q section.out{position:fixed;pointer-events:none}
+.bf h1{max-width:14em;font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:-.055em;line-height:1.02;text-wrap:balance;outline:none}
+.bf h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .05em .16em 0;margin:-.06em -.05em -.16em 0}
+.bf h1 .m>span{display:inline-block}
+.bf-o{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.bf-o button{padding:15px 22px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:17px;font-weight:500;letter-spacing:-.015em;transition:border-color .2s,background .2s,color .2s}
+@media (hover:hover){.bf-o button:hover{border-color:var(--text)}}
+.bf-o button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+
+/* fields: just a line to write on, which draws itself in and turns green while you're on it */
+.bf-w{position:relative}
+.bf-w::before,.bf-w::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--text3);transform-origin:0 50%}
+.bf-w::after{background:var(--green);transform:scaleX(0);transition:transform .6s var(--ease-out)}
+.bf-w:focus-within::after{transform:none}
+.bf-w:has([aria-invalid="true"])::after{background:#e5534b;transform:none}
+.bf textarea,.bf-f input{display:block;width:100%;padding:10px 0 12px;border:0;border-radius:0;background:none;color:var(--text);caret-color:var(--green);font:inherit;font-size:clamp(20px,2.1vw,26px);line-height:1.45;letter-spacing:-.02em;outline:none}
+.bf textarea{margin-top:22px;max-width:760px;min-height:0;max-height:42dvh;resize:none;field-sizing:content}
+.bf-w:has(textarea){max-width:760px}
+.bf textarea::placeholder{color:var(--text3);opacity:1}
+[data-theme="light"] .bf textarea::placeholder{color:#666}
+.bf-f{display:block;margin-top:34px;max-width:420px}
+.bf-f>span{display:block;font-size:16px;color:var(--text2)}
+.bf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;max-width:760px}
+.bf-2 .bf-f{max-width:none}
+.bf-left{margin-top:8px;font-size:14px;color:var(--text2)}
+.bf-e{font-size:16px;color:#ff7b72}
+.bf-e:not(:empty){margin-top:10px}
+[data-theme="light"] .bf-e{color:#b3261e}
+.bf-fix{margin-top:12px;font-size:16px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.bf-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bf-n{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:36px}
+.bf-n .btn{padding:13px 22px;font-size:16.5px}
+.bf-n .btn[aria-disabled="true"]{opacity:.6}
+.bf-back{padding:12px 6px;font-size:16px;color:var(--text2);transition:color .2s}
+.bf-back:hover{color:var(--text)}
+.bf-alt{display:contents}
+.bf-alt small{flex-basis:100%;margin-top:4px;font-size:16px;color:var(--text2);user-select:all}
+.bf-ts:not(:empty){margin-top:20px;max-width:360px;min-height:65px}
+.bf [data-step="4"] h1{font-size:clamp(34px,4.2vw,50px)}
+.bf [data-step="4"] .bf-n{margin-top:20px}
+.bf[data-at="4"] .bf-q{margin-top:28px}
+.bf-s{margin-top:18px;max-width:34em;font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--text2);overflow-wrap:anywhere}
+.bf-s a{color:var(--text);text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}
+.bf [data-step="5"] h1{font-size:clamp(72px,16vw,200px);line-height:.9}
+.bf[data-at="5"] .bf-q{margin-top:0}
+
+@media (max-width:600px){
+  .bf{padding-top:104px;padding-bottom:72px}
+  .bf-o{flex-direction:column;align-items:stretch;gap:8px;margin-top:28px}
+  .bf-o button{padding:16px 20px;text-align:left}
+  .bf-2{grid-template-columns:minmax(0,1fr)}
+  .bf-f{margin-top:26px;max-width:none}
+  .bf-n{margin-top:30px}
+  .bf-n .btn{flex:1 1 auto;justify-content:center;min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){.bf-bar i,.bf-w::after,.bf-l button{transition:none}}

@@ -1,4 +1,4 @@
--- Project briefs from /hire/ (worker/enquiry.js). Applied once by hand; see docs/ENQUIRY.md.
+-- Project briefs from /hire/brief/ (worker/enquiry.js). Applied once by hand; see docs/ENQUIRY.md.
 CREATE TABLE IF NOT EXISTS enquiries (
   id TEXT PRIMARY KEY,           -- made by the browser, one per brief
   created_at INTEGER NOT NULL,

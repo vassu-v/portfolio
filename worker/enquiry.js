@@ -1,4 +1,4 @@
-// POST /api/enquiry: the project brief from /hire/. The design is explained in docs/ENQUIRY.md.
+// POST /api/enquiry: the project brief from /hire/brief/. The design is explained in docs/ENQUIRY.md.
 //   1. Save first, email second. "Sent" on the page means this exact text is stored.
 //   2. Suspicion picks the lane (own email now, or an hourly digest). Only a full lane is a no.
 //   3. Nothing is given up on: an unsent brief is tried every hour until an email with it is accepted.

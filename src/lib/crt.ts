@@ -7,6 +7,11 @@
 // Both pause while the tab is hidden and redraw when the theme changes.
 import { clamp } from './motion'
 
+/* A wave through the grid of the "field" pages: a ring of lit squares running out from (x, y). */
+const waves: { x: number; y: number; at: number; power: number }[] = []
+let wake: (() => void) | null = null
+export const wave = (x: number, y: number, power = 1): void => { waves.push({ x, y, at: performance.now(), power }); wake?.() }
+
 const seedField = () => new Float32Array(4096).map(() => Math.random())
 
 export function initGridCrt(reduce: boolean): void {
@@ -72,9 +77,13 @@ export function initFieldCrt(reduce: boolean): void {
   const fade = () => (soft ? clamp(1 - scrollY / (innerHeight * .75), .0, 1) : 1)
   // ~20 fps on a timer (see initGridCrt), ~8 on phones, where a full-screen canvas costs the most and there
   // is no pointer to follow; hidden tabs just skip the draw
-  const next = () => setTimeout(() => requestAnimationFrame(frame), innerWidth < 600 ? 125 : 50)
+  // while a wave runs it draws every frame
+  let timer = 0
+  const next = () => { if (waves.length) requestAnimationFrame(frame); else timer = window.setTimeout(() => { timer = 0; requestAnimationFrame(frame) }, innerWidth < 600 ? 125 : 50) }
+  wake = () => { if (timer) { clearTimeout(timer); timer = 0; requestAnimationFrame(frame) } }
   function frame(now: number) {
     next()
+    while (waves[0] && now - waves[0].at > 1500) waves.shift()
     if (!vis || (reduce && drawn)) return
     const k = fade(); cv!.style.opacity = soft ? String(k * (d.dataset.theme === 'light' ? .55 : .9)) : ''
     if (soft && k <= .01) { if (drawn) { cx!.clearRect(0, 0, W, H); drawn = false } return }
@@ -89,8 +98,15 @@ export function initFieldCrt(reduce: boolean): void {
       const px = x * CELL + CELL / 2, py = y * CELL + CELL / 2, dd = Math.hypot(px - cmx, py - cmy)
       if (dd < 160) f += (1 - dd / 160) * .35
       f *= .82 + .18 * Math.sin(t * 3 + seed[(x * 31 + y * 17) & 4095]! * 20)
-      if (f < .05) continue
-      cx!.fillStyle = `rgba(${g},${Math.min(maxA, f * maxA * 1.4)})`; cx!.fillRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4)
+      let hit = 0
+      for (const w of waves) {
+        const age = (now - w.at) / 1500; if (age < 0) continue
+        const r = (1 - Math.pow(1 - age, 2)) * 1100, off = (Math.hypot(px - w.x, py - w.y) - r) / 80
+        if (off > -2.2 && off < 1) hit += w.power * (off > 0 ? 1 - off : 1 + off / 2.2) * Math.pow(1 - age, 1.6)
+      }
+      if (f < .05 && hit < .03) continue
+      cx!.fillStyle = `rgba(${g},${Math.min(.8, Math.min(maxA, Math.max(0, f) * maxA * 1.4) + hit * .6)})`
+      const grow = Math.min(2, hit * 3); cx!.fillRect(x * CELL + 2 - grow, y * CELL + 2 - grow, CELL - 4 + grow * 2, CELL - 4 + grow * 2)
     }
   }
   // decoration waits its turn: the first draw comes once the page has loaded and gone quiet

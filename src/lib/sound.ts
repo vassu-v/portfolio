@@ -7,11 +7,15 @@
 //   tick    a button press          toggle  the theme switch (higher going light, lower going dark)
 //   open    a menu/panel opening    close   the same, closing
 //   whoosh  leaving for another page          chime   the email copied
+// The project brief (/hire/brief/) has its own set, a little louder and with a small room around it. Its four
+// landing notes spell D F# A C#, and "sent" resolves them:
+//   pop  a choice appearing   pick  choosing   key  typing   fly  an answer in the air   land  it arriving
+//   back  a step back         no    something is missing        send  the letter leaving  sent  it's there
 import { STORAGE } from '../data/site'
 
-type Cue = 'tick' | 'toggle' | 'open' | 'close' | 'whoosh' | 'chime'
-let ctx: AudioContext | null = null, out: GainNode | null = null, noise: AudioBuffer | null = null
-let on = false, lastTick = 0
+export type Cue = 'tick' | 'toggle' | 'open' | 'close' | 'whoosh' | 'chime' | 'pop' | 'pick' | 'key' | 'fly' | 'land' | 'back' | 'no' | 'send' | 'sent'
+let ctx: AudioContext | null = null, out: GainNode | null = null, noise: AudioBuffer | null = null, room: GainNode | null = null
+let on = false, lastTick = 0, lastKey = 0
 
 const KEY = STORAGE.sound
 const jitter = (f: number, amt = .04) => f * (1 + (Math.random() * 2 - 1) * amt)
@@ -28,6 +32,17 @@ function audio(): AudioContext | null {
   noise = ctx.createBuffer(1, ctx.sampleRate * .5, ctx.sampleRate)
   const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
   return ctx
+}
+
+/** a small bright room: 1.4 s of decaying noise, made once, the first time a cue asks for it */
+function space(c: AudioContext): GainNode {
+  if (room) return room
+  const len = Math.round(c.sampleRate * 1.4), ir = c.createBuffer(2, len, c.sampleRate)
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2) }
+  const conv = c.createConvolver(); conv.buffer = ir
+  room = c.createGain(); room.gain.value = .5
+  room.connect(conv).connect(out!)
+  return room
 }
 
 /** gain envelope: silent -> peak in `a` s -> exponential fall over `r` s */
@@ -47,6 +62,14 @@ function tone(c: AudioContext, t: number, freq: number, dur: number, g: GainNode
   const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t)
   o.connect(g); o.start(t); o.stop(t + dur + .02)
 }
+
+/** a struck wooden bar with a soft body: the fundamental, a quick bright partial and the room */
+function bar(c: AudioContext, t: number, f: number, peak: number, len: number): void {
+  const g = env(c, t, peak, .004, len); g.connect(space(c)); tone(c, t, f, len, g)
+  tone(c, t, f * 3.93, .09, env(c, t, peak * .3, .002, .09))
+  tone(c, t, f / 2, len * .7, env(c, t, peak * .35, .006, len * .7), 'triangle')
+}
+const CHORD = [293.66, 369.99, 440, 554.37] // D F# A C#
 
 const CUES: Record<Cue, (c: AudioContext, t: number, arg?: number) => void> = {
   // a soft key: a narrow click of noise on top of a short, damped knock
@@ -73,6 +96,45 @@ const CUES: Record<Cue, (c: AudioContext, t: number, arg?: number) => void> = {
     tone(c, t, f * 2.76, .3, env(c, t, .04, .004, .3))
     tone(c, t + .07, f * 1.5, .6, env(c, t + .07, .12, .006, .6))
   },
+  // a cork: the pitch falls fast, each choice a step higher than the last
+  pop: (c, t, i = 0) => {
+    const f = [587.33, 659.25, 739.99, 880, 987.77][i % 5]!, o = c.createOscillator(), g = env(c, t, .95, .003, .11)
+    o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .035)
+    o.connect(g); o.start(t); o.stop(t + .13); g.connect(space(c))
+  },
+  // a firm press with some wood in it
+  pick: (c, t) => {
+    burst(c, t, .035, 'bandpass', jitter(2400), 1200, 1.2, env(c, t, 1.1, .001, .035))
+    const o = c.createOscillator(), g = env(c, t, .7, .002, .13); o.type = 'triangle'
+    o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(165, t + .09); o.connect(g); o.start(t); o.stop(t + .16)
+  },
+  // a quiet keyboard; deleting sounds lower
+  key: (c, t, del = 0) => {
+    burst(c, t, .018, 'bandpass', jitter(del ? 1500 : 2900, .16), del ? 900 : 1900, 1.8, env(c, t, 1, .001, .022))
+    tone(c, t, jitter(del ? 150 : 210, .1), .03, env(c, t, .36, .002, .035), 'triangle')
+  },
+  // air moving past, and across, in the direction the answer flies
+  fly: (c, t, dx = 0) => {
+    const pan = c.createStereoPanner(), g = c.createGain()
+    pan.pan.setValueAtTime(Math.max(-1, Math.min(1, -dx)), t); pan.pan.linearRampToValueAtTime(Math.max(-1, Math.min(1, dx)), t + .6)
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.62, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + .62)
+    g.connect(pan).connect(out!); g.connect(space(c))
+    burst(c, t, .62, 'bandpass', 380, 2600, 1.1, g)
+  },
+  land: (c, t, i = 0) => { tone(c, t, 92, .12, env(c, t, .7, .003, .12)); bar(c, t, CHORD[i % 4]!, .62, .75) },
+  back: (c, t) => { burst(c, t, .2, 'bandpass', 1900, 420, 1, env(c, t, .5, .02, .18)); tone(c, t + .05, 246.94, .12, env(c, t + .05, .28, .004, .12), 'triangle') },
+  no: (c, t) => { tone(c, t, 220, .12, env(c, t, .5, .004, .12), 'triangle'); tone(c, t + .12, 174.61, .2, env(c, t + .12, .5, .004, .2), 'triangle') },
+  // the letter goes: a breath, then a long rise
+  send: (c, t) => {
+    const g = env(c, t, .95, .5, .5); g.connect(space(c))
+    burst(c, t, 1, 'bandpass', 260, 4200, .8, g)
+    const o = c.createOscillator(), h = env(c, t, .2, .45, .4); o.frequency.setValueAtTime(146.83, t); o.frequency.exponentialRampToValueAtTime(587.33, t + .85); o.connect(h); o.start(t); o.stop(t + .95)
+  },
+  // the four notes again, quickly, and home
+  sent: (c, t) => {
+    ;[293.66, 369.99, 440, 554.37, 587.33, 739.99].forEach((f, i) => bar(c, t + i * .075, f, i > 3 ? .6 : .48, 1.1))
+    tone(c, t + .38, 146.83, 1.2, env(c, t + .38, .5, .01, 1.2), 'triangle')
+  },
 }
 
 export function play(cue: Cue, arg?: number): void {
@@ -81,6 +143,7 @@ export function play(cue: Cue, arg?: number): void {
   if (c.state === 'suspended') void c.resume()
   const now = performance.now()
   if (cue === 'tick') { if (now - lastTick < 60) return; lastTick = now }
+  if (cue === 'key') { if (now - lastKey < 34) return; lastKey = now }
   CUES[cue](c, c.currentTime + .005, arg)
 }
 
