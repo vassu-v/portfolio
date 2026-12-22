@@ -40,3 +40,6 @@ content/.banned
 
 # wrangler local dev state
 .wrangler/
+
+# local Worker secrets
+.dev.vars

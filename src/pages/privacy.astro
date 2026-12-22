@@ -13,6 +13,8 @@ import { AUTHOR, EMAIL } from '../data/site'
       <p><a href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Clarity</a> records how visitors move through the site: clicks, scrolling and pointer movement. It turns that into heatmaps and session recordings. It only starts once you first scroll, move the pointer, tap or press a key, and it masks sensitive text by default. It sets cookies to tell visits apart. Microsoft's own privacy statement covers how Clarity handles the data.</p>
       <h2>Cloudflare Web Analytics</h2>
       <p>The site is hosted on Cloudflare, which counts page views and load times with <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Web Analytics</a>. It doesn't use cookies.</p>
+      <h2>The project brief</h2>
+      <p>If you send a brief from the hire page, I get your name, your email and what you wrote, by email. A copy is kept in a database on Cloudflare in case the email fails, and is deleted 90 days after it reached me. To stop spam, <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a> checks that you're not a bot, and a scrambled version of your IP address is kept for two days. The scrambling changes every day, so it can't be used to recognise you later. I only use any of it to reply to you. To have it deleted sooner, just ask.</p>
       <h2>Opting out</h2>
       <p>Any content blocker stops both, and the whole site still works without them. If you'd like a recording of your visit removed, or have a question, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     </div>

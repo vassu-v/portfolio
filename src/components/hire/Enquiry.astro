@@ -1,0 +1,77 @@
+---
+// The project brief on /hire/: one question at a time, full screen, while a sheet beside it writes the
+// brief from the answers. Behaviour in lib/pages/enquiry.ts, the server side in worker/enquiry.js.
+import '../../styles/enquiry.css'
+import { EMAIL } from '../../data/site'
+
+const KINDS = [['ai', 'An AI agent or automation'], ['tool', 'An internal tool or web app'], ['web', 'A landing page or UI'], ['video', 'A video'], ['unsure', 'Not sure yet']]
+const WHENS = [['soon', 'This month'], ['months', 'In one to three months'], ['open', 'No rush']]
+const LINES = ['What', 'About', 'When', 'Reply to']
+interface Props { sitekey: string }
+const { sitekey } = Astro.props
+---
+<dialog class="enq" id="enq" aria-label="Project brief" data-key={sitekey}>
+  <header class="enq-h">
+    <button type="button" id="enqBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></svg></button>
+    <div class="enq-p" id="enqProg" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">{LINES.map(() => <i></i>)}</div>
+    <button type="button" id="enqClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  </header>
+
+  <form class="enq-m" id="enqForm" novalidate>
+    <div class="enq-q">
+      <section data-step="0" aria-labelledby="enq0">
+        <h2 id="enq0" tabindex="-1">What do you need built?</h2>
+        <div class="enq-o">{KINDS.map(([k, l]) => <button type="button" data-kind={k} aria-pressed="false">{l}</button>)}</div>
+      </section>
+
+      <section data-step="1" aria-labelledby="enq1" hidden>
+        <h2 id="enq1" tabindex="-1">What should it do?</h2>
+        <textarea id="enqNeed" name="need" rows="5" maxlength="2000" aria-labelledby="enq1" aria-describedby="enqNeedE"></textarea>
+        <p class="enq-e" id="enqNeedE" role="alert"></p>
+        <div class="enq-n"><button type="submit" class="btn solid">Continue</button></div>
+      </section>
+
+      <section data-step="2" aria-labelledby="enq2" hidden>
+        <h2 id="enq2" tabindex="-1">When do you need it?</h2>
+        <div class="enq-o">{WHENS.map(([k, l]) => <button type="button" data-when={k} aria-pressed="false">{l}</button>)}</div>
+        <label class="enq-f"><span>Budget, if you have one in mind</span><input id="enqBudget" name="budget" type="text" maxlength="80" autocomplete="off" /></label>
+        <div class="enq-n"><button type="submit" class="btn solid" id="enqWhenGo">Skip</button></div>
+      </section>
+
+      <section data-step="3" aria-labelledby="enq3" hidden>
+        <h2 id="enq3" tabindex="-1">Where should I reply?</h2>
+        <label class="enq-f"><span>Your name</span><input id="enqName" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="enqNameE" /></label>
+        <p class="enq-e" id="enqNameE" role="alert"></p>
+        <label class="enq-f"><span>Email</span><input id="enqEmail" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="enqEmailE" /></label>
+        <p class="enq-e" id="enqEmailE" role="alert"></p>
+        <button type="button" class="enq-fix" id="enqFix" hidden></button>
+        {/* people never see this one; form-filling bots do */}
+        <div class="enq-w" aria-hidden="true"><label>Leave this empty<input id="enqWebsite" name="website_url_2" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="enq-n"><button type="submit" class="btn solid">Continue</button></div>
+      </section>
+
+      <section data-step="4" aria-labelledby="enq4" hidden>
+        <h2 id="enq4" tabindex="-1">That’s your brief. Ready to send?</h2>
+        <div class="enq-ts" id="enqTs"></div>
+        <p class="enq-e" id="enqSendE" role="alert"></p>
+        <p class="sr" id="enqSay" role="status"></p>
+        <div class="enq-n">
+          <button type="submit" class="btn solid" id="enqSend">Send it</button>
+          <span class="enq-alt" id="enqAlt" hidden><a class="btn" id="enqMail" href={`mailto:${EMAIL}`} target="_blank" rel="noopener">Email it instead</a><button type="button" class="btn" id="enqCopy">Copy the brief</button></span>
+        </div>
+      </section>
+
+      <section data-step="5" aria-labelledby="enq5" hidden>
+        <svg class="enq-ok" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25.5 20 35l18-21" /></svg>
+        <h2 id="enq5" tabindex="-1">Sent.</h2>
+        <p class="enq-s" id="enqSent"></p>
+        <div class="enq-n"><button type="button" class="btn solid" id="enqDone">Done</button></div>
+      </section>
+    </div>
+
+    <aside class="enq-b" id="enqBrief" aria-label="Your brief so far">
+      <p>Project brief</p>
+      <ol>{LINES.map((l, i) => <li><button type="button" data-line={i} disabled><small>{l}</small><span></span></button></li>)}</ol>
+    </aside>
+  </form>
+</dialog>

@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+# Cloudflare's public test secret, which always passes. Production uses the real widget secret.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Where enquiries are emailed. A dummy here; the real address is a Cloudflare secret.
+ENQUIRY_TO=owner@example.com
+# localhost, plus the hostname that Cloudflare's test secret reports (overrides wrangler.jsonc).
+FORM_HOSTS=localhost,example.com

@@ -602,6 +602,7 @@ html.hr-lock #cur{opacity:0}
 .hr-say p{margin:18px 0 0;font-size:18px;color:var(--text2)}
 /* two ways in: the call is filled, the email is outlined */
 .hr-ways{display:grid;gap:10px}
+.hr-ways .hr-mail{justify-self:start;margin:6px 0 0 2px}
 .hr-way{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-radius:16px;border:1px solid var(--line2);background:var(--bg);transition:transform var(--t-press) var(--ease-out),background .2s,border-color .2s,color .2s}
 .hr-way b{display:block;font-size:19px;font-weight:600;letter-spacing:-.025em}
 .hr-way small{display:block;margin-top:3px;font-size:14.5px;color:var(--text2);overflow-wrap:anywhere}

@@ -7,13 +7,16 @@
 // Content lives in src/data/hire.ts.
 import Page from '../layouts/Page.astro'
 import Clip from '../components/hire/Clip.astro'
-import { CAL_30, EMAIL } from '../data/site'
+import Enquiry from '../components/hire/Enquiry.astro'
+import { CAL_30, EMAIL, TURNSTILE_SITEKEY } from '../data/site'
 import { HIRE_LINE, PROOF, SERVICES, STEPS, FAQ, VIDEOS, caseId } from '../data/hire'
 import { breadcrumbNode, FULL_NAME, hireNode } from '../lib/seo'
 
 const ARW = '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
 const to = (u: string) => (/^https?:/.test(u) ? { href: u, target: '_blank', rel: 'noopener', 'data-cur': 'open' } : { href: u, 'data-cur': 'read' })
 const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry')}`
+// the brief needs a Turnstile key; without one the page offers email, as before
+const sitekey: string = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || TURNSTILE_SITEKEY
 const tall = VIDEOS.filter(v => v.tall), wide = VIDEOS.filter(v => !v.tall)
 // upright videos side by side, the wide ones stacked to the same height beside them
 const wallCols = [...tall.map(() => '9fr'), ...(wide.length ? [`${(16 * 16 / 9 / wide.length).toFixed(2)}fr`] : [])].join(' ')
@@ -28,7 +31,7 @@ const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pa
       <p class="hr-sub rv">{HIRE_LINE} You get a fixed quote after a short call.</p>
       <div class="hr-cta rv" id="hrCta">
         <a class="btn solid" href={CAL_30} target="_blank" rel="noopener" data-cur="book">Book a 30-min call<Fragment set:html={ARW} /></a>
-        <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a>
+        {sitekey ? <a class="hr-mail" href={mail} data-brief data-cur="write">or send a short brief</a> : <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a>}
       </div>
       <ul class="hr-proof rv">{PROOF.map(p => <li><a {...to(p.url)}>{p.label}<Fragment set:html={ARW} /></a></li>)}</ul>
     </section>
@@ -119,7 +122,10 @@ const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pa
       </div>
       <div class="hr-ways">
         <a class="hr-way main" href={CAL_30} target="_blank" rel="noopener" data-cur="book"><span><b>Book a call</b><small>30 minutes, pick any open slot</small></span><Fragment set:html={ARW} /></a>
-        <a class="hr-way" href={mail} data-email="" data-cur="email"><span><b>Send an email</b><small>{EMAIL}</small></span><Fragment set:html={ARW} /></a>
+        {sitekey
+          ? <><a class="hr-way" href={mail} data-brief data-cur="write"><span><b>Send a brief</b><small>Four short questions, no call needed</small></span><Fragment set:html={ARW} /></a>
+            <a class="hr-mail" href={mail} data-email="" data-cur="email">or email {EMAIL}</a></>
+          : <a class="hr-way" href={mail} data-email="" data-cur="email"><span><b>Send an email</b><small>{EMAIL}</small></span><Fragment set:html={ARW} /></a>}
       </div>
     </section>
   </div>
@@ -147,10 +153,13 @@ const SHORT: Record<string, string> = { ai: 'AI agents', tools: 'Tools', ui: 'Pa
       </div>
     </div>
   </dialog>
+  {sitekey && <Enquiry sitekey={sitekey} />}
   <script>
     import { initPreviews } from '../lib/previews'
     import { initPlayer } from '../lib/pages/player'
+    import { initEnquiry } from '../lib/pages/enquiry'
     initPlayer(initPreviews())
+    initEnquiry()
 
     // The bar: in once the first "Book a call" has scrolled off, out again when the last one shows.
     const bar = document.getElementById('hrBar')!, cta = document.getElementById('hrCta')!, end = document.getElementById('hrEnd')!

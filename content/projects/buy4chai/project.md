@@ -39,7 +39,7 @@ home:
 
 You write open source and someone wants to send you two dollars. In a lot of countries there's no clean way to let them. Stripe is [invite-only for new businesses in India](https://docs.stripe.com/india-accept-international-payments), and most tip pages are built on Stripe.
 
-Buy4Chai is a tip page you host yourself. It's a static site, so there's no server to run and no platform between you and the person paying. You choose the payment gateway.
+Buy4Chai is a tip page you host yourself. It's a static site, so there's no server to run for most setups, and no platform between you and the person paying. You choose the payment gateway.
 
 ## Why the usual tip pages didn't fit
 
@@ -51,14 +51,14 @@ Hosting your own still makes sense when you want UPI, your own domain, or a gate
 
 ## Four ways to get paid from a page with no server
 
-A static page can't keep a secret. Anything that needs a private key is out, and [that one rule](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/docs/gateway.md#L10-L14) shaped the whole design. There are four levels, from least setup to most:
+A static page can't keep a secret. Anything that needs a private key was out, and [that one rule](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/docs/gateway.md#L10-L14) shaped the design. Razorpay is now the one exception. There are four levels, from least setup to most:
 
 | Method | What you need | Any amount? | Can the page confirm it? |
 |---|---|---|---|
 | UPI | A UPI ID | Yes | No |
 | Payment links | A link per amount from your gateway | No | No |
 | Hosted product page | A product per amount | No | On return |
-| Gateway script | A public key | Yes | In the browser only |
+| Razorpay checkout | Your keys, on Vercel | Yes | Yes |
 
 UPI needs no gateway account at all. The page [builds a payment link](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/src/gateways/upi-direct.js#L8-L15) with the amount already in it. A phone opens the UPI app, and a computer shows a QR code to scan:
 
@@ -78,11 +78,13 @@ Each file exports two things: what the gateway can do, and one function that sta
 
 A supporter in Berlin thinks in dollars and the gateway wants rupees. The page shows both and converts with a rate you set in the config. It's a fixed number, so it drifts. The page says so under the button, and you should update it now and then.
 
-## Check this before you use the Razorpay button
+## The Razorpay button that needed a fix
 
-The direct Razorpay checkout opens [without an order ID](https://github.com/vassu-v/Buy4Chai/blob/038238d196790db414d92246fffa9b9c0290e72b/src/gateways/razorpay.js#L39-L45), because creating one needs a secret key and a server. Razorpay's documentation now says that [payments made without an order ID can't be captured and are refunded automatically](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/troubleshooting-faqs/).
+The first version opened Razorpay's checkout without an order ID, because creating one needs a secret key and a server. Razorpay's documentation says that [payments made without an order ID can't be captured and are refunded automatically](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/troubleshooting-faqs/). So a supporter could see a thank-you while the money went back to them.
 
-So don't rely on that button for real money yet. Use Razorpay payment links or UPI, which don't have this problem.
+It's fixed. Two small functions now run beside the page on Vercel. One [creates the order](https://github.com/vassu-v/Buy4Chai/blob/ffb678542e89efb017c86801a9aa4ab81d1e916e/api/razorpay-order.js#L47-L71) before checkout opens. The other [checks the payment's signature](https://github.com/vassu-v/Buy4Chai/blob/ffb678542e89efb017c86801a9aa4ab81d1e916e/api/razorpay-verify.js#L38-L44), and only then does the thank-you appear. If they aren't set up, the button [says so and points to UPI](https://github.com/vassu-v/Buy4Chai/blob/ffb678542e89efb017c86801a9aa4ab81d1e916e/src/gateways/razorpay.js#L58-L61) instead of taking the money.
+
+If you forked Buy4Chai before 22 December 2026 and use Razorpay, pull the update and add your two keys on Vercel. The new flow passes its tests against a stand-in for Razorpay. I haven't run a real payment through it yet, so make one in test mode before you go live.
 
 ## What it doesn't do yet
 
@@ -107,6 +109,6 @@ Buy4Chai takes nothing. Your gateway still charges: Razorpay [lists 2% on domest
 
 ### Do I need a backend?
 
-No, and that's the trade. With no server there's nothing to maintain or leak, but the page can't prove that a payment arrived. For tips that's fine. For selling something, use a proper checkout.
+Not for UPI, payment links or Dodo Payments. There's nothing to maintain or leak, but the page can't prove that a UPI payment arrived. For tips that's fine. The Razorpay button is different: it needs two small functions, which Vercel runs for you once you add your keys.
 
 The story behind it is in [Why Indian developers can't get paid online](/blog/building-buy4chai/).

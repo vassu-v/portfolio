@@ -1,0 +1,13 @@
+# Asks the project form once a day whether it still works. If not, this run fails and GitHub emails me:
+# a different company from the one that runs the form, so the alarm can't break together with it.
+name: Form health
+on:
+  schedule: [{ cron: '37 4 * * *' }] # 10:07 in India
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl --fail --silent --show-error --retry 4 --retry-delay 30 --retry-all-errors --max-time 20 https://shoryavardhaan.com/api/health
