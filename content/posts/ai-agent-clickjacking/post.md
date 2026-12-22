@@ -1,5 +1,5 @@
 ---
-title: "The agent clicked the right button. The wrong thing happened."
+title: "Something was sitting on the Buy button"
 seoTitle: "AI agents can be clickjacked: three checks that catch it"
 summary: "A web page can make an AI agent click something it never saw. Three small checks for browser agents, tested in Chrome with Playwright, and what they miss."
 subtitle: "The browser knew the whole time. Nobody asked it."

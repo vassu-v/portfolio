@@ -1,5 +1,5 @@
 ---
-title: "I went looking for the right number. There isn’t one."
+title: "Overflowing is a drain word"
 seoTitle: "Grouping duplicate complaints with sqlite-vec"
 summary: "I measured the similarity threshold in my complaint matcher. No value worked well. Comparing each complaint with a named problem got 26 of 30 right."
 subtitle: "Six people. One blocked drain. Six different sentences."
