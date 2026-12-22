@@ -90,7 +90,7 @@ export function homeNode(description: string): Node {
 
 export function postNode(p: Post): Node {
   return {
-    '@type': 'BlogPosting', '@id': abs(p.url) + '#post', headline: p.title, description: p.description,
+    '@type': 'BlogPosting', '@id': abs(p.url) + '#post', headline: p.title, ...(p.seoTitle !== p.title ? { alternativeHeadline: p.seoTitle } : {}), description: p.description,
     url: abs(p.url), mainEntityOfPage: abs(p.url), datePublished: isoTime(p.date), dateModified: isoTime(p.updated ?? p.date),
     author: { '@id': PERSON_ID }, publisher: { '@id': PERSON_ID }, image: abs(p.hero ?? DEFAULT_OG),
     keywords: [...p.tags, ...p.keywords].join(', '), articleSection: p.category, wordCount: p.words, inLanguage: 'en',

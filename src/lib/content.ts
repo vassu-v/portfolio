@@ -24,6 +24,8 @@ export interface Post {
   slug: string
   url: string
   title: string
+  /** for search results and the tab, when the title itself only teases */
+  seoTitle: string
   subtitle: string
   /** plain one or two line summary ('' when not set) */
   summary: string
@@ -119,7 +121,7 @@ function toPost(e: PostEntry): Post {
   const external = d.external, hero = mediaUrl('posts', e.id, d.hero)
   return {
     entry: e, slug: e.id, url: `/blog/${e.id}/`,
-    title: d.title, subtitle: d.subtitle, summary: d.summary ?? '',
+    title: d.title, seoTitle: d.seoTitle ?? d.title, subtitle: d.subtitle, summary: d.summary ?? '',
     description: d.description || d.summary || d.subtitle || clip(m.text),
     date: d.date, precision: d.datePrecision, dateLabel: fmtDate(d.date, d.datePrecision),
     updated: d.updated ?? null, updatedLabel: d.updated ? fmtDate(d.updated, 'day') : null,
@@ -161,7 +163,7 @@ function toProject(e: ProjectEntry): Project {
 /** All posts, newest first (drafts only with SHOW_DRAFTS=1). */
 export async function getPosts(): Promise<Post[]> {
   return (await getCollection('posts')).map(toPost).filter(p => SHOW_DRAFTS || !p.draft)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.title.localeCompare(a.title))
 }
 
 /** All projects: featured first, then `order`, then title. */

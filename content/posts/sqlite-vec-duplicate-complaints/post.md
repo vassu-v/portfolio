@@ -1,7 +1,8 @@
 ---
-title: Grouping duplicate complaints with sqlite-vec
+title: "I went looking for the right number. There isn’t one."
+seoTitle: "Grouping duplicate complaints with sqlite-vec"
 summary: "I measured the similarity threshold in my complaint matcher. No value worked well. Comparing each complaint with a named problem got 26 of 30 right."
-subtitle: Six people describe the same blocked drain in six ways. I went looking for the right cut-off number and found out it was the wrong question.
+subtitle: "Six people. One blocked drain. Six different sentences."
 date: 2026-12-22
 category: Building
 tags: [sqlite, embeddings, python, ai]

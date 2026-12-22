@@ -11,9 +11,12 @@
 // landing notes spell D F# A C#, and "sent" resolves them:
 //   pop  a choice appearing   pick  choosing   key  typing   fly  an answer in the air   land  it arriving
 //   back  a step back         no    something is missing        send  the letter leaving  sent  it's there
+// Presses (lib/feel.ts picks one per kind of thing, and the note from its place in the row):
+//   go    the main button     pluck  other buttons    drop  the header    card  tiles and rows
+//   glint a link that leaves the site                 link  a link in the text
 import { STORAGE } from '../data/site'
 
-export type Cue = 'tick' | 'toggle' | 'open' | 'close' | 'whoosh' | 'chime' | 'pop' | 'pick' | 'key' | 'fly' | 'land' | 'back' | 'no' | 'send' | 'sent'
+export type Cue = 'tick' | 'toggle' | 'open' | 'close' | 'whoosh' | 'chime' | 'pop' | 'pick' | 'key' | 'fly' | 'land' | 'back' | 'no' | 'send' | 'sent' | 'go' | 'pluck' | 'drop' | 'card' | 'glint' | 'link'
 let ctx: AudioContext | null = null, out: GainNode | null = null, noise: AudioBuffer | null = null, room: GainNode | null = null
 let on = false, lastTick = 0, lastKey = 0
 
@@ -70,6 +73,14 @@ function bar(c: AudioContext, t: number, f: number, peak: number, len: number): 
   tone(c, t, f / 2, len * .7, env(c, t, peak * .35, .006, len * .7), 'triangle')
 }
 const CHORD = [293.66, 369.99, 440, 554.37] // D F# A C#
+/** D major without its two tense notes: any two of these sound right after each other */
+const SCALE = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99]
+const note = (i = 0, octave = 1) => SCALE[((i % 8) + 8) % 8]! * octave * jitter(1, .004)
+/** a sine that slides from one pitch to another while it dies away */
+function slide(c: AudioContext, t: number, from: number, to: number, bend: number, len: number, g: GainNode, type: OscillatorType = 'sine'): void {
+  const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + bend)
+  o.connect(g); o.start(t); o.stop(t + len + .03)
+}
 
 const CUES: Record<Cue, (c: AudioContext, t: number, arg?: number) => void> = {
   // a soft key: a narrow click of noise on top of a short, damped knock
@@ -130,6 +141,39 @@ const CUES: Record<Cue, (c: AudioContext, t: number, arg?: number) => void> = {
     burst(c, t, 1, 'bandpass', 260, 4200, .8, g)
     const o = c.createOscillator(), h = env(c, t, .2, .45, .4); o.frequency.setValueAtTime(146.83, t); o.frequency.exponentialRampToValueAtTime(587.33, t + .85); o.connect(h); o.start(t); o.stop(t + .95)
   },
+  // the main button: a firm key, then two bars a fifth apart. The only press that sounds like a start.
+  go: (c, t) => {
+    burst(c, t, .03, 'bandpass', jitter(2200), 1100, 1.2, env(c, t, 1.6, .001, .03))
+    bar(c, t, 293.66, .6, .3); bar(c, t + .07, 440, .62, .5)
+  },
+  // a plucked string: a scrape of noise that rings at the note
+  pluck: (c, t, i = 0) => {
+    const f = note(i), g = env(c, t, .95, .002, .26); g.connect(space(c))
+    slide(c, t, f * 1.02, f, .03, .26, g, 'triangle'); burst(c, t, .05, 'bandpass', f * 4, f * 3, 9, env(c, t, 2.6, .001, .05))
+    tone(c, t, f * 2, .12, env(c, t, .3, .002, .12))
+  },
+  // a drop of water: the pitch bends up as it closes
+  drop: (c, t, i = 0) => {
+    const f = note(i, 2), g = env(c, t, .9, .004, .15); g.connect(space(c))
+    slide(c, t, f * .62, f * 1.12, .07, .15, g)
+  },
+  // a wooden tile set down on a table, with a note in it. Nothing important below 200 Hz: laptop and phone
+  // speakers don't play that, and the press would seem silent
+  card: (c, t, i = 0) => {
+    const f = note(i)
+    slide(c, t, 420, 210, .05, .1, env(c, t, 1.3, .001, .1), 'triangle'); burst(c, t, .03, 'lowpass', 2600, 900, .8, env(c, t, 1.6, .001, .03))
+    const g = env(c, t + .012, .85, .003, .42); g.connect(space(c)); tone(c, t + .012, f, .42, g); tone(c, t + .012, f * 3.93, .07, env(c, t + .012, .22, .002, .07))
+  },
+  // glass, twice, going up: this one leaves the site
+  glint: (c, t, i = 0) => {
+    const f = note(i, 2)
+    ;[f, f * 1.5].forEach((x, k) => { const s = t + k * .06, g = env(c, s, .5 + k * .1, .002, .34); g.connect(space(c)); tone(c, s, x, .34, g); tone(c, s, x * 2.76, .08, env(c, s, .16, .001, .08)) })
+  },
+  // a fingertip on paper, with a hint of a note
+  link: (c, t, i = 0) => {
+    burst(c, t, .022, 'bandpass', jitter(3400, .1), 1800, 1.3, env(c, t, 1.5, .001, .024))
+    tone(c, t, note(i), .1, env(c, t, .6, .002, .1), 'triangle')
+  },
   // the four notes again, quickly, and home
   sent: (c, t) => {
     ;[293.66, 369.99, 440, 554.37, 587.33, 739.99].forEach((f, i) => bar(c, t + i * .075, f, i > 3 ? .6 : .48, 1.1))
@@ -142,7 +186,13 @@ export function play(cue: Cue, arg?: number): void {
   // phones stay silent until the first touch anyway, so don't build the sound engine while the page loads
   if (!ctx && navigator.userActivation && !navigator.userActivation.hasBeenActive && matchMedia('(pointer: coarse)').matches) return
   const c = audio(); if (!c) return
-  if (c.state === 'suspended') void c.resume()
+  // The browser takes a moment to wake its audio. A cue sent before that comes out clipped or not at all,
+  // which used to swallow the first press on every page: wait for it, unless it takes too long to matter.
+  if (c.state !== 'running') {
+    const asked = performance.now()
+    void c.resume().then(() => { if (performance.now() - asked < 350) CUES[cue](c, c.currentTime + .02, arg) }).catch(() => {})
+    return
+  }
   const now = performance.now()
   if (cue === 'tick') { if (now - lastTick < 60) return; lastTick = now }
   if (cue === 'key') { if (now - lastKey < 34) return; lastKey = now }
@@ -164,6 +214,10 @@ export function initSound(): void {
       if (on) { audio(); play('toggle', 1) }
     })
   }
+  // wake it as soon as there is a sign of life, so it is ready before the first press
+  const warm = () => { if (on && !ctx) { const c = audio(); if (c) { space(c); if (navigator.userActivation?.hasBeenActive ?? true) void c.resume().catch(() => {}) } } }
+  addEventListener('pointermove', warm, { once: true, passive: true })
+  addEventListener('keydown', warm, { once: true })
   if (!on && !btn) return
   // the page was opened with sound on: the context may only start inside a gesture
   addEventListener('pointerdown', () => { if (on) void audio()?.resume() }, { once: true, capture: true })

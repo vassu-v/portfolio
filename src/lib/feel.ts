@@ -8,6 +8,12 @@ import { wave } from './crt'
 import { isTyping } from './theme'
 
 const nth = (el: Element, among: string) => Math.max(0, [...document.querySelectorAll(among)].indexOf(el))
+/** where it sits among its neighbours of the same kind: that picks the note, so a row plays a little scale */
+const spot = (el: Element): number => {
+  const home = el.closest('li,article') ?? el
+  return Math.max(0, [...(home.parentElement?.children ?? [])].filter(x => x.tagName === home.tagName).indexOf(home))
+}
+const away = (el: Element) => (el as HTMLAnchorElement).target === '_blank'
 type Hit = (el: Element, x: number, y: number) => void
 /** first match wins, from the most specific to the plainest */
 const PRESS: [selector: string, hit: Hit][] = [
@@ -16,15 +22,20 @@ const PRESS: [selector: string, hit: Hit][] = [
   ['.hm button', (_, x, y) => { play('toggle', 1); wave(x, y, 1.4) }],
   ['.tool', (el, x, y) => { play('pop', nth(el, '.tool')); wave(x, y, .7) }],
   ['#experience [data-b]', (el, x, y) => { const b = [...new Set([...document.querySelectorAll<HTMLElement>('#experience [data-b]')].map(e => e.dataset.b))]; play('land', Math.max(0, b.indexOf((el as HTMLElement).dataset.b))); wave(x, y, .8) }],
+  // buttons
+  ['.btn.solid,.hp.solid,.hr-way.main,.hr-bk', (_, x, y) => { play('go'); wave(x, y, 1) }],
+  ['.socials a,.fbox', (el, x, y) => { play('glint', nth(el, el.matches('.fbox') ? '.fbox' : '.socials a')); wave(x, y, .5) }],
+  ['.btn,.hp,.hr-way,.more-lk,.cp,.mail', (el, x, y) => { play(away(el) ? 'glint' : 'pluck', spot(el) + 2); wave(x, y, .5) }],
+  ['.pill a,.pill button,.hr-bar a', (el, x, y) => { play('drop', spot(el)); wave(x, y, .5) }],
+  ['.seg button,.sf button', (el, x, y) => { play('pop', spot(el)); wave(x, y, .6) }],
   ['.vrows .vr', (el, x, y) => { play('land', nth(el, '.vrows .vr')); wave(x, y, .8) }],
-  ['.seg button', (el, x, y) => { play('pop', [...el.parentElement!.children].indexOf(el)); wave(x, y, .6) }],
-  ['button.chip,.chip button,.ctl button,[data-stack]', (_, x, y) => { play('pop', 2); wave(x, y, .5) }],
-  ['summary', (el, x, y) => { play((el.parentElement as HTMLDetailsElement).open ? 'close' : 'open'); play('pick'); wave(x, y, .5) }],
-  ['.hr-tile,[data-lb]', (_, x, y) => { play('pick'); play('open'); wave(x, y, .8) }],
-  ['.btn.solid,.hp.solid,.hr-way.main', (_, x, y) => { play('pick'); wave(x, y, 1) }],
-  ['.btn,.hp,.fbox,.socials a,.hr-way,.pill a,.pill button', (_, x, y) => { play('pick'); wave(x, y, .5) }],
-  ['.wk a,.rows .row,.case a,.sc a,.sc,.pr a,.pr,.hl-c.link,.hr-sv,.hr-shot,.pn a,.plink,.more-lk', (_, x, y) => { play('pick'); wave(x, y, .7) }],
-  ['a[href],button', () => play('tick')],
+  ['summary', (el, x, y) => { const d = el.parentElement as HTMLDetailsElement; play('pluck', spot(d) + (d.open ? 0 : 3)); play(d.open ? 'close' : 'open'); wave(x, y, .5) }],
+  ['.hr-tile,[data-lb]', (el, x, y) => { play('card', nth(el, '.hr-tile,[data-lb]')); play('open'); wave(x, y, .8) }],
+  // whole tiles and rows, then the small filter chips that can sit inside them
+  ['button.chip,.chip button,.ctl button,button[data-stack]', (el, x, y) => { play('pop', spot(el)); wave(x, y, .5) }],
+  ['.wk a,.rows .row,.case a,.sc,.pr a,.pr,.plist a,.hl-c.link,.hr-sv,.hr-shot,.pn a,.plink', (el, x, y) => { play('card', spot(el)); wave(x, y, .7) }],
+  ['a[href]', el => play(away(el) ? 'glint' : 'link', spot(el))],
+  ['button', el => play('pluck', spot(el))],
 ]
 
 function press(target: Element, x: number, y: number): void {

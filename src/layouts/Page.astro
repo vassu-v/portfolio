@@ -13,6 +13,8 @@ import '../styles/pages.css'
 
 interface Props extends Omit<OpenGraph, 'path'> {
   title: string
+  /** the title on share cards, when it differs from the tab's */
+  ogTitle?: string
   description: string
   /** root-relative canonical path */
   path: string
@@ -26,10 +28,10 @@ interface Props extends Omit<OpenGraph, 'path'> {
   /** structured-data nodes for this page (lib/seo.ts) */
   schema?: Record<string, unknown>[]
 }
-const { title, description, path, active, page, softCrt = false, reading, schema, ...og } = Astro.props
+const { title, ogTitle, description, path, active, page, softCrt = false, reading, schema, ...og } = Astro.props
 const bodyAttrs: Record<string, string> = { 'data-page': page, ...(softCrt ? { 'data-crt': 'soft' } : {}) }
 ---
-<Base title={title} description={description} og={{ path, ...og }} crt="field" feed bodyAttrs={bodyAttrs} schema={schema}>
+<Base title={title} ogTitle={ogTitle} description={description} og={{ path, ...og }} crt="field" feed bodyAttrs={bodyAttrs} schema={schema}>
   <slot name="head" slot="head" />
   <a class="skip" href="#main">Skip to content</a>
   <Header variant="page" active={active} reading={reading} />

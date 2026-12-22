@@ -29,7 +29,7 @@ const tall = !!hs && hs.h / hs.w > 0.9
 const trail: [string, string][] = [['Home', '/'], ['Writing', '/blog/'], [p.title, p.url]]
 const toc = p.showToc ? p.toc.filter(h => h.level <= 3) : []
 ---
-<Page title={`${p.title} · ${AUTHOR}`} description={p.description} path={p.url} type="article" image={p.hero} imageAlt={p.heroAlt}
+<Page title={`${p.seoTitle} · ${AUTHOR}`} ogTitle={p.title} description={p.description} path={p.url} type="article" image={p.hero} imageAlt={p.heroAlt}
   published={p.date} modified={p.updated} tags={p.tags} active="blog" page="post" softCrt reading={p.title}
   schema={[postNode(p), breadcrumbNode(trail)]}>
   <article class:list={['post', { 'has-toc': toc.length }]}>

@@ -21,6 +21,8 @@ const posts = defineCollection({
   loader: glob({ base: './content/posts', pattern: '[^_]*/post.md', generateId: folderId }),
   schema: z.object({
     title: str,
+    /** the plain, descriptive title for search results and the browser tab; defaults to `title` */
+    seoTitle: str.optional(),
     subtitle: str.default(''),
     /** one or two plain lines on what the post says; shown under the title, used as the meta
      *  description, RSS description and llms.txt line when set */
